@@ -7,7 +7,7 @@ license = "MIT"
 readme = "README.md"
 homepage = "https://github.com/virattt/ai-hedge-fund"
 repository = "https://github.com/virattt/ai-hedge-fund"
-keywords = ["ai", "hedge-fund", "trading", "llm", "backtesting", "agents"]
+keywords = ["ai", "hedge-fund", "llm", "trading", "backtesting", "agents"]
 packages = [
     { include = "hedge_fund", from = "." }
 ]
@@ -33,6 +33,7 @@ pydantic = "^2.4.2"
 scipy = "^1.11.0"
 pyyaml = "^6.0.3"
 textual = "^8.2.8"
+yfinance = "^0.2.65"
 # Pay Financial Datasets per call with x402 instead of an API key: `pip install aihf[x402]`.
 x402 = {version = "^2.26", extras = ["evm", "requests"], optional = true}
 
