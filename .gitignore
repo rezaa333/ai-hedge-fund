@@ -26,6 +26,17 @@ ENV/
 
 # Environment Variables
 .env
+.env.*
+!.env.example
+# ~/.hedge-fund/.env lives outside this repo; ignore equivalent copied paths too.
+.hedge-fund/.env
+**/.hedge-fund/.env
+
+# Runtime files in the tracked paper-fund directory are not ledger state.
+/data/paper/*.log
+/data/paper/*.pid
+/data/paper/*/*.log
+/data/paper/*/*.pid
 
 # IDE
 .idea/

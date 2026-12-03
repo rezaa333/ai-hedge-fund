@@ -53,6 +53,12 @@ Gemini 2.5 Flash. The engine's deterministic risk limits are applied to every
 decision. Its hash-chained paper ledger, NAV, holdings, trade history, and
 SPY comparison appear in the dashboard's Performance Tracker.
 
+The dashboard and the scheduled GitHub Actions workflow share the tracked
+`data/paper/` ledger by default. The workflow runs one cycle at 21:30 UTC on
+weekdays; configure the repository's `GOOGLE_API_KEY` Actions secret to enable
+Gemini. Manual runs are available from the Actions tab. Set
+`HEDGE_FUND_PAPER_DIR` to override the dashboard's local paper directory.
+
 The worker can also be started from a checkout with:
 
 ```bash
@@ -60,10 +66,9 @@ poetry run python buffett_auto_runner.py --continuous --top 10
 ```
 
 Press **Stop Continuous Auto-Trader** in the dashboard or send SIGTERM to
-stop it cleanly. All orders use the simulated paper broker in
-`~/.hedge-fund/paper/`; no live trades are placed. Yahoo Finance fundamentals
-are current and may be restated, so this discovery screen is not point-in-time
-historical data.
+stop it cleanly. All orders use the simulated paper broker; no live trades
+are placed. Yahoo Finance fundamentals are current and may be restated, so
+this discovery screen is not point-in-time historical data.
 
 Keys exported in your shell always win over the saved file.
 

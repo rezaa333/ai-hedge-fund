@@ -10,22 +10,31 @@ import signal
 import subprocess
 import sys
 import threading
-from datetime import datetime, time as wall_time, timedelta
+from datetime import datetime
+from datetime import time as wall_time
+from datetime import timedelta
 from pathlib import Path
 
 import yaml
 
 from discover_buffett_stocks import Candidate, load_constituents, screen_constituents
 from hedge_fund.data import CachedDataClient, YFinanceClient
+from hedge_fund.data.sessions import NEW_YORK
 from hedge_fund.fund import BlendPolicy, Fund, FundSpec, ModelSpec, StrategySpec
 from hedge_fund.llm import make_llm
+from hedge_fund.paper import (
+    deploy,
+    Ledger,
+    load_deployed,
+    next_session,
+    NothingDue,
+    tick,
+)
 from hedge_fund.paths import PAPER_DIR, write_atomic
-from hedge_fund.paper import Ledger, NothingDue, deploy, load_deployed, next_session, tick
-from hedge_fund.pipeline import FundHalted
+from hedge_fund.pipeline import FundHalted, SessionRecord
 from hedge_fund.risk import RiskLimits
 from hedge_fund.signals import ALPHA_MODEL_REGISTRY, LLMAgent
 from hedge_fund.tui.keys import apply_credentials
-from hedge_fund.data.sessions import NEW_YORK
 
 logger = logging.getLogger("buffett_auto_runner")
 AUTO_FUND_NAME = "buffett-value-discovery"
@@ -83,61 +92,66 @@ def _sleep_until_next_market_day_check(stop: threading.Event) -> None:
     stop.wait(max(60.0, (next_turn - now).total_seconds()))
 
 
-def run_continuously(
-    *,
-    top: int = TOP_CANDIDATES,
-    fund_name: str = AUTO_FUND_NAME,
-    stop: threading.Event | None = None,
-) -> None:
+def run_cycle(*, top: int = TOP_CANDIDATES, fund_name: str = AUTO_FUND_NAME) -> SessionRecord | None:
     if top < 1:
         raise ValueError("top must be at least 1")
     if fund_name != AUTO_FUND_NAME:
         raise ValueError(f"the continuous fund name is fixed as {AUTO_FUND_NAME!r}")
-    stop = stop or threading.Event()
     apply_credentials()
     if not os.environ.get("GOOGLE_API_KEY"):
         raise RuntimeError(f"Set GOOGLE_API_KEY to run the auto-trader with {MODEL}")
     spec = build_spec()
     directory = PAPER_DIR / fund_name
 
-    while not stop.is_set():
-        wait_for_next_check = False
-        with YFinanceClient() as market_data:
-            data = CachedDataClient(market_data)
-            if directory.exists():
-                deployed = load_deployed(directory)
-                if deployed.spec != spec:
-                    raise ValueError(f"{directory}: existing fund has a different mandate")
-                state = Ledger(directory).replay(spec.capital)
-                due = next_session(data, spec, state.last_session)
-            else:
-                due = next_session(data, spec, None)
+    with YFinanceClient() as market_data:
+        data = CachedDataClient(market_data)
+        if directory.exists():
+            deployed = load_deployed(directory)
+            if deployed.spec != spec:
+                raise ValueError(f"{directory}: existing fund has a different mandate")
+            state = Ledger(directory).replay(spec.capital)
+            due = next_session(data, spec, state.last_session)
+        else:
+            due = next_session(data, spec, None)
 
-            if due is None:
-                wait_for_next_check = True
-            else:
-                candidates, failures = screen_constituents(
-                    load_constituents(markets=("US",)),
-                    top=top,
-                    client=market_data,
-                )
-                if failures:
-                    logger.warning("%d Yahoo Finance lookups failed during screening", failures)
-                if not candidates:
-                    logger.warning("No companies qualified; no trades made for due session %s", due)
-                    wait_for_next_check = True
-                else:
-                    if directory.exists():
-                        _update_universe(directory, candidates)
-                    else:
-                        deploy(fund_name, spec, [candidate.ticker for candidate in candidates], root=PAPER_DIR)
-                    try:
-                        record = tick(directory, data, build_fund=build_fund)
-                    except NothingDue as exc:
-                        logger.info("%s", exc)
-                    else:
-                        logger.info("Recorded session %s; NAV $%s", record.session, f"{record.nav:,.2f}")
-        if wait_for_next_check:
+        if due is None:
+            logger.info("No completed US market session is due.")
+            return None
+
+        candidates, failures = screen_constituents(
+            load_constituents(markets=("US",)),
+            top=top,
+            client=market_data,
+        )
+        if failures:
+            logger.warning("%d Yahoo Finance lookups failed during screening", failures)
+        if not candidates:
+            logger.warning("No companies qualified; no trades made for due session %s", due)
+            return None
+
+        if directory.exists():
+            _update_universe(directory, candidates)
+        else:
+            deploy(fund_name, spec, [candidate.ticker for candidate in candidates], root=PAPER_DIR)
+        try:
+            record = tick(directory, data, build_fund=build_fund)
+        except NothingDue as exc:
+            logger.info("%s", exc)
+            return None
+        logger.info("Recorded session %s; NAV $%s", record.session, f"{record.nav:,.2f}")
+        return record
+
+
+def run_continuously(
+    *,
+    top: int = TOP_CANDIDATES,
+    fund_name: str = AUTO_FUND_NAME,
+    stop: threading.Event | None = None,
+) -> None:
+    stop = stop or threading.Event()
+    while not stop.is_set():
+        record = run_cycle(top=top, fund_name=fund_name)
+        if record is None:
             _sleep_until_next_market_day_check(stop)
 
 
@@ -197,17 +211,28 @@ def stop_auto_trader() -> bool:
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--continuous", action="store_true", help=argparse.SUPPRESS)
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument("--continuous", action="store_true", help=argparse.SUPPRESS)
+    modes.add_argument("--once", action="store_true", help="run one due paper-trading cycle and exit")
     parser.add_argument("--top", type=int, default=TOP_CANDIDATES)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
-    if not args.continuous:
-        _parser().error("run this worker through the dashboard's Start button")
     if args.top < 1:
         _parser().error("--top must be at least 1")
+    if args.once:
+        try:
+            record = run_cycle(top=args.top)
+        except (OSError, RuntimeError, ValueError, FundHalted) as exc:
+            logger.exception("Paper cycle failed: %s", exc)
+            return 1
+        if record is None:
+            print("No ledger changes made (no due session or no qualifying candidates).")
+        else:
+            print(f"Recorded {record.session}; NAV ${record.nav:,.2f}.")
+        return 0
 
     stop = threading.Event()
     previous = {sig: signal.signal(sig, lambda *_: stop.set()) for sig in (signal.SIGTERM, signal.SIGINT)}

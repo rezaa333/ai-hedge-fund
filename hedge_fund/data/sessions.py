@@ -1,5 +1,6 @@
 """Completed daily data and benchmark-observed trading sessions."""
 
+import os
 from datetime import date, datetime, timedelta
 from math import isfinite
 from zoneinfo import ZoneInfo
@@ -10,9 +11,14 @@ NEW_YORK = ZoneInfo("America/New_York")
 
 
 def completed_through(now: datetime | None = None) -> str:
-    """Exclude the current New York date, even after market close. *now*
-    is for a caller that keeps its own clock (the runner, tests)."""
+    """Return the latest completed New York date.
+
+    Normally the current date stays excluded. A scheduled paper cycle may opt
+    in after the 16:30 ET close buffer with HEDGE_FUND_INCLUDE_TODAY_CLOSE=1.
+    """
     moment = now.astimezone(NEW_YORK) if now is not None else datetime.now(NEW_YORK)
+    if os.environ.get("HEDGE_FUND_INCLUDE_TODAY_CLOSE") == "1" and moment.weekday() < 5 and (moment.hour, moment.minute) >= (16, 30):
+        return moment.date().isoformat()
     return (moment.date() - timedelta(days=1)).isoformat()
 
 

@@ -6,28 +6,37 @@ import html
 import math
 import os
 from datetime import date, timedelta
+from pathlib import Path
+
+os.environ.setdefault(
+    "HEDGE_FUND_PAPER_DIR",
+    str(Path(__file__).resolve().parent / "data" / "paper"),
+)
 
 import pandas as pd
 import streamlit as st
 
-from buffett_auto_runner import (
-    AUTO_FUND_NAME,
-    is_running as auto_trader_is_running,
-    start_auto_trader,
-    stop_auto_trader,
-)
-from hedge_fund.backtesting import backtest_fund, save_result
+from buffett_auto_runner import AUTO_FUND_NAME
+from buffett_auto_runner import is_running as auto_trader_is_running
+from buffett_auto_runner import start_auto_trader, stop_auto_trader
 from discover_buffett_stocks import load_constituents, screen_constituents
+from hedge_fund.backtesting import backtest_fund, save_result
 from hedge_fund.data import CachedDataClient, YFinanceClient
-from hedge_fund.fund import Fund, FundSpec, custom_strategy, normalize_universe
+from hedge_fund.fund import custom_strategy, Fund, FundSpec, normalize_universe
 from hedge_fund.llm.client import make_llm
 from hedge_fund.llm.registry import load_api_models, provider_for
-from hedge_fund.paper import Ledger, NothingDue, deploy, list_deployed, load_deployed, tick
+from hedge_fund.paper import (
+    deploy,
+    Ledger,
+    list_deployed,
+    load_deployed,
+    NothingDue,
+    tick,
+)
 from hedge_fund.paths import PAPER_DIR
 from hedge_fund.risk.limits import RiskLimits
 from hedge_fund.signals import ALPHA_MODEL_REGISTRY, LLMAgent
 from hedge_fund.tui.keys import apply_credentials
-
 
 DEFAULT_MODEL = "gemini-2.5-flash"
 DEFAULT_AGENTS = ["buffett", "munger"]

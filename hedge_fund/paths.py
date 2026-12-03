@@ -22,7 +22,7 @@ from pathlib import Path
 
 USER_DIR = Path.home() / ".hedge-fund"
 MANDATES_DIR = USER_DIR / "mandates"
-PAPER_DIR = USER_DIR / "paper"
+PAPER_DIR = Path(os.environ.get("HEDGE_FUND_PAPER_DIR") or (USER_DIR / "paper")).expanduser()
 RESEARCH_DIR = USER_DIR / "research"
 CACHE_DIR = USER_DIR / "cache"
 ENV_PATH = USER_DIR / ".env"
