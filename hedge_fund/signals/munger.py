@@ -3,7 +3,7 @@
 A stylized approximation of Munger's public investment philosophy (see
 VISION.md: these personas are not the actual individuals and not
 endorsements). The persona is ONLY a system prompt — all machinery lives in
-LLMAgent; all data comes from the point-in-time FundamentalsSnapshot.
+LLMAgent; all fundamentals come from the shared FundamentalsSnapshot.
 """
 
 from __future__ import annotations

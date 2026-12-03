@@ -1,6 +1,6 @@
-"""Pydantic models for Financial Datasets API responses.
+"""Normalized Pydantic models for market-data provider responses.
 
-Field names and nullability match the FD backend serializers.
+Field names and nullability match the DataClient contract.
 All models use ``extra="ignore"`` for forward-compatibility.
 """
 

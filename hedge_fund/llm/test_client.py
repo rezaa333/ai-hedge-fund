@@ -9,8 +9,10 @@ call the API.
 from __future__ import annotations
 
 import json
+import sys
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
+from types import ModuleType, SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
@@ -40,6 +42,24 @@ from hedge_fund.signals.test_llm_agents import (
     FakeLLM,
     MockDataClient,
 )
+
+
+def test_google_requests_are_spaced(monkeypatch):
+    now = [0.0]
+    delays = []
+
+    def sleep(seconds):
+        delays.append(seconds)
+        now[0] += seconds
+
+    monkeypatch.setattr(client_module.time, "monotonic", lambda: now[0])
+    monkeypatch.setattr(client_module.time, "sleep", sleep)
+
+    client_module._pace_google_request("rate-test")
+    client_module._pace_google_request("rate-test")
+
+    assert delays == [pytest.approx(4.0)]
+
 
 # One model id per provider, taken from the registry so this test fails loudly
 # if a provider is dropped from api_models.json.
@@ -104,6 +124,58 @@ def test_provider_for_reads_the_registry():
     assert provider_for("gpt-6-sol") == "OpenAI"
     assert provider_for("gpt-6-astra") == "OpenAI"
     assert provider_for("not-a-model") is None
+
+
+def test_gemini_2_5_flash_routes_to_google():
+    assert provider_for("gemini-2.5-flash") == "Google"
+
+
+def test_google_client_uses_api_key_header(monkeypatch, keyed):
+    api_key = "AQ.test-key"
+    monkeypatch.setenv("GOOGLE_API_KEY", api_key)
+    captured = {}
+
+    class FakeHttpOptions:
+        def __init__(self, **kwargs):
+            self.kwargs = kwargs
+
+    class FakeClient:
+        def __init__(self, *, api_key, http_options):
+            captured.update(api_key=api_key, http_options=http_options)
+            self.models = self
+
+        def generate_content(self, **kwargs):
+            captured["request"] = kwargs
+            return SimpleNamespace(text='{"signal":"hold"}')
+
+    google_module = ModuleType("google")
+    google_module.__path__ = []
+    genai_module = ModuleType("google.genai")
+    genai_module.Client = FakeClient
+    types_module = ModuleType("google.genai.types")
+    types_module.HttpOptions = FakeHttpOptions
+    types_module.GenerateContentConfig = lambda **kwargs: kwargs
+    genai_module.types = types_module
+    google_module.genai = genai_module
+    monkeypatch.setitem(sys.modules, "google", google_module)
+    monkeypatch.setitem(sys.modules, "google.genai", genai_module)
+    monkeypatch.setitem(sys.modules, "google.genai.types", types_module)
+
+    llm = make_llm("gemini-2.5-flash")
+
+    assert llm.model == "gemini-2.5-flash"
+    assert captured["api_key"] == api_key
+    headers = captured["http_options"].kwargs["headers"]
+    assert headers["x-goog-api-key"] == api_key
+    assert llm.complete("Return JSON", "Analyze AAPL") == '{"signal":"hold"}'
+    assert captured["request"] == {
+        "model": "gemini-2.5-flash",
+        "contents": "Analyze AAPL",
+        "config": {
+            "system_instruction": "Return JSON",
+            "max_output_tokens": 4096,
+        },
+    }
 
 
 class FakeChunk:
@@ -279,7 +351,7 @@ def test_cli_jev_cycle_and_saved_replay(tmp_path, monkeypatch, http, capsys):
     monkeypatch.setenv("HEDGE_FUND_LLM_MODEL", "claude-opus-5")
     monkeypatch.setattr(run, "ensure_mandates_dir", lambda: tmp_path)
     monkeypatch.setattr(paths, "RESEARCH_DIR", tmp_path / "research")
-    monkeypatch.setattr(run, "FDClient", lambda meter=None: FinancialFixtures(metrics=_history()))
+    monkeypatch.setattr(run, "YFinanceClient", lambda meter=None: FinancialFixtures(metrics=_history()))
     monkeypatch.setattr(run, "CachedDataClient", lambda raw: raw)
     monkeypatch.setattr(llm_agent, "PromptCache", lambda: PromptCache(tmp_path / "llm"))
     # A backtest blinds the agents, and a blind prompt sizes the company

@@ -9,6 +9,7 @@ that compose these live in paper.py.
 
 from __future__ import annotations
 
+import logging
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
@@ -18,7 +19,7 @@ from rich.table import Table
 from rich.text import Text
 
 from hedge_fund.backtesting import performance_metrics
-from hedge_fund.data import FDClient, FDClientError, has_data_credential, PriceSnapshot
+from hedge_fund.data import PriceSnapshot, YFinanceClient, YFinanceClientError
 from hedge_fund.data.bars import bar_time, bars_per_day, is_intraday
 from hedge_fund.data.sessions import NEW_YORK
 from hedge_fund.fund import FundSpec
@@ -42,6 +43,7 @@ APP_HALT = "halted in the app"
 
 
 LIVE_REFRESH = 30  # seconds between quote refreshes while the paper list is up
+logger = logging.getLogger(__name__)
 
 
 class PaperSnapshot:
@@ -298,18 +300,17 @@ def paper_detail(
 
 
 def fetch_snapshots(tickers: list[str]) -> dict[str, PriceSnapshot]:
-    """One real-time quote per ticker, fetched together. Empty when there is
-    no credential to ask with or the API refuses: the pane then shows the
-    last close and nothing else, which is the honest fallback."""
-    if not tickers or not has_data_credential():
+    """One real-time quote per ticker, fetched together."""
+    if not tickers:
         return {}
     quotes: dict[str, PriceSnapshot] = {}
     try:
-        with FDClient() as fd, ThreadPoolExecutor(max_workers=min(8, len(tickers))) as pool:
+        with YFinanceClient() as fd, ThreadPoolExecutor(max_workers=min(8, len(tickers))) as pool:
             for ticker, snapshot in zip(tickers, pool.map(fd.get_snapshot, tickers)):
                 if snapshot is not None:
                     quotes[ticker] = snapshot
-    except FDClientError:
+    except YFinanceClientError:
+        logger.exception("Could not refresh Yahoo Finance quotes")
         return {}
     return quotes
 

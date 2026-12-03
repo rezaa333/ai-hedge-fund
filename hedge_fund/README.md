@@ -5,8 +5,10 @@
 > See [`../VISION.md`](../VISION.md) and [`../ROADMAP.md`](../ROADMAP.md) for
 > where this is headed.
 
-v2 rebuilds the fund as a persistent, point-in-time-honest system, mirroring a
-real shop's hierarchy:
+v2 rebuilds the fund as a persistent, provider-aware system, mirroring a
+real shop's hierarchy. Point-in-time guarantees depend on the selected data
+provider; the default free Yahoo Finance source does not guarantee historical
+fundamentals were available on their estimated filing dates:
 
 ```
 FUND      =  capital slices over STRATEGIES   (master risk on the netted book)
@@ -47,10 +49,9 @@ made at session T's close is executed at T+1's close, in both modes.
 ```bash
 poetry install                          # dependencies
 
-# .env needs (at repo root):
-#   FINANCIAL_DATASETS_API_KEY=...      # market/fundamentals data
-#   X402_WALLET_PRIVATE_KEY=0x...       # or pay per call with x402 (needs aihf[x402])
-#   ANTHROPIC_API_KEY=...               # only for LLM agents (Buffett)
+# Yahoo Finance provides market prices and fundamentals for free.
+# .env needs a model-provider key only when using LLM agents, e.g.:
+#   GOOGLE_API_KEY=...                  # for gemini-3.8-flash
 
 # THE command. No arguments: launch the interactive app (a Textual TUI).
 # Two modes: paper trading (your funds — run the next session behind an
@@ -82,8 +83,10 @@ poetry run aihf paper resume alpha
 poetry run pytest hedge_fund/
 ```
 
-All API responses cache to disk (`~/.hedge-fund/cache/`), so reruns are fast,
-free, and work offline once warmed.
+Yahoo Finance responses cache to disk (`~/.hedge-fund/cache/`), so reruns are
+fast and may work offline once warmed. Yahoo historical financial statements
+can be revised and do not provide reliable filing timestamps; use them for
+discovery and paper trading, not as guaranteed point-in-time backtest data.
 
 ### What lives where (`~/.hedge-fund/`)
 
@@ -110,12 +113,12 @@ job cannot keep trading into a broken book.
 ## Architecture
 
 ```
-Data (point-in-time) → Alpha models → Portfolio → Risk → Execution → Ledger
+Data (provider-aware) → Alpha models → Portfolio → Risk → Execution → Ledger
 ```
 
 | Module | What | Status |
 |--------|------|--------|
-| `data/` | `DataClient` protocol, Financial Datasets client, disk cache | ✅ |
+| `data/` | `DataClient` protocol, free Yahoo Finance client, optional Financial Datasets client, disk cache | ✅ |
 | `signals/` | `AlphaModel` interface, PEAD, `LLMAgent` + 5 investor personas | ✅ |
 | `llm/` | LLM provider protocol, Anthropic client, prompt cache | ✅ |
 | `features/` | Point-in-time fundamentals snapshot (more features planned) | ◐ |
@@ -134,9 +137,10 @@ Data (point-in-time) → Alpha models → Portfolio → Risk → Execution → L
 
 ## Principles (non-negotiable)
 
-- **Point-in-time by construction.** On any simulated date, only data actually
-  filed by then is visible — the data layer filters on filing date, not report
-  period. No lookahead, ever.
+- **Provider-specific historical honesty.** The Financial Datasets client
+  filters fundamentals by filing date. Yahoo Finance (the default) supplies
+  current/revisable fundamentals and estimated filing dates, so its historical
+  fundamentals are not guaranteed point-in-time and may contain lookahead.
 - **Fail loud.** Infrastructure failures raise; only genuine "no data" returns
   empty. A silent empty would poison a backtest as a fake "no signal."
 - **The LLM never touches the trade.** Agents form *views* and *narrate*;

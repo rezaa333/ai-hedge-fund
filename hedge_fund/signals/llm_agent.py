@@ -1,6 +1,6 @@
 """LLMAgent — base class for LLM investor agents (the second AlphaModel flavor).
 
-An LLMAgent reasons over a point-in-time FundamentalsSnapshot in a persona's
+An LLMAgent reasons over a FundamentalsSnapshot in a persona's
 voice and emits the same Signal every quant model does. The base class owns
 all the machinery; a persona is just a name + a system prompt:
 
@@ -73,7 +73,7 @@ class LLMAgent(AlphaModel):
             snapshot = self.build_snapshot(ticker, date, data_client)
         except InsufficientData as exc:
             return self._abstain(ticker, date, f"insufficient data: {exc}")
-        # Any other data-layer exception (e.g. FDClientError) propagates.
+        # Any other data-layer exception propagates.
 
         system = self.get_system_prompt()
         user = self.build_user_prompt(snapshot)

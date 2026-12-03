@@ -11,12 +11,11 @@ an unchanged prompt, which means the prompt cache answers and no model is
 called. A new headline, a filing, or the price crossing a band changes the
 block, and only then is the analyst asked again.
 
-Everything is point-in-time by construction: the price is the quote the
-data client gives at the bar (the engine pins it to the clock's print, so it
-is the bar's own and never the wire's), headlines are dated up to the bar,
-filings time-stamped up to the bar. A backtest at a bar in 2024 sees exactly
-what the day had shown by then. No minute history is read here: Financial
-Datasets has none, and a live fund needs none.
+The price is the quote the data client gives at the bar (the engine pins it
+to the clock's print, so it is the bar's own and never the wire's), headlines
+and filings are filtered to the bar time. Yahoo news and filing dates are not
+guaranteed point-in-time records. Minute bars are only available for recent
+history from Yahoo Finance.
 """
 
 from __future__ import annotations

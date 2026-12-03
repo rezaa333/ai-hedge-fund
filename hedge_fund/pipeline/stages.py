@@ -39,7 +39,7 @@ from hedge_fund.signals import get_investment_approach
 # days, enough for the 20 bars liquidity needs; 100 days (about 68 trading
 # bars, over the model's 60-bar minimum) when a factor limit needs betas
 # fitted on it. Short on purpose: with the 260-day default backtest the
-# replay stays inside the 365 days x402 serves a wallet.
+# replay needs about 360 days of price history.
 _HISTORY_DAYS = 30
 _FACTOR_HISTORY_DAYS = 100
 _LIQUIDITY_BARS = 20

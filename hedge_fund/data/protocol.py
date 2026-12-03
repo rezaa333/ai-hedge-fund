@@ -41,8 +41,9 @@ class DataClient(Protocol):
     must RAISE — a provider that silently returns empty on failure poisons
     backtests, because missing data is indistinguishable from "no signal".
 
-    get_financial_metrics must be point-in-time: return only data that was
-    publicly filed by *end_date*, not data whose fiscal period ended by then.
+    get_financial_metrics should return only data available by *end_date*.
+    Providers that cannot establish filing dates must document that limitation;
+    their historical fundamentals are not suitable for point-in-time backtests.
     screen must be too: *as_of* is required, and the answer uses only filings
     public on or before it.
     """

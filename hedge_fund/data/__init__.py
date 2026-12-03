@@ -1,7 +1,8 @@
-"""v2 data pipeline — data provider protocol, FD client, and response models."""
+"""v2 data pipeline — market-data providers, cache, and response models."""
 
 from hedge_fund.data.cached import CachedDataClient
 from hedge_fund.data.client import CallMeter, FDClient, FDClientError, has_data_credential
+from hedge_fund.data.yfinance import BuffettFundamentals, YFinanceClient, YFinanceClientError
 from hedge_fund.data.models import (
     CompanyFacts,
     CompanyNews,
@@ -19,6 +20,7 @@ from hedge_fund.data.screener import OrderBy, ScreenerFields, ScreenFilter, Scre
 
 __all__ = [
     "CachedDataClient",
+    "BuffettFundamentals",
     "CallMeter",
     "CompanyFacts",
     "CompanyNews",
@@ -37,5 +39,7 @@ __all__ = [
     "ScreenFilter",
     "ScreenRow",
     "ScreenerFields",
+    "YFinanceClient",
+    "YFinanceClientError",
     "has_data_credential",
 ]

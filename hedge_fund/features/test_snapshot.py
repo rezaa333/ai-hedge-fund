@@ -74,9 +74,18 @@ def test_a_bar_asks_for_filings_by_its_date_and_keeps_the_bar_as_its_as_of():
 
 
 def test_insufficient_data_raises():
-    client = MockDataClient(metrics=_history(3))  # below MIN_PERIODS
+    client = MockDataClient(metrics=[])
     with pytest.raises(InsufficientData):
         build_snapshot("TEST", "2025-01-15", client)
+
+
+@pytest.mark.parametrize("period_count", [1, 2])
+def test_snapshot_accepts_short_history(period_count):
+    snapshot = build_snapshot(
+        "TEST", "2025-01-15", MockDataClient(metrics=_history(period_count))
+    )
+
+    assert len(snapshot.periods) == period_count
 
 
 def test_aggregates():
@@ -138,7 +147,7 @@ def test_render_contains_the_facts():
     text = snap.render()
     assert "2025-01-15" not in text  # as_of must never leak into the prompt
     assert "2024-12-31" in text
-    assert "publicly filed" in text
+    assert "filing dates below may be estimates" in text
 
 
 def test_blind_render_withholds_ticker_dates_and_dollars():

@@ -9,9 +9,11 @@ fetched again after. `live=True` gives the date-less "latest" answers
 (earnings, company facts) the same ten minutes, for a process that stays
 up all day and would otherwise never see a new filing.
 
-    fd = CachedDataClient(FDClient())
-    prices = fd.get_prices("AAPL", "2024-01-01", "2024-12-31")  # API call
-    prices = fd.get_prices("AAPL", "2024-01-01", "2024-12-31")  # disk, ~0ms
+    from hedge_fund.data.yfinance import YFinanceClient
+
+    data = CachedDataClient(YFinanceClient())
+    prices = data.get_prices("AAPL", "2024-01-01", "2024-12-31")  # Yahoo Finance
+    prices = data.get_prices("AAPL", "2024-01-01", "2024-12-31")  # disk, ~0ms
 
 Failure semantics are inherited: only successful responses are cached, and
 errors from the wrapped client propagate (fail-loud preserved). Pass

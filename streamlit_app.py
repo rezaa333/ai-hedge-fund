@@ -1,0 +1,513 @@
+"""Touch-friendly Streamlit dashboard for the hedge-fund engine."""
+
+from __future__ import annotations
+
+import html
+import math
+import os
+from datetime import date, timedelta
+
+import pandas as pd
+import streamlit as st
+
+from buffett_auto_runner import (
+    AUTO_FUND_NAME,
+    is_running as auto_trader_is_running,
+    start_auto_trader,
+    stop_auto_trader,
+)
+from hedge_fund.backtesting import backtest_fund, save_result
+from discover_buffett_stocks import load_constituents, screen_constituents
+from hedge_fund.data import CachedDataClient, YFinanceClient
+from hedge_fund.fund import Fund, FundSpec, custom_strategy, normalize_universe
+from hedge_fund.llm.client import make_llm
+from hedge_fund.llm.registry import load_api_models, provider_for
+from hedge_fund.paper import Ledger, NothingDue, deploy, list_deployed, load_deployed, tick
+from hedge_fund.paths import PAPER_DIR
+from hedge_fund.risk.limits import RiskLimits
+from hedge_fund.signals import ALPHA_MODEL_REGISTRY, LLMAgent
+from hedge_fund.tui.keys import apply_credentials
+
+
+DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_AGENTS = ["buffett", "munger"]
+RISK_LIMITS = RiskLimits(
+    max_position_pct=0.25,
+    max_gross_exposure=1.0,
+    halve_drawdown_pct=0.10,
+    max_drawdown_pct=0.20,
+)
+
+
+def build_spec(name: str, agent_names: list[str], capital: float) -> FundSpec:
+    """Build a conservative weekly mandate from the selected investor agents."""
+    return FundSpec(
+        schema_version=2,
+        name=name,
+        strategies=[custom_strategy(agent_names)],
+        risk=RISK_LIMITS,
+        capital=capital,
+        rebalance="weekly",
+    )
+
+
+def build_fund(spec: FundSpec, model_id: str, *, blind: bool = False) -> Fund:
+    """Inject the selected provider client into the mandate's LLM agents."""
+    if provider_for(model_id) != "Google":
+        raise ValueError(f"{model_id!r} is not registered as a Google model")
+    llm = make_llm(model=model_id)
+    models = {}
+    for strategy in spec.strategies:
+        staff = []
+        for model in strategy.models:
+            model_class = ALPHA_MODEL_REGISTRY[model.name]
+            if not issubclass(model_class, LLMAgent):
+                raise ValueError(f"{model.name!r} is not an LLM investor agent")
+            staff.append(model_class(llm=llm, blind=blind))
+        models[strategy.name] = staff
+    return Fund(spec, models=models)
+
+
+def _signal_table(record) -> pd.DataFrame:
+    rows = []
+    for phase, cycle in (("Assessed", record.decision), ("Executed", record.executed)):
+        if cycle is None:
+            continue
+        for strategy in cycle.strategies:
+            for signal in strategy.signals:
+                label = signal.metadata.get("signal")
+                if label is None:
+                    label = "bullish" if signal.value > 0 else "bearish" if signal.value < 0 else "neutral"
+                rows.append(
+                    {
+                        "Phase": phase,
+                        "Date": signal.date,
+                        "Agent": signal.model_name,
+                        "Ticker": signal.ticker,
+                        "Signal": label,
+                        "Confidence": signal.metadata.get("confidence"),
+                        "Conviction": signal.value,
+                        "Reasoning": signal.reasoning or "",
+                    }
+                )
+    return pd.DataFrame(rows)
+
+
+def _portfolio_table(record) -> pd.DataFrame:
+    rows = []
+    nav = record.nav
+    for ticker, shares in sorted(record.positions.items()):
+        mark = record.marks.get(ticker)
+        market_value = shares * mark if mark is not None else None
+        rows.append(
+            {
+                "Ticker": ticker,
+                "Shares": shares,
+                "Mark": mark,
+                "Market value": market_value,
+                "Weight": market_value / nav if market_value is not None and nav else None,
+            }
+        )
+    rows.append(
+        {
+            "Ticker": "CASH",
+            "Shares": None,
+            "Mark": None,
+            "Market value": record.cash,
+            "Weight": record.cash / nav if nav else None,
+        }
+    )
+    return pd.DataFrame(rows)
+
+
+def _render_html_table(table: pd.DataFrame) -> None:
+    html = table.to_html(index=False, escape=True, na_rep="—", border=0)
+    st.markdown(f'<div style="overflow-x: auto;">{html}</div>', unsafe_allow_html=True)
+
+
+def _render_svg_line_chart(curve: pd.DataFrame) -> None:
+    """Render a compact line chart directly as SVG, without charting imports."""
+    if curve.empty or not len(curve.columns):
+        raise ValueError("chart needs at least one dated series")
+    values = curve.to_numpy(dtype=float)
+    if not all(math.isfinite(float(value)) for value in values.flat):
+        raise ValueError("chart series contain non-finite values")
+
+    width, height = 900, 360
+    left, right, top, bottom = 78, 24, 28, 62
+    plot_width, plot_height = width - left - right, height - top - bottom
+    minimum, maximum = float(values.min()), float(values.max())
+    if minimum == maximum:
+        padding = max(abs(minimum) * 0.02, 1.0)
+        minimum, maximum = minimum - padding, maximum + padding
+
+    def x_position(index: int) -> float:
+        return left + index * plot_width / max(len(curve.index) - 1, 1)
+
+    def y_position(value: float) -> float:
+        return top + (maximum - value) * plot_height / (maximum - minimum)
+
+    parts = [f'<svg viewBox="0 0 {width} {height}" role="img" ' f'aria-label="{html.escape(", ".join(map(str, curve.columns)))} NAV comparison chart" ' 'xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">']
+    for tick in range(5):
+        value = maximum - tick * (maximum - minimum) / 4
+        y = y_position(value)
+        parts.append(f'<line x1="{left}" y1="{y:.1f}" x2="{width-right}" y2="{y:.1f}" ' 'stroke="#d9dee7" stroke-width="1"/>')
+        parts.append(f'<text x="{left-10}" y="{y+4:.1f}" text-anchor="end" ' 'font-size="12" fill="#52606d">' f"${value:,.0f}</text>")
+
+    colors = ("#1877c9", "#e07a24", "#2a9d68", "#8854a0")
+    for series_index, column in enumerate(curve.columns):
+        points = " ".join(f"{x_position(index):.1f},{y_position(float(value)):.1f}" for index, value in enumerate(curve[column].to_numpy(dtype=float)))
+        color = colors[series_index % len(colors)]
+        parts.append(f'<polyline points="{points}" fill="none" stroke="{color}" ' 'stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>')
+        if len(curve.index) == 1:
+            parts.append(f'<circle cx="{x_position(0):.1f}" cy="{y_position(float(values[0, series_index])):.1f}" ' f'r="4" fill="{color}"/>')
+        legend_x = left + series_index * 190
+        label = html.escape(str(column))
+        parts.append(f'<line x1="{legend_x}" y1="14" x2="{legend_x+22}" y2="14" ' f'stroke="{color}" stroke-width="3"/>' f'<text x="{legend_x+29}" y="18" font-size="12" fill="#263238">{label}</text>')
+
+    label_indices = sorted({round(i * (len(curve.index) - 1) / 4) for i in range(5)})
+    for index in label_indices:
+        label = html.escape(str(curve.index[index])[:10])
+        parts.append(f'<text x="{x_position(index):.1f}" y="{height-24}" text-anchor="middle" ' f'font-size="12" fill="#52606d">{label}</text>')
+    parts.append("</svg>")
+    st.markdown(
+        f'<div style="overflow-x:auto">{"".join(parts)}</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def _render_results(result, *, backtest: bool, saved_path: str | None = None) -> None:
+    record = result.records[-1] if backtest else result
+    st.subheader("Latest signals")
+    signals = _signal_table(record)
+    if signals.empty:
+        st.info("No analyst signals were recorded for this session.")
+    else:
+        _render_html_table(signals)
+
+    st.subheader("Portfolio")
+    _render_html_table(_portfolio_table(record))
+    st.metric("Net asset value", f"${record.nav:,.2f}")
+
+    if backtest:
+        metrics = result.metrics
+        st.subheader("Backtest summary")
+        columns = st.columns(4)
+        columns[0].metric("Total return", f"{metrics.total_return_pct:.2%}")
+        columns[1].metric("Benchmark return", f"{metrics.benchmark_return_pct:.2%}")
+        columns[2].metric("Sharpe ratio", f"{metrics.sharpe_ratio:.2f}")
+        columns[3].metric("Max drawdown", f"{metrics.max_drawdown_pct:.2%}")
+        curve = pd.DataFrame(
+            {"Fund": result.nav, result.benchmark: result.benchmark_nav},
+            index=pd.to_datetime(result.dates),
+        )
+        _render_svg_line_chart(curve)
+        st.caption(f"Research result saved to `{saved_path}`.")
+    elif record.executed is None and record.decision is not None:
+        st.info("This tick recorded the assessment. The paper broker executes it on the next due session.")
+
+
+def _render_paper_history() -> None:
+    st.subheader("Saved paper-trading history")
+    directories = list_deployed(PAPER_DIR)
+    if not directories:
+        st.info("No saved paper funds yet.")
+        return
+
+    for directory in directories:
+        deployed = load_deployed(directory)
+        records = Ledger(directory).records()
+        st.markdown(f"**{deployed.name} — {len(records)} saved sessions**")
+        st.caption(f"Universe: {', '.join(deployed.universe)}")
+        if not records:
+            st.info("This fund has not recorded a paper session yet.")
+            continue
+
+        sessions = pd.DataFrame(
+            [
+                {
+                    "Session": record.session,
+                    "NAV": record.nav,
+                    "Signals": len(_signal_table(record)),
+                    "Holdings": len(record.positions),
+                }
+                for record in records
+            ]
+        )
+        _render_html_table(sessions)
+
+        for record in records:
+            with st.expander(f"{deployed.name} · {record.session} — NAV ${record.nav:,.2f}"):
+                st.markdown("**Signals**")
+                signals = _signal_table(record)
+                if signals.empty:
+                    st.info("No analyst signals were recorded for this session.")
+                else:
+                    _render_html_table(signals)
+                st.markdown("**Portfolio holdings**")
+                _render_html_table(_portfolio_table(record))
+
+
+def _render_performance_tracker() -> None:
+    st.header("Performance Tracker")
+    directories = list_deployed(PAPER_DIR)
+    if not directories:
+        st.info("Start the auto-trader or run a paper session to begin a performance record.")
+        return
+
+    names = [directory.name for directory in directories]
+    default = names.index(AUTO_FUND_NAME) if AUTO_FUND_NAME in names else 0
+    selected = st.selectbox("Paper fund", names, index=default, key="performance_fund")
+    directory = next(path for path in directories if path.name == selected)
+    deployed = load_deployed(directory)
+    records = Ledger(directory).records()
+    initial_capital = deployed.spec.capital
+    latest = records[-1] if records else None
+    nav = latest.nav if latest is not None else initial_capital
+    cash = latest.cash if latest is not None else initial_capital
+    invested = sum(abs(shares) * latest.marks[ticker] for ticker, shares in latest.positions.items()) if latest is not None else 0.0
+    columns = st.columns(3)
+    columns[0].metric("Total return", f"{nav / initial_capital - 1:.2%}")
+    columns[1].metric("Cash", f"${cash:,.2f}")
+    columns[2].metric("Invested holdings", f"${invested:,.2f}")
+
+    if not records:
+        st.info("No completed paper sessions are available to chart yet.")
+        return
+
+    spy_start = records[0].benchmark_close
+    curve = pd.DataFrame(
+        {
+            "Fund NAV": [record.nav for record in records],
+            "SPY (capital-normalized)": [initial_capital * record.benchmark_close / spy_start for record in records],
+        },
+        index=pd.to_datetime([record.session for record in records]),
+    )
+    _render_svg_line_chart(curve)
+    st.caption(f"Benchmark: {records[-1].benchmark}. Values are normalized to ${initial_capital:,.0f} starting capital.")
+
+    trades = []
+    for record in reversed(records):
+        if record.executed is None:
+            continue
+        for fill in record.executed.fills:
+            trades.append(
+                {
+                    "Session": record.session,
+                    "Ticker": fill.ticker,
+                    "Side": fill.side.title(),
+                    "Shares": fill.quantity,
+                    "Fill price": fill.price,
+                    "Notional": fill.quantity * fill.price,
+                }
+            )
+    st.subheader("Trade History")
+    if trades:
+        _render_html_table(pd.DataFrame(trades))
+    else:
+        st.info("No paper trades have been filled yet.")
+
+
+def _render_buffett_screener() -> None:
+    st.header("Buffett Stock Screener")
+    st.caption("Current Yahoo Finance fundamentals for S&P 500 constituents: ROE > 15%, " "positive free cash flow, trailing P/E up to 25, and debt/equity up to 0.50.")
+    top = st.number_input("Top candidates per cycle", min_value=1, max_value=25, value=10, step=1)
+    scan, toggle = st.columns(2)
+    if scan.button("Scan S&P 500", key="scan_buffett"):
+        try:
+            with st.spinner("Screening S&P 500 fundamentals..."):
+                with YFinanceClient() as market_data:
+                    candidates, failures = screen_constituents(
+                        load_constituents(markets=("US",)),
+                        top=int(top),
+                        client=market_data,
+                    )
+            st.session_state["buffett_candidates"] = candidates
+            st.session_state["buffett_scan_failures"] = failures
+        except Exception as exc:
+            st.error(f"Screen failed ({type(exc).__name__}): {exc}")
+
+    running = auto_trader_is_running()
+    if toggle.button(
+        "Stop Continuous Auto-Trader" if running else "Start Continuous Auto-Trader",
+        type="primary",
+        key="toggle_buffett_auto_trader",
+    ):
+        try:
+            if running:
+                if stop_auto_trader():
+                    st.success("Stop requested; the worker will finish its current paper cycle.")
+                else:
+                    st.info("The auto-trader is not running.")
+            else:
+                if not os.environ.get("GOOGLE_API_KEY"):
+                    raise ValueError("Set GOOGLE_API_KEY in Codespaces secrets or .env first.")
+                pid = start_auto_trader(int(top))
+                st.success(f"Continuous paper trading started (worker pid {pid}).")
+        except (OSError, RuntimeError, ValueError) as exc:
+            st.error(f"Auto-trader action failed ({type(exc).__name__}): {exc}")
+    st.caption("The worker scans once per due US market session and trades only in the simulated paper broker. " "Buffett and Munger use Gemini 2.5 Flash with paced requests; the engine's deterministic risk limits " "serve as the risk manager.")
+    if auto_trader_is_running():
+        st.success("Continuous Auto-Trader is running.")
+    else:
+        st.info("Continuous Auto-Trader is stopped.")
+
+    candidates = st.session_state.get("buffett_candidates", [])
+    failures = st.session_state.get("buffett_scan_failures", 0)
+    if candidates:
+        st.caption(f"{failures} lookup failures; current fundamentals are not point-in-time historical data.")
+        table = pd.DataFrame(
+            [
+                {
+                    "Ticker": candidate.ticker,
+                    "Company": candidate.name,
+                    "ROE": candidate.roe,
+                    "Trailing P/E": candidate.trailing_pe,
+                    "Debt / equity": candidate.debt_to_equity,
+                    "Free cash flow": candidate.free_cash_flow,
+                    "Score": candidate.score,
+                }
+                for candidate in candidates
+            ]
+        )
+        _render_html_table(table)
+    elif "buffett_candidates" in st.session_state:
+        st.warning("No companies met all screening criteria.")
+
+
+def _run_backtest(
+    spec: FundSpec,
+    model_id: str,
+    tickers: list[str],
+    start: date,
+    end: date,
+):
+    with YFinanceClient() as market_data:
+        client = CachedDataClient(market_data)
+        fund = build_fund(spec, model_id, blind=True)
+        result = backtest_fund(
+            fund,
+            start.isoformat(),
+            end.isoformat(),
+            client,
+            tickers,
+        )
+    return result, save_result(result)
+
+
+def _run_paper(spec: FundSpec, model_id: str, tickers: list[str], fund_name: str):
+    directory = PAPER_DIR / fund_name
+    if directory.exists():
+        deployed = load_deployed(directory)
+        if deployed.spec != spec or deployed.universe != tickers:
+            raise ValueError(f"Paper fund {fund_name!r} already exists with a different mandate or ticker list. " "Choose a new fund name or restore its original settings.")
+    else:
+        deploy(fund_name, spec, tickers)
+
+    with YFinanceClient() as market_data:
+        client = CachedDataClient(market_data)
+        return tick(
+            directory,
+            client,
+            build_fund=lambda deployed_spec: build_fund(deployed_spec, model_id),
+        )
+
+
+def main() -> None:
+    apply_credentials()
+    st.set_page_config(page_title="AI Hedge Fund Dashboard", layout="wide")
+    st.markdown(
+        """
+        <style>
+        .stButton button { min-height: 3.2rem; font-size: 1.05rem; width: 100%; }
+        div[data-testid="stTextInput"] input,
+        div[data-testid="stNumberInput"] input { min-height: 2.8rem; }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.title("AI Hedge Fund Dashboard")
+    st.caption("Research and simulated paper trading powered by the existing hedge_fund engine.")
+    st.info("Paper mode uses a simulated broker; it does not place live trades. Market data is provided by Yahoo Finance.")
+
+    _render_performance_tracker()
+    _render_buffett_screener()
+
+    models = [model_id for _, model_id, provider in load_api_models() if provider == "Google"]
+    if DEFAULT_MODEL not in models:
+        models.insert(0, DEFAULT_MODEL)
+    selected_model = st.selectbox(
+        "Gemini model",
+        models,
+        index=models.index(DEFAULT_MODEL),
+    )
+    if not os.environ.get("GOOGLE_API_KEY"):
+        st.warning("Set GOOGLE_API_KEY in the Codespaces environment or in .env before running an agent.")
+
+    agents = [name for name, model_class in ALPHA_MODEL_REGISTRY.items() if issubclass(model_class, LLMAgent)]
+    selected_agents = st.multiselect(
+        "Investor agents",
+        agents,
+        default=[name for name in DEFAULT_AGENTS if name in agents],
+        format_func=lambda name: name.replace("_", " ").title(),
+    )
+    left, right = st.columns(2)
+    with left:
+        tickers_text = st.text_input("Tickers (comma-separated)", "AAPL, MSFT")
+        capital = st.number_input(
+            "Starting capital ($)",
+            min_value=1_000.0,
+            value=100_000.0,
+            step=5_000.0,
+        )
+    mode = st.radio("Run type", ["Backtest", "Paper trading"], horizontal=True)
+    start = end = None
+    fund_name = None
+    if mode == "Backtest":
+        with right:
+            end = st.date_input("Backtest end", value=date.today() - timedelta(days=1))
+            start = st.date_input("Backtest start", value=date.today() - timedelta(days=91))
+    else:
+        with right:
+            fund_name = st.text_input("Paper fund name", "streamlit-paper")
+
+    run_clicked = st.button(
+        "Run backtest" if mode == "Backtest" else "Run paper session",
+        type="primary",
+    )
+    if run_clicked:
+        try:
+            if not selected_agents:
+                raise ValueError("Select at least one investor agent.")
+            if not os.environ.get("GOOGLE_API_KEY"):
+                raise ValueError("GOOGLE_API_KEY is not set; add it to Codespaces secrets or .env.")
+            tickers = normalize_universe(tickers_text.split(","))
+            name = fund_name.strip() if fund_name is not None else "streamlit-backtest"
+            spec = build_spec(name, selected_agents, capital)
+            if mode == "Backtest":
+                if start is None or end is None or start >= end:
+                    raise ValueError("Backtest start must be before its end.")
+                with st.spinner("Running historical backtest..."):
+                    result, saved_path = _run_backtest(spec, selected_model, tickers, start, end)
+                st.session_state["dashboard_result"] = (result, True, str(saved_path))
+            else:
+                with st.spinner("Running one paper session..."):
+                    try:
+                        result = _run_paper(spec, selected_model, tickers, name)
+                    except NothingDue as exc:
+                        st.info(f"No new paper session is due yet. Saved history is shown below. {exc}")
+                    else:
+                        st.success(f"Recorded paper session {result.session}.")
+        except Exception as exc:
+            st.error(f"Run failed ({type(exc).__name__}): {exc}")
+
+    if mode == "Paper trading":
+        _render_paper_history()
+    else:
+        saved_result = st.session_state.get("dashboard_result")
+        if saved_result is not None:
+            _render_results(saved_result[0], backtest=True, saved_path=saved_result[2])
+
+
+if __name__ == "__main__":
+    main()

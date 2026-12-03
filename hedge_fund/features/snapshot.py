@@ -1,10 +1,9 @@
-"""Point-in-time fundamentals snapshot — the shared input for LLM analysts.
+"""Fundamentals snapshot — the shared input for LLM analysts.
 
-A `FundamentalsSnapshot` is everything an investor agent is allowed to know
-about a company as of a given date: a history of financial metrics (each row
-provably public by `as_of` — the data layer filters on filing_date, not
-report_period) plus a few derived aggregates computed here in Python so the
-LLM reasons over facts instead of re-deriving arithmetic.
+A `FundamentalsSnapshot` is the available history of financial metrics for a
+company as of a given date, plus derived aggregates computed here in Python.
+Whether filing dates are exact depends on the provider: Yahoo Finance dates
+are estimates and its historical financials can be restated.
 
 The snapshot is pure data: build it once, hash it, feed it to any persona.
 `content_hash` is the cache key for LLM calls — an agent only re-reasons
@@ -22,13 +21,13 @@ from pydantic import BaseModel
 from hedge_fund.data.protocol import DataClient
 from hedge_fund.features.breakpoints import MEBreakpoints
 
-# An agent can't say anything defensible about a company with less history
-# than this (one year of ttm rows).
-MIN_PERIODS = 4
+# A single filed period is enough to build a snapshot; longer history only
+# improves the derived trends and year-over-year comparisons.
+MIN_PERIODS = 1
 
 
 class InsufficientData(ValueError):
-    """Not enough point-in-time history to build a snapshot."""
+    """Not enough history to build a fundamentals snapshot."""
 
 
 class PeriodFundamentals(BaseModel):
@@ -110,8 +109,10 @@ class FundamentalsSnapshot(BaseModel):
             f"Company: {self.ticker}"
             + (f"  |  Sector: {self.sector}" if self.sector else "")
             + (f"  |  Industry: {self.industry}" if self.industry else ""),
-            "All figures below were publicly filed by their filing dates. "
-            "Treat the most recent filing shown as the present.",
+            "The provider-reported filing dates below may be estimates. "
+            "Yahoo Finance historical statements may be revised; do not treat "
+            "them as guaranteed point-in-time data. Treat the newest period "
+            "shown as the present.",
             "",
             "Summary:",
             f"  Market cap (latest filed): {_fmt(self.market_cap_latest)}",
@@ -182,7 +183,7 @@ def build_snapshot(
     periods: int = 20,
     breakpoints: MEBreakpoints | None = None,
 ) -> FundamentalsSnapshot:
-    """Build the point-in-time snapshot for (ticker, as_of).
+    """Build a fundamentals snapshot for (ticker, as_of).
 
     `breakpoints`, when given, places the t-0 filed market cap on the size
     distribution of US stocks as of that filing (blind prompts show the

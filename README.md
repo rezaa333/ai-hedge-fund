@@ -39,8 +39,31 @@ aihf
 
 The app asks for keys the first time it needs them and saves them to `~/.hedge-fund/.env` — nothing to configure up front. It needs:
 
-- A [Financial Datasets](https://financialdatasets.ai) API key, for prices, fundamentals, and earnings. Or, instead of a key, the private key of a Base wallet holding USDC: every call then pays for itself with [x402](https://docs.financialdatasets.ai/x402) (`pip install 'aihf[x402]'`; last 365 days of data, non-professional use).
+- Free market prices and fundamentals from Yahoo Finance via `yfinance`; no market-data API key is needed. Yahoo historical fundamentals may be revised and are not guaranteed point-in-time.
 - One model API key for the investor agents. Supported providers: Anthropic, OpenAI, DeepSeek, Google, xAI, Kimi, TypeSafe (Jev).
+
+To run `discover_buffett_stocks.py` with Gemini, configure `GOOGLE_API_KEY`.
+
+The Streamlit dashboard's **Buffett Stock Screener** checks S&P 500
+constituents for ROE above 15%, positive free cash flow, trailing P/E no
+higher than 25, and debt/equity at or below 0.50. **Start Continuous
+Auto-Trader** starts a background paper worker that refreshes that universe
+for each due US market session, then runs the Buffett and Munger agents with
+Gemini 2.5 Flash. The engine's deterministic risk limits are applied to every
+decision. Its hash-chained paper ledger, NAV, holdings, trade history, and
+SPY comparison appear in the dashboard's Performance Tracker.
+
+The worker can also be started from a checkout with:
+
+```bash
+poetry run python buffett_auto_runner.py --continuous --top 10
+```
+
+Press **Stop Continuous Auto-Trader** in the dashboard or send SIGTERM to
+stop it cleanly. All orders use the simulated paper broker in
+`~/.hedge-fund/paper/`; no live trades are placed. Yahoo Finance fundamentals
+are current and may be restated, so this discovery screen is not point-in-time
+historical data.
 
 Keys exported in your shell always win over the saved file.
 
@@ -57,6 +80,16 @@ With no arguments, this launches the interactive terminal app. It has two modes:
 - **Paper trading** — your funds, each with a ledger of real market days and fake money. Highlight a fund to see what its next run will do; press enter to run it through the next completed session (an approval step shows the exact decision about to execute before anything trades), `s` for its full session history, `h`/`r` for the kill switch. Build a new fund from the same list: strategies, capital, cadence, tickers, and it is live. Every session is appended to a hash-chained ledger in `~/.hedge-fund/paper/<name>/`, so NAV is a track record, not a reset.
 - **Backtesting** — replay a fund over history and watch its equity curve draw against its benchmark. Results are saved to `~/.hedge-fund/research/`. Fund definitions live in `~/.hedge-fund/mandates/` and carry no tickers; you pick the universe per backtest.
 
+### Browser dashboard
+
+The touch-friendly Streamlit dashboard wraps the same backtest and simulated paper-trading engine:
+
+```bash
+poetry install
+poetry run streamlit run streamlit_app.py --server.address 0.0.0.0 --server.port 8501
+```
+
+In Codespaces, open forwarded port **8501**. Set `GOOGLE_API_KEY` in Codespaces secrets or `.env` to run Gemini agents. Paper mode only uses the simulated broker; it does not place live trades.
 
 
 ## Development

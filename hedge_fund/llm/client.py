@@ -17,6 +17,7 @@ import json
 import math
 import os
 import re
+import threading
 import time
 from collections.abc import Callable
 from datetime import datetime, timezone
@@ -34,6 +35,9 @@ from hedge_fund.llm.registry import (
 )
 
 DEFAULT_MODEL = "claude-opus-5-5"
+_GOOGLE_REQUEST_INTERVAL_SECONDS = 4.0
+_GOOGLE_REQUEST_STARTED: dict[str, float] = {}
+_GOOGLE_REQUEST_LOCK = threading.Lock()
 
 # Called with each piece of text as it arrives. None means don't stream.
 TokenListener = Callable[[str], None] | None
@@ -101,6 +105,63 @@ class ChatLLM:
                 parts.append(text)
                 self._on_token(text)
         return "".join(parts)
+
+
+class GoogleLLM:
+    """Gemini client that authenticates explicitly and paces free-tier calls."""
+
+    def __init__(
+        self,
+        model: str,
+        client,
+        types,
+        max_tokens: int,
+        on_token: TokenListener = None,
+    ) -> None:
+        self.model = model
+        self._client = client
+        self._types = types
+        self._max_tokens = max_tokens
+        self._on_token = on_token
+
+    def complete(self, system: str, user: str) -> str:
+        _pace_google_request(self.model)
+        config = self._types.GenerateContentConfig(
+            system_instruction=system,
+            max_output_tokens=self._max_tokens,
+        )
+        if self._on_token is None:
+            response = self._client.models.generate_content(
+                model=self.model, contents=user, config=config
+            )
+            text = response.text
+            if text is None:
+                raise LLMCallError("Google returned no text content")
+            return text
+
+        parts: list[str] = []
+        for chunk in self._client.models.generate_content_stream(
+            model=self.model, contents=user, config=config
+        ):
+            text = chunk.text
+            if text:
+                parts.append(text)
+                self._on_token(text)
+        if not parts:
+            raise LLMCallError("Google returned no text content")
+        return "".join(parts)
+
+
+def _pace_google_request(model: str) -> None:
+    """Serialize Gemini request starts across every client in this process."""
+    with _GOOGLE_REQUEST_LOCK:
+        now = time.monotonic()
+        previous = _GOOGLE_REQUEST_STARTED.get(model)
+        if previous is not None:
+            delay = previous + _GOOGLE_REQUEST_INTERVAL_SECONDS - now
+            if delay > 0:
+                time.sleep(delay)
+        _GOOGLE_REQUEST_STARTED[model] = time.monotonic()
 
 
 class JevLLM:
@@ -265,9 +326,17 @@ def make_llm(
         chat = ChatDeepSeek(model=model, api_key=api_key, timeout=timeout,
                             max_retries=1)
     elif provider == "Google":
-        from langchain_google_genai import ChatGoogleGenerativeAI
-        chat = ChatGoogleGenerativeAI(model=model, api_key=api_key,
-                                      timeout=timeout, max_retries=1)
+        from google import genai
+        from google.genai import types
+
+        client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(
+                headers={"x-goog-api-key": api_key},
+                timeout=int(timeout * 1000),
+            ),
+        )
+        return GoogleLLM(model, client, types, max_tokens, on_token)
     elif provider == "xAI":
         from langchain_xai import ChatXAI
         chat = ChatXAI(model=model, api_key=api_key, timeout=timeout,
