@@ -57,6 +57,10 @@ class FakeTicker:
             "marketCap": 1_000_000_000,
             "trailingPE": 18.0,
             "sharesOutstanding": 10_000_000,
+            "revenueGrowth": 0.12,
+            "operatingMargins": 0.2,
+            "dividendYield": 0.04,
+            "payoutRatio": 0.5,
             "currency": "USD",
         }
 
@@ -104,6 +108,10 @@ def test_current_buffett_metrics_normalize_yahoo_debt_ratio():
     assert facts.debt_to_equity == 0.2
     assert facts.free_cash_flow == 20_000_000
     assert facts.trailing_pe == 18.0
+    assert facts.revenue_growth == 0.12
+    assert facts.operating_margin == 0.2
+    assert facts.dividend_yield == 0.04
+    assert facts.payout_ratio == 0.5
 
 
 def test_quarterly_metrics_filter_using_conservative_estimated_filing_date():

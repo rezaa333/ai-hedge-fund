@@ -16,9 +16,14 @@ os.environ.setdefault(
 import pandas as pd
 import streamlit as st
 
-from buffett_auto_runner import AUTO_FUND_NAME
 from buffett_auto_runner import is_running as auto_trader_is_running
-from buffett_auto_runner import start_auto_trader, stop_auto_trader
+from buffett_auto_runner import (
+    SLEEVE_CAPITAL,
+    SLEEVE_NAMES,
+    start_auto_trader,
+    stop_auto_trader,
+    TOTAL_CAPITAL,
+)
 from discover_buffett_stocks import load_constituents, screen_constituents
 from hedge_fund.backtesting import backtest_fund, save_result
 from hedge_fund.data import CachedDataClient, YFinanceClient
@@ -142,7 +147,7 @@ def _render_svg_line_chart(curve: pd.DataFrame) -> None:
     if not all(math.isfinite(float(value)) for value in values.flat):
         raise ValueError("chart series contain non-finite values")
 
-    width, height = 900, 360
+    width, height = 1000, 360
     left, right, top, bottom = 78, 24, 28, 62
     plot_width, plot_height = width - left - right, height - top - bottom
     minimum, maximum = float(values.min()), float(values.max())
@@ -163,14 +168,14 @@ def _render_svg_line_chart(curve: pd.DataFrame) -> None:
         parts.append(f'<line x1="{left}" y1="{y:.1f}" x2="{width-right}" y2="{y:.1f}" ' 'stroke="#d9dee7" stroke-width="1"/>')
         parts.append(f'<text x="{left-10}" y="{y+4:.1f}" text-anchor="end" ' 'font-size="12" fill="#52606d">' f"${value:,.0f}</text>")
 
-    colors = ("#1877c9", "#e07a24", "#2a9d68", "#8854a0")
+    colors = ("#1877c9", "#e07a24", "#2a9d68", "#8854a0", "#bd3f4a")
     for series_index, column in enumerate(curve.columns):
         points = " ".join(f"{x_position(index):.1f},{y_position(float(value)):.1f}" for index, value in enumerate(curve[column].to_numpy(dtype=float)))
         color = colors[series_index % len(colors)]
         parts.append(f'<polyline points="{points}" fill="none" stroke="{color}" ' 'stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>')
         if len(curve.index) == 1:
             parts.append(f'<circle cx="{x_position(0):.1f}" cy="{y_position(float(values[0, series_index])):.1f}" ' f'r="4" fill="{color}"/>')
-        legend_x = left + series_index * 190
+        legend_x = left + series_index * 180
         label = html.escape(str(column))
         parts.append(f'<line x1="{legend_x}" y1="14" x2="{legend_x+22}" y2="14" ' f'stroke="{color}" stroke-width="3"/>' f'<text x="{legend_x+29}" y="18" font-size="12" fill="#263238">{label}</text>')
 
@@ -259,62 +264,86 @@ def _render_paper_history() -> None:
 
 def _render_performance_tracker() -> None:
     st.header("Performance Tracker")
-    directories = list_deployed(PAPER_DIR)
-    if not directories:
-        st.info("Start the auto-trader or run a paper session to begin a performance record.")
-        return
+    directories = {directory.name: directory for directory in list_deployed(PAPER_DIR)}
+    sleeve_records = {name: Ledger(directories[name]).records() if name in directories else [] for name in SLEEVE_NAMES}
+    latest = {name: records[-1] if records else None for name, records in sleeve_records.items()}
+    combined_nav = sum(record.nav if record is not None else SLEEVE_CAPITAL for record in latest.values())
 
-    names = [directory.name for directory in directories]
-    default = names.index(AUTO_FUND_NAME) if AUTO_FUND_NAME in names else 0
-    selected = st.selectbox("Paper fund", names, index=default, key="performance_fund")
-    directory = next(path for path in directories if path.name == selected)
-    deployed = load_deployed(directory)
-    records = Ledger(directory).records()
-    initial_capital = deployed.spec.capital
-    latest = records[-1] if records else None
-    nav = latest.nav if latest is not None else initial_capital
-    cash = latest.cash if latest is not None else initial_capital
-    invested = sum(abs(shares) * latest.marks[ticker] for ticker, shares in latest.positions.items()) if latest is not None else 0.0
-    columns = st.columns(3)
-    columns[0].metric("Total return", f"{nav / initial_capital - 1:.2%}")
-    columns[1].metric("Cash", f"${cash:,.2f}")
-    columns[2].metric("Invested holdings", f"${invested:,.2f}")
+    st.metric("Combined Total NAV ($100k baseline)", f"${combined_nav:,.2f}", f"{combined_nav / TOTAL_CAPITAL - 1:.2%}")
+    cards = st.columns(4)
+    for column, name in zip(cards, SLEEVE_NAMES):
+        record = latest[name]
+        nav = record.nav if record is not None else SLEEVE_CAPITAL
+        label = name.replace("-", " ").title()
+        column.metric(f"{label} NAV", f"${nav:,.2f}", f"{nav / SLEEVE_CAPITAL - 1:.2%}")
 
-    if not records:
-        st.info("No completed paper sessions are available to chart yet.")
-        return
+    curve = _combined_nav_curve(sleeve_records)
+    if curve.empty:
+        st.info("No completed paper sessions are available yet; all four sleeves are at their $25,000 baseline.")
+    else:
+        _render_svg_line_chart(curve)
+        st.caption("Combined and sleeve NAVs use a $25,000 baseline per sleeve; UK marks are converted to USD.")
 
-    spy_start = records[0].benchmark_close
-    curve = pd.DataFrame(
-        {
-            "Fund NAV": [record.nav for record in records],
-            "SPY (capital-normalized)": [initial_capital * record.benchmark_close / spy_start for record in records],
-        },
-        index=pd.to_datetime([record.session for record in records]),
-    )
-    _render_svg_line_chart(curve)
-    st.caption(f"Benchmark: {records[-1].benchmark}. Values are normalized to ${initial_capital:,.0f} starting capital.")
+    tabs = st.tabs([name.replace("-", " ").title() for name in SLEEVE_NAMES])
+    for tab, name in zip(tabs, SLEEVE_NAMES):
+        with tab:
+            record = latest[name]
+            if record is None:
+                st.info(f"{name}: no paper ledger yet; starting NAV is ${SLEEVE_CAPITAL:,.2f}.")
+                continue
+            st.metric("Latest NAV", f"${record.nav:,.2f}", f"{record.nav / SLEEVE_CAPITAL - 1:.2%}")
+            st.markdown("**Holdings**")
+            _render_html_table(_portfolio_table(record))
+            st.markdown("**Latest signals**")
+            signals = _signal_table(record)
+            if signals.empty:
+                st.info("No analyst signals were recorded for this session.")
+            else:
+                _render_html_table(signals)
 
-    trades = []
-    for record in reversed(records):
-        if record.executed is None:
-            continue
-        for fill in record.executed.fills:
-            trades.append(
+            trades = [
                 {
-                    "Session": record.session,
+                    "Session": item.session,
                     "Ticker": fill.ticker,
                     "Side": fill.side.title(),
                     "Shares": fill.quantity,
-                    "Fill price": fill.price,
-                    "Notional": fill.quantity * fill.price,
+                    "Fill price (USD)": fill.price,
+                    "Notional (USD)": fill.quantity * fill.price,
                 }
-            )
-    st.subheader("Trade History")
-    if trades:
-        _render_html_table(pd.DataFrame(trades))
-    else:
-        st.info("No paper trades have been filled yet.")
+                for item in reversed(sleeve_records[name])
+                if item.executed is not None
+                for fill in item.executed.fills
+            ]
+            st.markdown("**Trade history**")
+            if trades:
+                _render_html_table(pd.DataFrame(trades))
+            else:
+                st.info("No paper trades have been filled yet.")
+
+
+def _combined_nav_curve(sleeve_records: dict[str, list]) -> pd.DataFrame:
+    """Align independently scheduled ledgers and fill unrecorded sleeves at baseline."""
+    series = {}
+    dates = set()
+    for name in SLEEVE_NAMES:
+        records = sleeve_records.get(name, [])
+        if not records:
+            continue
+        index = pd.to_datetime([record.session for record in records])
+        series[name.replace("-", " ").title()] = pd.Series(
+            [record.nav for record in records],
+            index=index,
+        )
+        dates.update(index)
+    if not dates:
+        return pd.DataFrame()
+    index = pd.DatetimeIndex(sorted(dates))
+    curve = pd.DataFrame(
+        {name: values.reindex(index).ffill().fillna(SLEEVE_CAPITAL) for name, values in series.items()},
+        index=index,
+    )
+    curve["Combined Total NAV"] = curve.sum(axis=1) + SLEEVE_CAPITAL * (len(SLEEVE_NAMES) - len(series))
+    return curve[["Combined Total NAV", *series.keys()]]
 
 
 def _render_buffett_screener() -> None:
@@ -355,7 +384,7 @@ def _render_buffett_screener() -> None:
                 st.success(f"Continuous paper trading started (worker pid {pid}).")
         except (OSError, RuntimeError, ValueError) as exc:
             st.error(f"Auto-trader action failed ({type(exc).__name__}): {exc}")
-    st.caption("The worker scans once per due US market session and trades only in the simulated paper broker. " "Buffett and Munger use Gemini 2.5 Flash with paced requests; the engine's deterministic risk limits " "serve as the risk manager.")
+    st.caption("The worker screens and advances four isolated paper sleeves for each due market session. " "Gemini 2.5 Flash calls are paced four seconds apart, and deterministic risk limits apply to every sleeve.")
     if auto_trader_is_running():
         st.success("Continuous Auto-Trader is running.")
     else:

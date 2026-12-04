@@ -43,7 +43,7 @@ class YFinanceClientError(RuntimeError):
 
 @dataclass(frozen=True)
 class BuffettFundamentals:
-    """Current Yahoo Finance facts used by the Buffett universe scanner."""
+    """Current Yahoo Finance facts used by the paper-fund universe screens."""
 
     ticker: str
     name: str
@@ -52,6 +52,10 @@ class BuffettFundamentals:
     free_cash_flow: float | None
     market_cap: float | None
     trailing_pe: float | None = None
+    revenue_growth: float | None = None
+    operating_margin: float | None = None
+    dividend_yield: float | None = None
+    payout_ratio: float | None = None
 
 
 class YFinanceClient:
@@ -315,6 +319,10 @@ class YFinanceClient:
             free_cash_flow=free_cash_flow,
             market_cap=_number(info.get("marketCap")),
             trailing_pe=_number(info.get("trailingPE")),
+            revenue_growth=_number(info.get("revenueGrowth")),
+            operating_margin=_number(info.get("operatingMargins")),
+            dividend_yield=_number(info.get("dividendYield")),
+            payout_ratio=_number(info.get("payoutRatio")),
         )
 
     def get_news(self, ticker: str, end_date: str, start_date: str | None = None, limit: int = 1000) -> list[CompanyNews]:

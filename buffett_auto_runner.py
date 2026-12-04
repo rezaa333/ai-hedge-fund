@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Continuously screen and paper-trade S&P 500 value candidates."""
+"""Continuously screen and paper-trade four isolated investment sleeves."""
 
 from __future__ import annotations
 
 import argparse
+import bisect
 import logging
 import os
 import signal
@@ -13,13 +14,18 @@ import threading
 from datetime import datetime
 from datetime import time as wall_time
 from datetime import timedelta
+from math import isfinite
 from pathlib import Path
+from typing import Callable
+
+os.environ.setdefault("HEDGE_FUND_PAPER_DIR", str(Path(__file__).resolve().parent / "data" / "paper"))
 
 import yaml
 
 from discover_buffett_stocks import Candidate, load_constituents, screen_constituents
 from hedge_fund.data import CachedDataClient, YFinanceClient
 from hedge_fund.data.sessions import NEW_YORK
+from hedge_fund.data.yfinance import BuffettFundamentals, YFinanceClientError
 from hedge_fund.fund import BlendPolicy, Fund, FundSpec, ModelSpec, StrategySpec
 from hedge_fund.llm import make_llm
 from hedge_fund.paper import (
@@ -33,7 +39,7 @@ from hedge_fund.paper import (
 from hedge_fund.paths import PAPER_DIR, write_atomic
 from hedge_fund.pipeline import FundHalted, SessionRecord
 from hedge_fund.risk import RiskLimits
-from hedge_fund.signals import ALPHA_MODEL_REGISTRY, LLMAgent
+from hedge_fund.signals import ALPHA_MODEL_REGISTRY
 from hedge_fund.tui.keys import apply_credentials
 
 logger = logging.getLogger("buffett_auto_runner")
@@ -42,9 +48,52 @@ PID_FILE = PAPER_DIR / ".buffett-auto-trader.pid"
 LOG_FILE = PAPER_DIR / "buffett-auto-trader.log"
 MODEL = "gemini-2.5-flash"
 TOP_CANDIDATES = 10
+SLEEVE_CAPITAL = 25_000.0
+TOTAL_CAPITAL = 4 * SLEEVE_CAPITAL
+SLEEVE_NAMES = (
+    "sleeve-1-usa",
+    "sleeve-2-uk",
+    "sleeve-3-ai",
+    "sleeve-4-dividends",
+)
+AI_TICKERS = ("NVDA", "MSFT", "GOOGL", "META", "AVGO", "AMD", "TSM", "PLTR")
+DIVIDEND_TICKERS = ("JNJ", "KO", "PEP", "MCD", "ABBV", "XOM", "NG.L", "BATS.L")
+UK_TICKERS = (
+    ("AZN.L", "AstraZeneca"),
+    ("SHEL.L", "Shell"),
+    ("HSBA.L", "HSBC"),
+    ("ULVR.L", "Unilever"),
+    ("REL.L", "RELX"),
+    ("RIO.L", "Rio Tinto"),
+    ("GSK.L", "GSK"),
+    ("DGE.L", "Diageo"),
+)
+SLEEVE_MANDATES = {
+    "sleeve-1-usa": {
+        "display": "USA Value",
+        "agents": ("buffett", "munger"),
+        "benchmark": "SPY",
+    },
+    "sleeve-2-uk": {
+        "display": "UK Value",
+        "agents": ("buffett", "graham"),
+        "benchmark": "^FTSE",
+    },
+    "sleeve-3-ai": {
+        "display": "AI & Semiconductors",
+        "agents": ("cathie_wood", "munger"),
+        "benchmark": "SPY",
+    },
+    "sleeve-4-dividends": {
+        "display": "Quality Dividends",
+        "agents": ("graham", "buffett"),
+        "benchmark": "SPY",
+    },
+}
 
 
 def build_spec(capital: float = 100_000.0) -> FundSpec:
+    """Build the original Buffett discovery mandate for existing saved funds."""
     return FundSpec(
         schema_version=2,
         name=AUTO_FUND_NAME,
@@ -67,10 +116,153 @@ def build_spec(capital: float = 100_000.0) -> FundSpec:
     )
 
 
+def build_sleeve_spec(name: str, capital: float = SLEEVE_CAPITAL) -> FundSpec:
+    """Build one fixed-capital investor mandate for the autonomous portfolio."""
+    try:
+        mandate = SLEEVE_MANDATES[name]
+    except KeyError:
+        raise ValueError(f"unknown paper sleeve {name!r}") from None
+    strategy_name = f"{name}-strategy"
+    return FundSpec(
+        schema_version=2,
+        name=name,
+        strategies=[
+            StrategySpec(
+                name=strategy_name,
+                display_name=mandate["display"],
+                models=[ModelSpec(name=agent) for agent in mandate["agents"]],
+                blend=BlendPolicy(mode="long_only"),
+            )
+        ],
+        risk=RiskLimits(
+            max_position_pct=0.25,
+            max_gross_exposure=1.0,
+            halve_drawdown_pct=0.10,
+            max_drawdown_pct=0.20,
+        ),
+        capital=capital,
+        rebalance="daily",
+        benchmark=mandate["benchmark"],
+    )
+
+
 def build_fund(spec: FundSpec) -> Fund:
     llm = make_llm(model=MODEL)
-    agents = [ALPHA_MODEL_REGISTRY[name](llm=llm) for name in ("buffett", "munger")]
-    return Fund(spec, models={"buffett-value": agents})
+    models = {strategy.name: [ALPHA_MODEL_REGISTRY[model.name](llm=llm) for model in strategy.models] for strategy in spec.strategies}
+    return Fund(spec, models=models)
+
+
+class GBPUSDDataClient:
+    """View LSE prices in USD while preserving every other data response."""
+
+    def __init__(self, client) -> None:
+        self._client = client
+
+    def __getattr__(self, name):
+        return getattr(self._client, name)
+
+    def get_prices(self, ticker, start_date, end_date, interval="day", interval_multiplier=1):
+        prices = self._client.get_prices(ticker, start_date, end_date, interval, interval_multiplier)
+        if not ticker.upper().endswith(".L") or not prices:
+            return prices
+        fx_bars = self._client.get_prices("GBPUSD=X", start_date, end_date, interval, interval_multiplier)
+        fx = sorted((bar.time[:10], bar.close) for bar in fx_bars if isfinite(bar.close) and bar.close > 0)
+        fx_days = [day for day, _ in fx]
+        converted = []
+        for bar in prices:
+            index = bisect.bisect_right(fx_days, bar.time[:10]) - 1
+            if index < 0:
+                raise ValueError(f"GBPUSD=X: no conversion rate on or before {bar.time[:10]}")
+            rate = fx[index][1]
+            converted.append(
+                bar.model_copy(
+                    update={
+                        "open": bar.open * rate,
+                        "high": bar.high * rate,
+                        "low": bar.low * rate,
+                        "close": bar.close * rate,
+                    }
+                )
+            )
+        return converted
+
+    def get_snapshot(self, ticker):
+        snapshot = self._client.get_snapshot(ticker)
+        if snapshot is None or not ticker.upper().endswith(".L"):
+            return snapshot
+        fx = self._client.get_snapshot("GBPUSD=X")
+        if fx is None or not isfinite(fx.price) or fx.price <= 0:
+            raise ValueError("GBPUSD=X: no positive spot rate is available")
+        return snapshot.model_copy(
+            update={
+                "price": snapshot.price * fx.price,
+                "day_change": snapshot.day_change * fx.price if snapshot.day_change is not None else None,
+            }
+        )
+
+
+def _screen_fixed_tickers(
+    tickers: tuple[str, ...],
+    *,
+    market: str,
+    top: int,
+    client: YFinanceClient,
+    predicate: Callable[[BuffettFundamentals], bool],
+    score: Callable[[BuffettFundamentals], float],
+) -> tuple[list[Candidate], int]:
+    candidates = []
+    failures = 0
+    for ticker in tickers:
+        try:
+            facts = client.get_buffett_fundamentals(ticker)
+        except YFinanceClientError as exc:
+            failures += 1
+            logger.warning("%s: %s", ticker, exc)
+            continue
+        if not predicate(facts):
+            continue
+        candidates.append(
+            Candidate(
+                ticker=facts.ticker,
+                name=facts.name,
+                market="UK" if ticker.endswith(".L") else market,
+                roe=facts.return_on_equity or 0.0,
+                debt_to_equity=facts.debt_to_equity or 0.0,
+                free_cash_flow=facts.free_cash_flow or 0.0,
+                market_cap=facts.market_cap,
+                score=score(facts),
+                trailing_pe=facts.trailing_pe,
+            )
+        )
+    candidates.sort(key=lambda row: (-row.score, row.ticker))
+    return candidates[:top], failures
+
+
+def screen_sleeve(name: str, *, top: int, client: YFinanceClient) -> tuple[list[Candidate], int]:
+    """Return currently qualifying names for one of the four mandates."""
+    if name == "sleeve-1-usa":
+        return screen_constituents(load_constituents(markets=("US",)), top=top, client=client)
+    if name == "sleeve-2-uk":
+        return screen_constituents({"UK": list(UK_TICKERS)}, top=top, client=client)
+    if name == "sleeve-3-ai":
+        return _screen_fixed_tickers(
+            AI_TICKERS,
+            market="US",
+            top=top,
+            client=client,
+            predicate=lambda facts: facts.revenue_growth is not None and facts.revenue_growth > 0 and facts.operating_margin is not None and facts.operating_margin > 0,
+            score=lambda facts: (facts.revenue_growth or 0.0) + (facts.operating_margin or 0.0),
+        )
+    if name == "sleeve-4-dividends":
+        return _screen_fixed_tickers(
+            DIVIDEND_TICKERS,
+            market="US",
+            top=top,
+            client=client,
+            predicate=lambda facts: (facts.dividend_yield is not None and facts.dividend_yield >= 0.03 and facts.payout_ratio is not None and 0 <= facts.payout_ratio <= 0.75 and facts.free_cash_flow is not None and facts.free_cash_flow > 0),
+            score=lambda facts: (facts.dividend_yield or 0.0) - (facts.payout_ratio or 0.0),
+        )
+    raise ValueError(f"unknown paper sleeve {name!r}")
 
 
 def _update_universe(directory: Path, candidates: list[Candidate]) -> None:
@@ -92,7 +284,7 @@ def _sleep_until_next_market_day_check(stop: threading.Event) -> None:
     stop.wait(max(60.0, (next_turn - now).total_seconds()))
 
 
-def run_cycle(*, top: int = TOP_CANDIDATES, fund_name: str = AUTO_FUND_NAME) -> SessionRecord | None:
+def run_cycle(*, top: int = TOP_CANDIDATES, fund_name: str = AUTO_FUND_NAME) -> dict[str, SessionRecord] | None:
     if top < 1:
         raise ValueError("top must be at least 1")
     if fund_name != AUTO_FUND_NAME:
@@ -100,46 +292,46 @@ def run_cycle(*, top: int = TOP_CANDIDATES, fund_name: str = AUTO_FUND_NAME) -> 
     apply_credentials()
     if not os.environ.get("GOOGLE_API_KEY"):
         raise RuntimeError(f"Set GOOGLE_API_KEY to run the auto-trader with {MODEL}")
-    spec = build_spec()
-    directory = PAPER_DIR / fund_name
+    os.environ["HEDGE_FUND_LLM_MODEL"] = MODEL
+    records: dict[str, SessionRecord] = {}
 
     with YFinanceClient() as market_data:
         data = CachedDataClient(market_data)
-        if directory.exists():
-            deployed = load_deployed(directory)
-            if deployed.spec != spec:
-                raise ValueError(f"{directory}: existing fund has a different mandate")
-            state = Ledger(directory).replay(spec.capital)
-            due = next_session(data, spec, state.last_session)
-        else:
-            due = next_session(data, spec, None)
+        for sleeve_name in SLEEVE_NAMES:
+            spec = build_sleeve_spec(sleeve_name)
+            directory = PAPER_DIR / sleeve_name
+            if directory.exists():
+                deployed = load_deployed(directory)
+                if deployed.spec != spec:
+                    raise ValueError(f"{directory}: existing fund has a different mandate")
+                state = Ledger(directory).replay(spec.capital)
+                due = next_session(data, spec, state.last_session)
+            else:
+                due = next_session(data, spec, None)
+            if due is None:
+                logger.info("%s: no completed %s session is due", sleeve_name, spec.benchmark)
+                continue
 
-        if due is None:
-            logger.info("No completed US market session is due.")
-            return None
-
-        candidates, failures = screen_constituents(
-            load_constituents(markets=("US",)),
-            top=top,
-            client=market_data,
-        )
-        if failures:
-            logger.warning("%d Yahoo Finance lookups failed during screening", failures)
-        if not candidates:
-            logger.warning("No companies qualified; no trades made for due session %s", due)
-            return None
-
-        if directory.exists():
-            _update_universe(directory, candidates)
-        else:
-            deploy(fund_name, spec, [candidate.ticker for candidate in candidates], root=PAPER_DIR)
-        try:
-            record = tick(directory, data, build_fund=build_fund)
-        except NothingDue as exc:
-            logger.info("%s", exc)
-            return None
-        logger.info("Recorded session %s; NAV $%s", record.session, f"{record.nav:,.2f}")
-        return record
+            candidates, failures = screen_sleeve(sleeve_name, top=top, client=market_data)
+            if failures:
+                logger.warning("%s: %d Yahoo Finance lookups failed during screening", sleeve_name, failures)
+            if not candidates:
+                logger.warning("%s: no companies qualified for due session %s", sleeve_name, due)
+                continue
+            tickers = [candidate.ticker for candidate in candidates]
+            if directory.exists():
+                _update_universe(directory, candidates)
+            else:
+                deploy(sleeve_name, spec, tickers, root=PAPER_DIR)
+            sleeve_data = GBPUSDDataClient(data) if sleeve_name == "sleeve-2-uk" else data
+            try:
+                record = tick(directory, sleeve_data, build_fund=build_fund)
+            except NothingDue as exc:
+                logger.info("%s", exc)
+                continue
+            records[sleeve_name] = record
+            logger.info("%s: recorded %s; NAV $%s", sleeve_name, record.session, f"{record.nav:,.2f}")
+    return records or None
 
 
 def run_continuously(
@@ -150,8 +342,8 @@ def run_continuously(
 ) -> None:
     stop = stop or threading.Event()
     while not stop.is_set():
-        record = run_cycle(top=top, fund_name=fund_name)
-        if record is None:
+        records = run_cycle(top=top, fund_name=fund_name)
+        if records is None:
             _sleep_until_next_market_day_check(stop)
 
 
@@ -224,14 +416,15 @@ def main(argv: list[str] | None = None) -> int:
         _parser().error("--top must be at least 1")
     if args.once:
         try:
-            record = run_cycle(top=args.top)
+            records = run_cycle(top=args.top)
         except (OSError, RuntimeError, ValueError, FundHalted) as exc:
             logger.exception("Paper cycle failed: %s", exc)
             return 1
-        if record is None:
+        if records is None:
             print("No ledger changes made (no due session or no qualifying candidates).")
         else:
-            print(f"Recorded {record.session}; NAV ${record.nav:,.2f}.")
+            for name, record in records.items():
+                print(f"{name}: recorded {record.session}; NAV ${record.nav:,.2f}.")
         return 0
 
     stop = threading.Event()

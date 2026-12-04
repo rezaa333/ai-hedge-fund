@@ -1,4 +1,4 @@
-name: Daily Buffett Paper Fund
+name: Daily Four-Sleeve Paper Fund
 
 "on":
   schedule:
@@ -9,13 +9,14 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-buffett-paper-fund
+  group: daily-four-sleeve-paper-fund
   cancel-in-progress: false
 
 jobs:
   paper-cycle:
     if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 180
     steps:
       - name: Check out main
         uses: actions/checkout@v4
@@ -34,14 +35,15 @@ jobs:
       - name: Install project dependencies
         run: poetry install --only main --no-interaction --no-ansi
 
-      - name: Run one Buffett paper cycle
+      - name: Run one four-sleeve paper cycle
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          HEDGE_FUND_LLM_MODEL: gemini-2.5-flash
           HEDGE_FUND_PAPER_DIR: ${{ github.workspace }}/data/paper
           HEDGE_FUND_INCLUDE_TODAY_CLOSE: "1"
         run: poetry run python buffett_auto_runner.py --once --top 10
 
-      - name: Commit and push ledger changes
+      - name: Commit and push four-sleeve ledgers
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -49,6 +51,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No paper ledger changes to commit."
           else
-            git commit -m "Update Buffett paper fund ledger"
+            git commit -m "Update four-sleeve paper fund ledgers"
             git push origin HEAD:main
           fi

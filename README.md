@@ -44,19 +44,23 @@ The app asks for keys the first time it needs them and saves them to `~/.hedge-f
 
 To run `discover_buffett_stocks.py` with Gemini, configure `GOOGLE_API_KEY`.
 
-The Streamlit dashboard's **Buffett Stock Screener** checks S&P 500
-constituents for ROE above 15%, positive free cash flow, trailing P/E no
-higher than 25, and debt/equity at or below 0.50. **Start Continuous
-Auto-Trader** starts a background paper worker that refreshes that universe
-for each due US market session, then runs the Buffett and Munger agents with
-Gemini 2.5 Flash. The engine's deterministic risk limits are applied to every
-decision. Its hash-chained paper ledger, NAV, holdings, trade history, and
-SPY comparison appear in the dashboard's Performance Tracker.
+**Start Continuous Auto-Trader** starts a background paper worker that
+maintains four independent $25,000 paper sleeves under `data/paper/`: US
+S&P 500 value stocks (Buffett/Munger), UK FTSE 100 value stocks
+(Buffett/Graham, with GBP prices converted to USD), AI and semiconductor
+leaders (Cathie Wood/Munger), and quality dividend stocks (Graham/Buffett).
+The US and UK value screens require ROE above 15%, positive free cash flow,
+trailing P/E no higher than 25, and debt/equity at or below 0.50. The AI
+screen requires positive revenue growth and operating margin; the dividend
+screen requires at least 3% yield, payout no higher than 75%, and positive
+free cash flow. All model calls use Gemini 2.5 Flash, paced four seconds
+apart. The Performance Tracker shows combined NAV against the $100,000
+baseline, individual sleeve cards, holdings, signals, and trade history.
 
 The dashboard and the scheduled GitHub Actions workflow share the tracked
-`data/paper/` ledger by default. The workflow runs one cycle at 21:30 UTC on
-weekdays; configure the repository's `GOOGLE_API_KEY` Actions secret to enable
-Gemini. Manual runs are available from the Actions tab. Set
+`data/paper/` ledgers by default. The workflow runs one four-sleeve cycle at
+21:30 UTC on weekdays; configure the repository's `GOOGLE_API_KEY` Actions
+secret to enable Gemini. Manual runs are available from the Actions tab. Set
 `HEDGE_FUND_PAPER_DIR` to override the dashboard's local paper directory.
 
 The worker can also be started from a checkout with:

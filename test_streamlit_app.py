@@ -1,3 +1,5 @@
+from types import SimpleNamespace
+
 import pandas as pd
 
 import streamlit_app
@@ -18,3 +20,12 @@ def test_nav_chart_is_rendered_as_svg_html(monkeypatch):
     assert "<polyline " in body
     assert "Fund NAV" in body and "SPY" in body
     assert options["unsafe_allow_html"] is True
+
+
+def test_combined_nav_curve_uses_baseline_for_sleeves_without_history():
+    record = SimpleNamespace(session="2026-01-02", nav=26_000.0)
+
+    curve = streamlit_app._combined_nav_curve({"sleeve-1-usa": [record]})
+
+    assert curve.loc[pd.Timestamp("2026-01-02"), "Combined Total NAV"] == 101_000
+    assert curve.loc[pd.Timestamp("2026-01-02"), "Sleeve 1 Usa"] == 26_000
