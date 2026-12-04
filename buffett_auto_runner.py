@@ -153,7 +153,7 @@ def build_fund(spec: FundSpec) -> Fund:
 
 
 class GBPUSDDataClient:
-    """View LSE prices in USD while preserving every other data response."""
+    """Report USD prices in GBP while preserving native GBP London prices."""
 
     def __init__(self, client) -> None:
         self._client = client
@@ -163,7 +163,8 @@ class GBPUSDDataClient:
 
     def get_prices(self, ticker, start_date, end_date, interval="day", interval_multiplier=1):
         prices = self._client.get_prices(ticker, start_date, end_date, interval, interval_multiplier)
-        if not ticker.upper().endswith(".L") or not prices:
+        symbol = ticker.upper()
+        if symbol.endswith(".L") or symbol == "GBPUSD=X" or not prices:
             return prices
         fx_bars = self._client.get_prices("GBPUSD=X", start_date, end_date, interval, interval_multiplier)
         fx = sorted((bar.time[:10], bar.close) for bar in fx_bars if isfinite(bar.close) and bar.close > 0)
@@ -172,15 +173,15 @@ class GBPUSDDataClient:
         for bar in prices:
             index = bisect.bisect_right(fx_days, bar.time[:10]) - 1
             if index < 0:
-                raise ValueError(f"GBPUSD=X: no conversion rate on or before {bar.time[:10]}")
+                raise ValueError(f"GBPUSD=X: no conversion rate for {symbol} on or before {bar.time[:10]}")
             rate = fx[index][1]
             converted.append(
                 bar.model_copy(
                     update={
-                        "open": bar.open * rate,
-                        "high": bar.high * rate,
-                        "low": bar.low * rate,
-                        "close": bar.close * rate,
+                        "open": bar.open / rate,
+                        "high": bar.high / rate,
+                        "low": bar.low / rate,
+                        "close": bar.close / rate,
                     }
                 )
             )
@@ -188,15 +189,22 @@ class GBPUSDDataClient:
 
     def get_snapshot(self, ticker):
         snapshot = self._client.get_snapshot(ticker)
-        if snapshot is None or not ticker.upper().endswith(".L"):
+        symbol = ticker.upper()
+        if snapshot is None or symbol.endswith(".L") or symbol == "GBPUSD=X":
             return snapshot
         fx = self._client.get_snapshot("GBPUSD=X")
         if fx is None or not isfinite(fx.price) or fx.price <= 0:
-            raise ValueError("GBPUSD=X: no positive spot rate is available")
+            raise ValueError(f"GBPUSD=X: no positive spot rate is available for {symbol}")
+        previous_fx = fx.price - fx.day_change if fx.day_change is not None else None
+        previous_price = snapshot.price - snapshot.day_change if snapshot.day_change is not None else None
+        previous_gbp = previous_price / previous_fx if previous_price is not None and previous_fx and previous_fx > 0 else None
+        price = snapshot.price / fx.price
+        day_change = price - previous_gbp if previous_gbp is not None else None
         return snapshot.model_copy(
             update={
-                "price": snapshot.price * fx.price,
-                "day_change": snapshot.day_change * fx.price if snapshot.day_change is not None else None,
+                "price": price,
+                "day_change": day_change,
+                "day_change_percent": day_change / previous_gbp if day_change is not None and previous_gbp else None,
             }
         )
 
@@ -323,7 +331,7 @@ def run_cycle(*, top: int = TOP_CANDIDATES, fund_name: str = AUTO_FUND_NAME) -> 
                 _update_universe(directory, candidates)
             else:
                 deploy(sleeve_name, spec, tickers, root=PAPER_DIR)
-            sleeve_data = GBPUSDDataClient(data) if sleeve_name == "sleeve-2-uk" else data
+            sleeve_data = GBPUSDDataClient(data)
             try:
                 record = tick(directory, sleeve_data, build_fund=build_fund)
             except NothingDue as exc:

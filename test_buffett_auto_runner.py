@@ -46,6 +46,7 @@ def test_four_sleeves_have_equal_capital_and_requested_analysts():
 def test_one_cycle_deploys_and_ticks_four_independent_ledgers(monkeypatch, tmp_path):
     deployments = []
     ticks = []
+    tick_clients = []
 
     class FakeMarketData:
         def __enter__(self):
@@ -70,11 +71,13 @@ def test_one_cycle_deploys_and_ticks_four_independent_ledgers(monkeypatch, tmp_p
         "deploy",
         lambda name, spec, tickers, root: deployments.append((name, spec, tickers, root)),
     )
-    monkeypatch.setattr(
-        buffett_auto_runner,
-        "tick",
-        lambda directory, _data, **_kwargs: ticks.append(directory.name) or SimpleNamespace(session="2026-01-02", nav=25_000),
-    )
+
+    def fake_tick(directory, data, **_kwargs):
+        ticks.append(directory.name)
+        tick_clients.append(data)
+        return SimpleNamespace(session="2026-01-02", nav=25_000)
+
+    monkeypatch.setattr(buffett_auto_runner, "tick", fake_tick)
 
     records = buffett_auto_runner.run_cycle()
 
@@ -82,9 +85,10 @@ def test_one_cycle_deploys_and_ticks_four_independent_ledgers(monkeypatch, tmp_p
     assert [deployment[0] for deployment in deployments] == list(buffett_auto_runner.SLEEVE_NAMES)
     assert [deployment[1].capital for deployment in deployments] == [25_000] * 4
     assert ticks == list(buffett_auto_runner.SLEEVE_NAMES)
+    assert all(isinstance(client, buffett_auto_runner.GBPUSDDataClient) for client in tick_clients)
 
 
-def test_uk_data_client_converts_gbp_marks_to_usd_by_session():
+def test_currency_data_client_converts_usd_prices_to_gbp_by_session_and_keeps_uk_prices():
     def price(day, close):
         return Price(open=close, high=close, low=close, close=close, volume=10, time=f"{day}T16:00:00+00:00")
 
@@ -94,13 +98,32 @@ def test_uk_data_client_converts_gbp_marks_to_usd_by_session():
                 return [price("2026-01-02", 10), price("2026-01-05", 11)]
             if ticker == "GBPUSD=X":
                 return [price("2026-01-02", 1.25), price("2026-01-05", 1.30)]
-            return [price("2026-01-02", 100)]
+            return [price("2026-01-02", 100), price("2026-01-05", 130)]
 
-    converted = buffett_auto_runner.GBPUSDDataClient(FakeData()).get_prices("ABC.L", "2026-01-02", "2026-01-05")
-    unchanged = buffett_auto_runner.GBPUSDDataClient(FakeData()).get_prices("ABC", "2026-01-02", "2026-01-05")
+    client = buffett_auto_runner.GBPUSDDataClient(FakeData())
+    uk_prices = client.get_prices("ABC.L", "2026-01-02", "2026-01-05")
+    us_prices = client.get_prices("ABC", "2026-01-02", "2026-01-05")
 
-    assert [bar.close for bar in converted] == [12.5, 14.3]
-    assert [bar.close for bar in unchanged] == [100]
+    assert [bar.close for bar in uk_prices] == [10, 11]
+    assert [bar.close for bar in us_prices] == [80, 100]
+
+
+def test_currency_data_client_converts_usd_snapshots_with_live_fx_and_keeps_uk():
+    from hedge_fund.data.models import PriceSnapshot
+
+    class FakeData:
+        def get_snapshot(self, ticker):
+            if ticker == "GBPUSD=X":
+                return PriceSnapshot(ticker=ticker, price=1.25, time="2026-01-02T16:00:00Z", day_change=0.05)
+            return PriceSnapshot(ticker=ticker, price=100, time="2026-01-02T16:00:00Z", day_change=10)
+
+    client = buffett_auto_runner.GBPUSDDataClient(FakeData())
+    us_snapshot = client.get_snapshot("ABC")
+    uk_snapshot = client.get_snapshot("ABC.L")
+
+    assert us_snapshot.price == 80
+    assert us_snapshot.day_change == 80 - (90 / 1.2)
+    assert uk_snapshot.price == 100
 
 
 def test_ai_and_dividend_screens_apply_growth_margin_and_payout_rules():

@@ -35,7 +35,7 @@ jobs:
       - name: Install project dependencies
         run: poetry install --only main --no-interaction --no-ansi
 
-      - name: Run one four-sleeve paper cycle
+      - name: Run one four-sleeve GBP paper cycle
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           HEDGE_FUND_LLM_MODEL: gemini-3.5-flash-lite
@@ -43,7 +43,7 @@ jobs:
           HEDGE_FUND_INCLUDE_TODAY_CLOSE: "1"
         run: poetry run python buffett_auto_runner.py --once --top 10
 
-      - name: Commit and push four-sleeve ledgers
+      - name: Commit and push four-sleeve GBP ledgers
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -51,6 +51,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No paper ledger changes to commit."
           else
-            git commit -m "Update four-sleeve paper fund ledgers"
+            git commit -m "Update four-sleeve GBP paper fund ledgers"
             git push origin HEAD:main
           fi

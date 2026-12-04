@@ -19,6 +19,7 @@ def test_nav_chart_is_rendered_as_svg_html(monkeypatch):
     assert "<svg " in body
     assert "<polyline " in body
     assert "Fund NAV" in body and "SPY" in body
+    assert "£100,000" in body
     assert options["unsafe_allow_html"] is True
 
 

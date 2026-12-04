@@ -16,8 +16,9 @@ os.environ.setdefault(
 import pandas as pd
 import streamlit as st
 
-from buffett_auto_runner import is_running as auto_trader_is_running
 from buffett_auto_runner import (
+    GBPUSDDataClient,
+    is_running as auto_trader_is_running,
     SLEEVE_CAPITAL,
     SLEEVE_NAMES,
     start_auto_trader,
@@ -166,7 +167,7 @@ def _render_svg_line_chart(curve: pd.DataFrame) -> None:
         value = maximum - tick * (maximum - minimum) / 4
         y = y_position(value)
         parts.append(f'<line x1="{left}" y1="{y:.1f}" x2="{width-right}" y2="{y:.1f}" ' 'stroke="#d9dee7" stroke-width="1"/>')
-        parts.append(f'<text x="{left-10}" y="{y+4:.1f}" text-anchor="end" ' 'font-size="12" fill="#52606d">' f"${value:,.0f}</text>")
+        parts.append(f'<text x="{left-10}" y="{y+4:.1f}" text-anchor="end" ' 'font-size="12" fill="#52606d">' f"£{value:,.0f}</text>")
 
     colors = ("#1877c9", "#e07a24", "#2a9d68", "#8854a0", "#bd3f4a")
     for series_index, column in enumerate(curve.columns):
@@ -201,7 +202,7 @@ def _render_results(result, *, backtest: bool, saved_path: str | None = None) ->
 
     st.subheader("Portfolio")
     _render_html_table(_portfolio_table(record))
-    st.metric("Net asset value", f"${record.nav:,.2f}")
+    st.metric("Net asset value", f"£{record.nav:,.2f}")
 
     if backtest:
         metrics = result.metrics
@@ -251,7 +252,7 @@ def _render_paper_history() -> None:
         _render_html_table(sessions)
 
         for record in records:
-            with st.expander(f"{deployed.name} · {record.session} — NAV ${record.nav:,.2f}"):
+            with st.expander(f"{deployed.name} · {record.session} — NAV £{record.nav:,.2f}"):
                 st.markdown("**Signals**")
                 signals = _signal_table(record)
                 if signals.empty:
@@ -269,29 +270,29 @@ def _render_performance_tracker() -> None:
     latest = {name: records[-1] if records else None for name, records in sleeve_records.items()}
     combined_nav = sum(record.nav if record is not None else SLEEVE_CAPITAL for record in latest.values())
 
-    st.metric("Combined Total NAV ($100k baseline)", f"${combined_nav:,.2f}", f"{combined_nav / TOTAL_CAPITAL - 1:.2%}")
+    st.metric("Combined Total NAV (£100k baseline)", f"£{combined_nav:,.2f}", f"{combined_nav / TOTAL_CAPITAL - 1:.2%}")
     cards = st.columns(4)
     for column, name in zip(cards, SLEEVE_NAMES):
         record = latest[name]
         nav = record.nav if record is not None else SLEEVE_CAPITAL
         label = name.replace("-", " ").title()
-        column.metric(f"{label} NAV", f"${nav:,.2f}", f"{nav / SLEEVE_CAPITAL - 1:.2%}")
+        column.metric(f"{label} NAV", f"£{nav:,.2f}", f"{nav / SLEEVE_CAPITAL - 1:.2%}")
 
     curve = _combined_nav_curve(sleeve_records)
     if curve.empty:
-        st.info("No completed paper sessions are available yet; all four sleeves are at their $25,000 baseline.")
+        st.info("No completed paper sessions are available yet; all four sleeves are at their £25,000.00 baseline.")
     else:
         _render_svg_line_chart(curve)
-        st.caption("Combined and sleeve NAVs use a $25,000 baseline per sleeve; UK marks are converted to USD.")
+        st.caption("Combined and sleeve NAVs use a £25,000.00 baseline per sleeve; US prices are converted from USD to GBP and UK prices are reported in GBP.")
 
     tabs = st.tabs([name.replace("-", " ").title() for name in SLEEVE_NAMES])
     for tab, name in zip(tabs, SLEEVE_NAMES):
         with tab:
             record = latest[name]
             if record is None:
-                st.info(f"{name}: no paper ledger yet; starting NAV is ${SLEEVE_CAPITAL:,.2f}.")
+                st.info(f"{name}: no paper ledger yet; starting NAV is £{SLEEVE_CAPITAL:,.2f}.")
                 continue
-            st.metric("Latest NAV", f"${record.nav:,.2f}", f"{record.nav / SLEEVE_CAPITAL - 1:.2%}")
+            st.metric("Latest NAV", f"£{record.nav:,.2f}", f"{record.nav / SLEEVE_CAPITAL - 1:.2%}")
             st.markdown("**Holdings**")
             _render_html_table(_portfolio_table(record))
             st.markdown("**Latest signals**")
@@ -307,8 +308,8 @@ def _render_performance_tracker() -> None:
                     "Ticker": fill.ticker,
                     "Side": fill.side.title(),
                     "Shares": fill.quantity,
-                    "Fill price (USD)": fill.price,
-                    "Notional (USD)": fill.quantity * fill.price,
+                    "Fill price (GBP)": fill.price,
+                    "Notional (GBP)": fill.quantity * fill.price,
                 }
                 for item in reversed(sleeve_records[name])
                 if item.executed is not None
@@ -421,7 +422,7 @@ def _run_backtest(
     end: date,
 ):
     with YFinanceClient() as market_data:
-        client = CachedDataClient(market_data)
+        client = GBPUSDDataClient(CachedDataClient(market_data))
         fund = build_fund(spec, model_id, blind=True)
         result = backtest_fund(
             fund,
@@ -443,7 +444,7 @@ def _run_paper(spec: FundSpec, model_id: str, tickers: list[str], fund_name: str
         deploy(fund_name, spec, tickers)
 
     with YFinanceClient() as market_data:
-        client = CachedDataClient(market_data)
+        client = GBPUSDDataClient(CachedDataClient(market_data))
         return tick(
             directory,
             client,
@@ -493,7 +494,7 @@ def main() -> None:
     with left:
         tickers_text = st.text_input("Tickers (comma-separated)", "AAPL, MSFT")
         capital = st.number_input(
-            "Starting capital ($)",
+            "Starting capital (£)",
             min_value=1_000.0,
             value=100_000.0,
             step=5_000.0,

@@ -45,16 +45,18 @@ The app asks for keys the first time it needs them and saves them to `~/.hedge-f
 To run `discover_buffett_stocks.py` with Gemini, configure `GOOGLE_API_KEY`.
 
 **Start Continuous Auto-Trader** starts a background paper worker that
-maintains four independent $25,000 paper sleeves under `data/paper/`: US
+maintains four independent £25,000 paper sleeves (£100,000 total) under `data/paper/`: US
 S&P 500 value stocks (Buffett/Munger), UK FTSE 100 value stocks
-(Buffett/Graham, with GBP prices converted to USD), AI and semiconductor
+(Buffett/Graham, with London quotes reported in GBP), AI and semiconductor
 leaders (Cathie Wood/Munger), and quality dividend stocks (Graham/Buffett).
+USD-denominated stocks and benchmarks are converted to GBP with Yahoo Finance
+GBPUSD=X rates; London quotes are normalized from GBp to GBP by yfinance.
 The US and UK value screens require ROE above 15%, positive free cash flow,
 trailing P/E no higher than 25, and debt/equity at or below 0.50. The AI
 screen requires positive revenue growth and operating margin; the dividend
 screen requires at least 3% yield, payout no higher than 75%, and positive
 free cash flow. All model calls use Gemini 3.5 Flash Lite, paced four seconds
-apart. The Performance Tracker shows combined NAV against the $100,000
+apart. The Performance Tracker shows combined NAV against the £100,000
 baseline, individual sleeve cards, holdings, signals, and trade history.
 
 The dashboard and the scheduled GitHub Actions workflow share the tracked
