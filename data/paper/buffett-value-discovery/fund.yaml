@@ -1,0 +1,41 @@
+schema_version: 2
+name: buffett-value-discovery
+spec:
+  schema_version: 2
+  name: buffett-value-discovery
+  strategies:
+  - name: buffett-value
+    display_name: null
+    weight: 1.0
+    models:
+    - name: buffett
+      weight: 1.0
+      params: {}
+    - name: munger
+      weight: 1.0
+      params: {}
+    blend:
+      method: conviction_weighted
+      gross_target: 1.0
+      mode: long_only
+  risk:
+    max_position_pct: 0.25
+    max_gross_exposure: 1.0
+    max_drawdown_pct: 0.2
+    halve_drawdown_pct: 0.1
+  capital: 100000.0
+  rebalance: daily
+  benchmark: SPY
+universe:
+- SNDK
+- WDC
+- NVDA
+- MU
+- GEV
+- ALL
+- DECK
+- VLO
+- RDDT
+- HIG
+broker: paper
+created: '2026-12-04'
