@@ -1,0 +1,1016 @@
+{
+  "schema_version": 2,
+  "fund": "sleeve-4-dividends",
+  "session": "2026-12-03",
+  "universe": [
+    "PEP",
+    "XOM",
+    "MCD",
+    "KO"
+  ],
+  "nav": 25000.0,
+  "cash": 25000.0,
+  "positions": {},
+  "marks": {},
+  "benchmark": "SPY",
+  "benchmark_close": 567.8454526281491,
+  "rebalance": true,
+  "executed": {
+    "schema_version": 2,
+    "fund": "sleeve-4-dividends",
+    "as_of": "2026-12-02",
+    "spec": {
+      "schema_version": 2,
+      "name": "sleeve-4-dividends",
+      "strategies": [
+        {
+          "name": "sleeve-4-dividends-strategy",
+          "display_name": "Quality Dividends",
+          "weight": 1.0,
+          "models": [
+            {
+              "name": "graham",
+              "weight": 1.0,
+              "params": {}
+            },
+            {
+              "name": "buffett",
+              "weight": 1.0,
+              "params": {}
+            }
+          ],
+          "blend": {
+            "method": "conviction_weighted",
+            "gross_target": 1.0,
+            "mode": "long_only"
+          }
+        }
+      ],
+      "risk": {
+        "max_position_pct": 0.25,
+        "max_gross_exposure": 1.0,
+        "max_drawdown_pct": 0.2,
+        "halve_drawdown_pct": 0.1
+      },
+      "capital": 25000.0,
+      "rebalance": "daily",
+      "benchmark": "SPY"
+    },
+    "universe": [
+      "PEP",
+      "XOM",
+      "MCD",
+      "KO"
+    ],
+    "marks": {},
+    "skipped": [],
+    "strategies": [
+      {
+        "name": "sleeve-4-dividends-strategy",
+        "slice": 1.0,
+        "signals": [
+          {
+            "model_name": "graham",
+            "ticker": "PEP",
+            "date": "2026-12-02",
+            "value": -0.95,
+            "reasoning": "As a defensive investor, I must look first to financial strength and the margin of safety, both of which are severely compromised here. The current ratio stands at a dismal 0.94 (and below 1.0 in prior periods), failing my strict requirement of at least 1.5, while the debt-to-equity ratio of 2.33 is far too burdensome for a sound enterprise. Furthermore, the absence of market capitalization and price-to-earnings data prevents us from calculating a tangible margin of safety relative to demonstrated earnings and book value.",
+            "components": {},
+            "metadata": {
+              "signal": "bearish",
+              "confidence": 95.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "0acabc435068aedc7a873aa1",
+              "snapshot_hash": "fd58670ccb5d063ccb237cf2",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "PEP",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "While Pepsi is a wonderful business with solid returns on equity and stable margins, the data provided is sparse and lacks market cap and P/E valuations to judge the price properly. As an owner, I need a complete picture of financial strength and valuation before committing capital, so we must remain on the sidelines until we have more numbers.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "d8d567275861bffa7dbaa8b6",
+              "snapshot_hash": "fd58670ccb5d063ccb237cf2",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "XOM",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "While the enterprise shows modest debt-to-equity (0.13) and positive earnings history, the provided data lacks a market capitalization to calculate a price-to-earnings or price-to-book ratio, making it impossible to ascertain whether a true margin of safety exists. Furthermore, the current ratio of 1.19 falls below my conservative standard of 1.5. Because the vital pricing data is missing, we must remain neutral.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 40.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "d1b1d689ff58f37c17b7580b",
+              "snapshot_hash": "fc8c495394185b4c1c9bc283",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "XOM",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "Charlie and I always like to look at the market cap and price-to-earnings ratio before writing a check, but the data provided leaves those fields blank for the most recent periods. While the business shows solid financial strength with low debt-to-equity and steady book value growth, we cannot responsibly judge valuation without a price. Therefore, we'll keep this one in the too-hard pile until we know what it costs.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "daa36bb6850f5d5fa2d1dad2",
+              "snapshot_hash": "fc8c495394185b4c1c9bc283",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "MCD",
+            "date": "2026-12-02",
+            "value": -0.95,
+            "reasoning": "As a defensive investor, I look first to the balance sheet and the integrity of the capital structure. Here, the current ratio stands deficient at 1.23, failing our conservative standard of 1.5, and the debt-to-equity ratio sits at an alarming negative 158.99 alongside a negative book value per share. Such an impaired financial condition completely disqualifies the enterprise from consideration, regardless of its operational margins.",
+            "components": {},
+            "metadata": {
+              "signal": "bearish",
+              "confidence": 95.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "c69adadc140e798a64aea478",
+              "snapshot_hash": "574525aa8b2471bc341f0432",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "MCD",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "We like to understand a business as long-term owners, but the negative book value per share and bizarre negative debt-to-equity ratios shown in the data suggest severe balance sheet distortions that make traditional financial evaluation impossible. Without reliable figures for equity, market capitalization, or long-term debt compounding, we must remain on the sidelines rather than speculate.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "90b87851b4427d568bfa9e8f",
+              "snapshot_hash": "574525aa8b2471bc341f0432",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "KO",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "While the enterprise demonstrates commendable earnings power and operational stability, the provided data lacks a market capitalization figure and definitive price-to-earnings or price-to-book ratios necessary to establish a dependable margin of safety. Furthermore, the current ratio of 1.38 falls somewhat short of our conservative standard of 1.5. In the absence of complete valuation metrics, a prudent investor must remain neutral.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "a1f2ca6838c6d0adfe57fa6b",
+              "snapshot_hash": "3baaf50be246f2e2dc7f4dad",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "KO",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "While the business exhibits classic hallmarks of an economic moat with high returns on equity around 41% and fat net margins near 29%, the market cap and P/E ratio are completely absent from the provided data. Charlie and I never buy a pig in a poke, and without knowing the price being asked for this wonderful franchise, we cannot possibly make a sensible investment decision.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "9eafa8744a153237817f7a0f",
+              "snapshot_hash": "3baaf50be246f2e2dc7f4dad",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          }
+        ],
+        "convictions": {
+          "KO": 0.0,
+          "MCD": -0.475,
+          "PEP": -0.475,
+          "XOM": 0.0
+        },
+        "weights": {
+          "KO": 0.0,
+          "MCD": 0.0,
+          "PEP": 0.0,
+          "XOM": 0.0
+        },
+        "eligible_scores": {
+          "KO": 0.0,
+          "MCD": 0.0,
+          "PEP": 0.0,
+          "XOM": 0.0
+        },
+        "flat_reason": "no_eligible_positions",
+        "final_contribution": {
+          "KO": 0.0,
+          "MCD": 0.0,
+          "PEP": 0.0,
+          "XOM": 0.0
+        }
+      }
+    ],
+    "target_weights": {
+      "PEP": 0.0,
+      "XOM": 0.0,
+      "MCD": 0.0,
+      "KO": 0.0
+    },
+    "clamps": [],
+    "final_weights": {
+      "KO": 0.0,
+      "MCD": 0.0,
+      "PEP": 0.0,
+      "XOM": 0.0
+    },
+    "equity_before": 25000.0,
+    "cash_before": 25000.0,
+    "orders": [],
+    "fills": [],
+    "positions": {},
+    "cash": 25000.0,
+    "nav": 25000.0,
+    "risk_scale_factor": null,
+    "original_assessment": {
+      "schema_version": 2,
+      "fund": "sleeve-4-dividends",
+      "as_of": "2026-12-02",
+      "spec": {
+        "schema_version": 2,
+        "name": "sleeve-4-dividends",
+        "strategies": [
+          {
+            "name": "sleeve-4-dividends-strategy",
+            "display_name": "Quality Dividends",
+            "weight": 1.0,
+            "models": [
+              {
+                "name": "graham",
+                "weight": 1.0,
+                "params": {}
+              },
+              {
+                "name": "buffett",
+                "weight": 1.0,
+                "params": {}
+              }
+            ],
+            "blend": {
+              "method": "conviction_weighted",
+              "gross_target": 1.0,
+              "mode": "long_only"
+            }
+          }
+        ],
+        "risk": {
+          "max_position_pct": 0.25,
+          "max_gross_exposure": 1.0,
+          "max_drawdown_pct": 0.2,
+          "halve_drawdown_pct": 0.1
+        },
+        "capital": 25000.0,
+        "rebalance": "daily",
+        "benchmark": "SPY"
+      },
+      "universe": [
+        "PEP",
+        "XOM",
+        "MCD",
+        "KO"
+      ],
+      "marks": {
+        "PEP": 108.6188018731677,
+        "XOM": 125.28388045549835,
+        "MCD": 214.0567299286974,
+        "KO": 72.66864847477224
+      },
+      "skipped": [],
+      "strategies": [
+        {
+          "name": "sleeve-4-dividends-strategy",
+          "slice": 1.0,
+          "signals": [
+            {
+              "model_name": "graham",
+              "ticker": "PEP",
+              "date": "2026-12-02",
+              "value": -0.95,
+              "reasoning": "As a defensive investor, I must look first to financial strength and the margin of safety, both of which are severely compromised here. The current ratio stands at a dismal 0.94 (and below 1.0 in prior periods), failing my strict requirement of at least 1.5, while the debt-to-equity ratio of 2.33 is far too burdensome for a sound enterprise. Furthermore, the absence of market capitalization and price-to-earnings data prevents us from calculating a tangible margin of safety relative to demonstrated earnings and book value.",
+              "components": {},
+              "metadata": {
+                "signal": "bearish",
+                "confidence": 95.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "0acabc435068aedc7a873aa1",
+                "snapshot_hash": "fd58670ccb5d063ccb237cf2",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "PEP",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "While Pepsi is a wonderful business with solid returns on equity and stable margins, the data provided is sparse and lacks market cap and P/E valuations to judge the price properly. As an owner, I need a complete picture of financial strength and valuation before committing capital, so we must remain on the sidelines until we have more numbers.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "d8d567275861bffa7dbaa8b6",
+                "snapshot_hash": "fd58670ccb5d063ccb237cf2",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "XOM",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "While the enterprise shows modest debt-to-equity (0.13) and positive earnings history, the provided data lacks a market capitalization to calculate a price-to-earnings or price-to-book ratio, making it impossible to ascertain whether a true margin of safety exists. Furthermore, the current ratio of 1.19 falls below my conservative standard of 1.5. Because the vital pricing data is missing, we must remain neutral.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 40.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "d1b1d689ff58f37c17b7580b",
+                "snapshot_hash": "fc8c495394185b4c1c9bc283",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "XOM",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "Charlie and I always like to look at the market cap and price-to-earnings ratio before writing a check, but the data provided leaves those fields blank for the most recent periods. While the business shows solid financial strength with low debt-to-equity and steady book value growth, we cannot responsibly judge valuation without a price. Therefore, we'll keep this one in the too-hard pile until we know what it costs.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "daa36bb6850f5d5fa2d1dad2",
+                "snapshot_hash": "fc8c495394185b4c1c9bc283",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "MCD",
+              "date": "2026-12-02",
+              "value": -0.95,
+              "reasoning": "As a defensive investor, I look first to the balance sheet and the integrity of the capital structure. Here, the current ratio stands deficient at 1.23, failing our conservative standard of 1.5, and the debt-to-equity ratio sits at an alarming negative 158.99 alongside a negative book value per share. Such an impaired financial condition completely disqualifies the enterprise from consideration, regardless of its operational margins.",
+              "components": {},
+              "metadata": {
+                "signal": "bearish",
+                "confidence": 95.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "c69adadc140e798a64aea478",
+                "snapshot_hash": "574525aa8b2471bc341f0432",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "MCD",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "We like to understand a business as long-term owners, but the negative book value per share and bizarre negative debt-to-equity ratios shown in the data suggest severe balance sheet distortions that make traditional financial evaluation impossible. Without reliable figures for equity, market capitalization, or long-term debt compounding, we must remain on the sidelines rather than speculate.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "90b87851b4427d568bfa9e8f",
+                "snapshot_hash": "574525aa8b2471bc341f0432",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "KO",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "While the enterprise demonstrates commendable earnings power and operational stability, the provided data lacks a market capitalization figure and definitive price-to-earnings or price-to-book ratios necessary to establish a dependable margin of safety. Furthermore, the current ratio of 1.38 falls somewhat short of our conservative standard of 1.5. In the absence of complete valuation metrics, a prudent investor must remain neutral.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "a1f2ca6838c6d0adfe57fa6b",
+                "snapshot_hash": "3baaf50be246f2e2dc7f4dad",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "KO",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "While the business exhibits classic hallmarks of an economic moat with high returns on equity around 41% and fat net margins near 29%, the market cap and P/E ratio are completely absent from the provided data. Charlie and I never buy a pig in a poke, and without knowing the price being asked for this wonderful franchise, we cannot possibly make a sensible investment decision.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "9eafa8744a153237817f7a0f",
+                "snapshot_hash": "3baaf50be246f2e2dc7f4dad",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            }
+          ],
+          "convictions": {
+            "KO": 0.0,
+            "MCD": -0.475,
+            "PEP": -0.475,
+            "XOM": 0.0
+          },
+          "weights": {
+            "KO": 0.0,
+            "MCD": 0.0,
+            "PEP": 0.0,
+            "XOM": 0.0
+          },
+          "eligible_scores": {
+            "KO": 0.0,
+            "MCD": 0.0,
+            "PEP": 0.0,
+            "XOM": 0.0
+          },
+          "flat_reason": "no_eligible_positions",
+          "final_contribution": {
+            "KO": 0.0,
+            "MCD": 0.0,
+            "PEP": 0.0,
+            "XOM": 0.0
+          }
+        }
+      ],
+      "target_weights": {
+        "PEP": 0.0,
+        "XOM": 0.0,
+        "MCD": 0.0,
+        "KO": 0.0
+      },
+      "clamps": [],
+      "final_weights": {
+        "KO": 0.0,
+        "MCD": 0.0,
+        "PEP": 0.0,
+        "XOM": 0.0
+      },
+      "risk_scale_factor": null,
+      "drawdown": 0.0
+    },
+    "refreshed_assessment": {
+      "schema_version": 2,
+      "fund": "sleeve-4-dividends",
+      "as_of": "2026-12-02",
+      "spec": {
+        "schema_version": 2,
+        "name": "sleeve-4-dividends",
+        "strategies": [
+          {
+            "name": "sleeve-4-dividends-strategy",
+            "display_name": "Quality Dividends",
+            "weight": 1.0,
+            "models": [
+              {
+                "name": "graham",
+                "weight": 1.0,
+                "params": {}
+              },
+              {
+                "name": "buffett",
+                "weight": 1.0,
+                "params": {}
+              }
+            ],
+            "blend": {
+              "method": "conviction_weighted",
+              "gross_target": 1.0,
+              "mode": "long_only"
+            }
+          }
+        ],
+        "risk": {
+          "max_position_pct": 0.25,
+          "max_gross_exposure": 1.0,
+          "max_drawdown_pct": 0.2,
+          "halve_drawdown_pct": 0.1
+        },
+        "capital": 25000.0,
+        "rebalance": "daily",
+        "benchmark": "SPY"
+      },
+      "universe": [
+        "PEP",
+        "XOM",
+        "MCD",
+        "KO"
+      ],
+      "marks": {
+        "PEP": 108.6188018731677,
+        "XOM": 125.28388045549835,
+        "MCD": 214.0567299286974,
+        "KO": 72.66864847477224
+      },
+      "skipped": [],
+      "strategies": [
+        {
+          "name": "sleeve-4-dividends-strategy",
+          "slice": 1.0,
+          "signals": [
+            {
+              "model_name": "graham",
+              "ticker": "PEP",
+              "date": "2026-12-02",
+              "value": -0.95,
+              "reasoning": "As a defensive investor, I must look first to financial strength and the margin of safety, both of which are severely compromised here. The current ratio stands at a dismal 0.94 (and below 1.0 in prior periods), failing my strict requirement of at least 1.5, while the debt-to-equity ratio of 2.33 is far too burdensome for a sound enterprise. Furthermore, the absence of market capitalization and price-to-earnings data prevents us from calculating a tangible margin of safety relative to demonstrated earnings and book value.",
+              "components": {},
+              "metadata": {
+                "signal": "bearish",
+                "confidence": 95.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "0acabc435068aedc7a873aa1",
+                "snapshot_hash": "fd58670ccb5d063ccb237cf2",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "PEP",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "While Pepsi is a wonderful business with solid returns on equity and stable margins, the data provided is sparse and lacks market cap and P/E valuations to judge the price properly. As an owner, I need a complete picture of financial strength and valuation before committing capital, so we must remain on the sidelines until we have more numbers.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "d8d567275861bffa7dbaa8b6",
+                "snapshot_hash": "fd58670ccb5d063ccb237cf2",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "XOM",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "While the enterprise shows modest debt-to-equity (0.13) and positive earnings history, the provided data lacks a market capitalization to calculate a price-to-earnings or price-to-book ratio, making it impossible to ascertain whether a true margin of safety exists. Furthermore, the current ratio of 1.19 falls below my conservative standard of 1.5. Because the vital pricing data is missing, we must remain neutral.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 40.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "d1b1d689ff58f37c17b7580b",
+                "snapshot_hash": "fc8c495394185b4c1c9bc283",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "XOM",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "Charlie and I always like to look at the market cap and price-to-earnings ratio before writing a check, but the data provided leaves those fields blank for the most recent periods. While the business shows solid financial strength with low debt-to-equity and steady book value growth, we cannot responsibly judge valuation without a price. Therefore, we'll keep this one in the too-hard pile until we know what it costs.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "daa36bb6850f5d5fa2d1dad2",
+                "snapshot_hash": "fc8c495394185b4c1c9bc283",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "MCD",
+              "date": "2026-12-02",
+              "value": -0.95,
+              "reasoning": "As a defensive investor, I look first to the balance sheet and the integrity of the capital structure. Here, the current ratio stands deficient at 1.23, failing our conservative standard of 1.5, and the debt-to-equity ratio sits at an alarming negative 158.99 alongside a negative book value per share. Such an impaired financial condition completely disqualifies the enterprise from consideration, regardless of its operational margins.",
+              "components": {},
+              "metadata": {
+                "signal": "bearish",
+                "confidence": 95.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "c69adadc140e798a64aea478",
+                "snapshot_hash": "574525aa8b2471bc341f0432",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "MCD",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "We like to understand a business as long-term owners, but the negative book value per share and bizarre negative debt-to-equity ratios shown in the data suggest severe balance sheet distortions that make traditional financial evaluation impossible. Without reliable figures for equity, market capitalization, or long-term debt compounding, we must remain on the sidelines rather than speculate.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "90b87851b4427d568bfa9e8f",
+                "snapshot_hash": "574525aa8b2471bc341f0432",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "KO",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "While the enterprise demonstrates commendable earnings power and operational stability, the provided data lacks a market capitalization figure and definitive price-to-earnings or price-to-book ratios necessary to establish a dependable margin of safety. Furthermore, the current ratio of 1.38 falls somewhat short of our conservative standard of 1.5. In the absence of complete valuation metrics, a prudent investor must remain neutral.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "a1f2ca6838c6d0adfe57fa6b",
+                "snapshot_hash": "3baaf50be246f2e2dc7f4dad",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "KO",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "While the business exhibits classic hallmarks of an economic moat with high returns on equity around 41% and fat net margins near 29%, the market cap and P/E ratio are completely absent from the provided data. Charlie and I never buy a pig in a poke, and without knowing the price being asked for this wonderful franchise, we cannot possibly make a sensible investment decision.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "9eafa8744a153237817f7a0f",
+                "snapshot_hash": "3baaf50be246f2e2dc7f4dad",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            }
+          ],
+          "convictions": {
+            "KO": 0.0,
+            "MCD": -0.475,
+            "PEP": -0.475,
+            "XOM": 0.0
+          },
+          "weights": {
+            "KO": 0.0,
+            "MCD": 0.0,
+            "PEP": 0.0,
+            "XOM": 0.0
+          },
+          "eligible_scores": {
+            "KO": 0.0,
+            "MCD": 0.0,
+            "PEP": 0.0,
+            "XOM": 0.0
+          },
+          "flat_reason": "no_eligible_positions",
+          "final_contribution": {
+            "KO": 0.0,
+            "MCD": 0.0,
+            "PEP": 0.0,
+            "XOM": 0.0
+          }
+        }
+      ],
+      "target_weights": {
+        "PEP": 0.0,
+        "XOM": 0.0,
+        "MCD": 0.0,
+        "KO": 0.0
+      },
+      "clamps": [],
+      "final_weights": {
+        "KO": 0.0,
+        "MCD": 0.0,
+        "PEP": 0.0,
+        "XOM": 0.0
+      },
+      "risk_scale_factor": null,
+      "drawdown": 0.0
+    },
+    "execution_as_of": "2026-12-03",
+    "execution_policy": "next_close",
+    "drawdown": 0.0
+  },
+  "decision": {
+    "schema_version": 2,
+    "fund": "sleeve-4-dividends",
+    "as_of": "2026-12-03",
+    "spec": {
+      "schema_version": 2,
+      "name": "sleeve-4-dividends",
+      "strategies": [
+        {
+          "name": "sleeve-4-dividends-strategy",
+          "display_name": "Quality Dividends",
+          "weight": 1.0,
+          "models": [
+            {
+              "name": "graham",
+              "weight": 1.0,
+              "params": {}
+            },
+            {
+              "name": "buffett",
+              "weight": 1.0,
+              "params": {}
+            }
+          ],
+          "blend": {
+            "method": "conviction_weighted",
+            "gross_target": 1.0,
+            "mode": "long_only"
+          }
+        }
+      ],
+      "risk": {
+        "max_position_pct": 0.25,
+        "max_gross_exposure": 1.0,
+        "max_drawdown_pct": 0.2,
+        "halve_drawdown_pct": 0.1
+      },
+      "capital": 25000.0,
+      "rebalance": "daily",
+      "benchmark": "SPY"
+    },
+    "universe": [
+      "PEP",
+      "XOM",
+      "MCD",
+      "KO"
+    ],
+    "marks": {
+      "PEP": 108.6188018731677,
+      "XOM": 125.28388045549835,
+      "MCD": 214.0567299286974,
+      "KO": 72.66864847477224
+    },
+    "skipped": [],
+    "strategies": [
+      {
+        "name": "sleeve-4-dividends-strategy",
+        "slice": 1.0,
+        "signals": [
+          {
+            "model_name": "graham",
+            "ticker": "PEP",
+            "date": "2026-12-03",
+            "value": -0.85,
+            "reasoning": "As a defensive investor, I must insist upon both financial strength and a proven record of earnings stability before committing capital. Here, the company displays a current ratio of 0.94, which falls dangerously short of my minimum standard of 1.5, alongside a heavy debt-to-equity burden of 2.33. Furthermore, the data provided is insufficient to ascertain a reliable long-term earnings record or a satisfactory margin of safety.",
+            "components": {},
+            "metadata": {
+              "signal": "bearish",
+              "confidence": 85.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "b5d5a8dd1f7db42b687feeda",
+              "snapshot_hash": "7be05432136caa308b3f4570",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "PEP",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "While PepsiCo possesses strong brand power and steady returns on equity averaging around 50%, the limited historical data provided and elevated debt-to-equity ratio of 2.33 require a closer look before we can confidently commit capital. As long-term owners, we want a more complete picture of the economic characteristics across a full business cycle and a wider margin of safety before buying in.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "74d88022135f389c5301a3b8",
+              "snapshot_hash": "7be05432136caa308b3f4570",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "XOM",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "While ExxonMobil demonstrates a modest debt-to-equity ratio of 0.13 and a respectable book value per share of $65.16 relative to a massive enterprise, the current ratio sits below my conservative standard of 1.5 at 1.19, and missing P/E ratios along with incomplete historical trailing data prevent a full assessment of demonstrated earning power and margin of safety.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "5d00d0279793dffdeb4e3009",
+              "snapshot_hash": "69a2b3ae9fffc7a335b5e37b",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "XOM",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "Charlie and I always say that if you can't understand a business or evaluate its long-term prospects from the numbers provided, you simply pass and look at the thousands of other opportunities out there. While the debt-to-equity ratio of 0.13 is wonderfully conservative and shows financial strength, the historical data provided is far too sparse—covering only a few months of 2026 without full multi-year income statements or consistent metrics—to form a firm judgment on a durable competitive moat. We will sit on our hands until we have a proper, multi-decade look at the owner earnings.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "3433492cf50920b24a5275bd",
+              "snapshot_hash": "69a2b3ae9fffc7a335b5e37b",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "MCD",
+            "date": "2026-12-03",
+            "value": -0.95,
+            "reasoning": "As a defensive investor, I must examine the fundamentals with a skeptical eye, and the figures presented here reveal severe deficiencies. The company exhibits a deeply troubled financial structure, highlighted by a negative book value per share (-0.49 and -1.45) and a profoundly negative debt-to-equity ratio, alongside a current ratio that fails to reach my conservative standard of 1.5. Furthermore, the negative return on equity rules out this enterprise as a sound investment, as capital is not being put to work profitably for the owners.",
+            "components": {},
+            "metadata": {
+              "signal": "bearish",
+              "confidence": 95.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "3a2888bb7f81f49d052d0938",
+              "snapshot_hash": "0141135f63819b0b09a155eb",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "MCD",
+            "date": "2026-12-03",
+            "value": -0.95,
+            "reasoning": "When Charlie and I look at a business, negative shareholders' equity resulting in a deeply negative book value and negative return on equity—alongside bizarrely distorted debt-to-equity figures—tell us the balance sheet is fundamentally impaired. Even with impressive operating margins and free cash flow generation, a company carrying negative book value and negative ROE sits entirely outside our circle of competence regarding capital integrity. We simply won't touch a business where the equity base has been hollowed out to this degree, regardless of the brand name.",
+            "components": {},
+            "metadata": {
+              "signal": "bearish",
+              "confidence": 95.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "cbf9324bd6c023f3f20488aa",
+              "snapshot_hash": "0141135f63819b0b09a155eb",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "KO",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "While the enterprise demonstrates impressive net margins and a high return on equity, the current ratio sits below our conservative standard of 1.5, and the lack of comprehensive historical EPS data in the provided record prevents a full assessment of earnings stability and a definitive P/E calculation. Without a demonstrable margin of safety and a bulletproof balance sheet, a defensive investor must remain unpersuaded.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "a8460adc7eb47b51cc90c64f",
+              "snapshot_hash": "c5a5057dfdf82a888df12500",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "KO",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "While Coca-Cola is a wonderful business with an extraordinary moat, high returns on equity, and consistent net margins around 29%, the provided data lacks sufficient valuation multiples like the P/E ratio and comprehensive historical revenue growth to properly assess the price we are being asked to pay. As long-term investors, we must insist on knowing the price before making a definitive judgment, even for an exceptional enterprise.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "bc57e23178e909260fa41b02",
+              "snapshot_hash": "c5a5057dfdf82a888df12500",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          }
+        ],
+        "convictions": {
+          "KO": 0.0,
+          "MCD": -0.95,
+          "PEP": -0.425,
+          "XOM": 0.0
+        },
+        "weights": {
+          "KO": 0.0,
+          "MCD": 0.0,
+          "PEP": 0.0,
+          "XOM": 0.0
+        },
+        "eligible_scores": {
+          "KO": 0.0,
+          "MCD": 0.0,
+          "PEP": 0.0,
+          "XOM": 0.0
+        },
+        "flat_reason": "no_eligible_positions",
+        "final_contribution": {
+          "KO": 0.0,
+          "MCD": 0.0,
+          "PEP": 0.0,
+          "XOM": 0.0
+        }
+      }
+    ],
+    "target_weights": {
+      "PEP": 0.0,
+      "XOM": 0.0,
+      "MCD": 0.0,
+      "KO": 0.0
+    },
+    "clamps": [],
+    "final_weights": {
+      "KO": 0.0,
+      "MCD": 0.0,
+      "PEP": 0.0,
+      "XOM": 0.0
+    },
+    "risk_scale_factor": null,
+    "drawdown": 0.0
+  },
+  "prev_hash": "7a0a32dda2f5a88ea0ed983ad878ee9c4176e85a8f5c6caebae5bcdc51a7ffee",
+  "hash": "0cf9781ea84d8a2c1f75c6dafbe7fe81019bf33c3b1833a1fac0dbf2d0e9fb8a",
+  "code_version": "2.7.2+58471e7",
+  "mandate_hash": "a2265770e354dcd673481c549125bb71a375975e0773ab9ce903349b255332b4",
+  "llm_model": "gemini-3.5-flash-lite",
+  "snapshot_times": null
+}

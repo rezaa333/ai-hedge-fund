@@ -1,0 +1,1891 @@
+{
+  "schema_version": 2,
+  "fund": "sleeve-1-usa",
+  "session": "2026-12-03",
+  "universe": [
+    "SNDK",
+    "WDC",
+    "NVDA",
+    "MU",
+    "GEV",
+    "ALL",
+    "DECK",
+    "VLO",
+    "RDDT",
+    "HIG"
+  ],
+  "nav": 25000.0,
+  "cash": 25000.0,
+  "positions": {},
+  "marks": {},
+  "benchmark": "SPY",
+  "benchmark_close": 567.8454526281491,
+  "rebalance": true,
+  "executed": {
+    "schema_version": 2,
+    "fund": "sleeve-1-usa",
+    "as_of": "2026-12-02",
+    "spec": {
+      "schema_version": 2,
+      "name": "sleeve-1-usa",
+      "strategies": [
+        {
+          "name": "sleeve-1-usa-strategy",
+          "display_name": "USA Value",
+          "weight": 1.0,
+          "models": [
+            {
+              "name": "buffett",
+              "weight": 1.0,
+              "params": {}
+            },
+            {
+              "name": "munger",
+              "weight": 1.0,
+              "params": {}
+            }
+          ],
+          "blend": {
+            "method": "conviction_weighted",
+            "gross_target": 1.0,
+            "mode": "long_only"
+          }
+        }
+      ],
+      "risk": {
+        "max_position_pct": 0.25,
+        "max_gross_exposure": 1.0,
+        "max_drawdown_pct": 0.2,
+        "halve_drawdown_pct": 0.1
+      },
+      "capital": 25000.0,
+      "rebalance": "daily",
+      "benchmark": "SPY"
+    },
+    "universe": [
+      "SNDK",
+      "WDC",
+      "NVDA",
+      "MU",
+      "GEV",
+      "ALL",
+      "DECK",
+      "VLO",
+      "RDDT",
+      "HIG"
+    ],
+    "marks": {},
+    "skipped": [
+      {
+        "ticker": "SNDK",
+        "reason": "no close within 7 days of 2026-12-02"
+      }
+    ],
+    "strategies": [
+      {
+        "name": "sleeve-1-usa-strategy",
+        "slice": 1.0,
+        "signals": [
+          {
+            "model_name": "buffett",
+            "ticker": "WDC",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "abstained: LLM call failed: [Errno 104] Connection reset by peer",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "LLM call failed: [Errno 104] Connection reset by peer",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "WDC",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "The data provided is too sparse and incomplete to make an intelligent judgment, with missing historical periods and no market capitalization figures to evaluate the price. This belongs straight in the too-hard pile; we would rather miss a dozen ideas than jump into an investment blind.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "48c8e59475b64474d63869f2",
+              "snapshot_hash": "b2aa8ed056781e10093336c0",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "NVDA",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "Charlie and I always look for a long, consistent track record before we put serious money to work, and here we only have two recent periods of data with no market cap or P/E provided. While the returns on equity, operating margins, and current ratios look remarkably strong, buying a wonderful business requires knowing the price we are paying. Without a full multi-year history and valuation metrics, we must simply sit on our hands and watch from the sidelines.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "1dfa41769605d7a006ecb337",
+              "snapshot_hash": "a5217ad4544057513df6f6d7",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "NVDA",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "The data provided covers only two trailing-twelve-month periods, which is far too short a history to judge the enduring economic characteristics of a semiconductor business subject to cyclical swings. While the return on equity and margins look extraordinary in this brief snapshot, evaluating a business requires looking at a full cycle through good times and bad. Without a complete history across various operating environments, this goes straight into the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "b78c7dbae647469968969666",
+              "snapshot_hash": "a5217ad4544057513df6f6d7",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "MU",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "While Micron shows extraordinary profitability and returns on equity in the latest periods, the semiconductor industry is notoriously cyclical and capital-intensive, making it difficult to judge the durability of these margins over a full economic cycle based on just two snapshots of data. Without a longer history through varying industry conditions or a known market capitalization to assess valuation, we cannot responsibly call this a wonderful business at a fair price.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "f7012b5126ce0edb31bea1ca",
+              "snapshot_hash": "a6268e587b1e1c299ebf8510",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "MU",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "We are looking at an extremely brief and incomplete history here, lacking proper market capitalization figures and multiple years of cycle data for a notoriously cyclical semiconductor business. While the numbers shown display remarkable margins and returns on equity, buying based on two trailing periods without a clear price or long-term record is just gambling. It goes straight into the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "d92c1492db47fd9a4548ef90",
+              "snapshot_hash": "a6268e587b1e1c299ebf8510",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "GEV",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "Charlie and I always say that if you don't know who you are, the stock market is an expensive place to find out, and here we are missing the market capitalization entirely alongside multiple periods of fundamental data. While the debt-to-equity ratio looks manageable and the return on equity is high, we simply don't have enough consistent financial history or a stated price to determine if this is a wonderful business at a fair price. Without a complete picture of the long-term economics and valuation, we must sit on our hands.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "20083eb40f8f2f2add69e126",
+              "snapshot_hash": "24ad08f8c6ee831dd2c6d080",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "GEV",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "We are looking at an incomplete set of numbers with missing market capitalization and price multiples, which immediately puts this in the too-hard pile. While the debt-to-equity ratio looks manageable, we simply do not have enough consistent historical data to evaluate the durability of the economic moat or the sanity of the price. If you cannot see the whole picture, the only intelligent move is to sit on your hands.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 40.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "ad15ad0e2bf3b55546a6b1d0",
+              "snapshot_hash": "24ad08f8c6ee831dd2c6d080",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "ALL",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "abstained: LLM call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "LLM call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "ALL",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "We are looking at an incomplete set of numbers with missing market capitalization and P/E ratios, which immediately places it into the too-hard pile. While the reported return on equity and margins look decent at a glance, insurance is a tricky business full of hidden liabilities where a single bad catastrophe can ruin you. Without a full multi-decade history and a clear look at the price being asked, we are not touching this with a ten-foot pole.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 40.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "8f830837db14a9a42c2f937b",
+              "snapshot_hash": "18531110599d4f1034db4a1d",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "DECK",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "Charlie and I always like to see a long track record—at least a decade—before we can judge whether a business has a truly durable moat and management we can trust. While the recent return on equity and margins look attractive, the provided history only covers a couple of quarters and lacks market cap data, making it impossible to evaluate valuation or long-term consistency.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "92d85e5f62a012368a875c8f",
+              "snapshot_hash": "8890077b5fbef334202286af",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "DECK",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "abstained: LLM call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "LLM call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "VLO",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "While Valero shows solid book value compounding and manageable debt within its cyclical industry, the provided data lacks market capitalization and valuation multiples, making it impossible to determine if the price is sensible. As long-term investors, we must insist on knowing what we are paying before we commit our capital.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "e0c234472fa92d665851593b",
+              "snapshot_hash": "f5367f909b8ccc0f94b6316e",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "VLO",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "Refining is a commodity business with inherently volatile margins, and we have incomplete data across multiple periods here. While the returns and free cash flow generation look strong in the latest snapshots, I refuse to judge a cyclical business without a full, uninterrupted multi-year history. This goes straight into the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "0b19d6e6a662ab3f01c5b3df",
+              "snapshot_hash": "f5367f909b8ccc0f94b6316e",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "RDDT",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "abstained: LLM call failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 10.569098184s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '10s'}]}}",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "LLM call failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 10.569098184s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '10s'}]}}",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "RDDT",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "abstained: LLM call failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 6.558933744s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '6s'}]}}",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "LLM call failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 6.558933744s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '6s'}]}}",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "HIG",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "Charlie and I always say that evaluating an insurance business requires looking at decades of underwriting discipline, float generation, and consistent compounding of per-share book value, yet the data provided to us here is severely limited across multiple periods and lacks a market capitalization entirely. While the returns on equity and net margins look respectable in the few periods we do see, we simply do not have enough complete data to form the kind of rock-solid, long-term conviction we demand before writing a check.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "64ba2de5ace61a716d984aeb",
+              "snapshot_hash": "908897d800651dabcc57ff3d",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "HIG",
+            "date": "2026-12-02",
+            "value": 0.0,
+            "reasoning": "Insurance is a tricky business where you can easily look smart for years until a hurricane or a stupid underwriting mistake wipes you out, and here we don't even have a market cap or a price to judge against. The book value per share has a negative CAGR, and while the recent ROE and margins look decent, the data is too sparse to make a rational judgment. This goes straight into the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "e6ed93f4ed4e19509cd0671f",
+              "snapshot_hash": "908897d800651dabcc57ff3d",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          }
+        ],
+        "convictions": {
+          "ALL": 0.0,
+          "DECK": 0.0,
+          "GEV": 0.0,
+          "HIG": 0.0,
+          "MU": 0.0,
+          "NVDA": 0.0,
+          "RDDT": 0.0,
+          "VLO": 0.0,
+          "WDC": 0.0
+        },
+        "weights": {
+          "ALL": 0.0,
+          "DECK": 0.0,
+          "GEV": 0.0,
+          "HIG": 0.0,
+          "MU": 0.0,
+          "NVDA": 0.0,
+          "RDDT": 0.0,
+          "VLO": 0.0,
+          "WDC": 0.0
+        },
+        "eligible_scores": {
+          "ALL": 0.0,
+          "DECK": 0.0,
+          "GEV": 0.0,
+          "HIG": 0.0,
+          "MU": 0.0,
+          "NVDA": 0.0,
+          "RDDT": 0.0,
+          "VLO": 0.0,
+          "WDC": 0.0
+        },
+        "flat_reason": "no_eligible_positions",
+        "final_contribution": {
+          "ALL": 0.0,
+          "DECK": 0.0,
+          "GEV": 0.0,
+          "HIG": 0.0,
+          "MU": 0.0,
+          "NVDA": 0.0,
+          "RDDT": 0.0,
+          "VLO": 0.0,
+          "WDC": 0.0
+        }
+      }
+    ],
+    "target_weights": {
+      "WDC": 0.0,
+      "NVDA": 0.0,
+      "MU": 0.0,
+      "GEV": 0.0,
+      "ALL": 0.0,
+      "DECK": 0.0,
+      "VLO": 0.0,
+      "RDDT": 0.0,
+      "HIG": 0.0
+    },
+    "clamps": [],
+    "final_weights": {
+      "ALL": 0.0,
+      "DECK": 0.0,
+      "GEV": 0.0,
+      "HIG": 0.0,
+      "MU": 0.0,
+      "NVDA": 0.0,
+      "RDDT": 0.0,
+      "VLO": 0.0,
+      "WDC": 0.0
+    },
+    "equity_before": 25000.0,
+    "cash_before": 25000.0,
+    "orders": [],
+    "fills": [],
+    "positions": {},
+    "cash": 25000.0,
+    "nav": 25000.0,
+    "risk_scale_factor": null,
+    "original_assessment": {
+      "schema_version": 2,
+      "fund": "sleeve-1-usa",
+      "as_of": "2026-12-02",
+      "spec": {
+        "schema_version": 2,
+        "name": "sleeve-1-usa",
+        "strategies": [
+          {
+            "name": "sleeve-1-usa-strategy",
+            "display_name": "USA Value",
+            "weight": 1.0,
+            "models": [
+              {
+                "name": "buffett",
+                "weight": 1.0,
+                "params": {}
+              },
+              {
+                "name": "munger",
+                "weight": 1.0,
+                "params": {}
+              }
+            ],
+            "blend": {
+              "method": "conviction_weighted",
+              "gross_target": 1.0,
+              "mode": "long_only"
+            }
+          }
+        ],
+        "risk": {
+          "max_position_pct": 0.25,
+          "max_gross_exposure": 1.0,
+          "max_drawdown_pct": 0.2,
+          "halve_drawdown_pct": 0.1
+        },
+        "capital": 25000.0,
+        "rebalance": "daily",
+        "benchmark": "SPY"
+      },
+      "universe": [
+        "SNDK",
+        "WDC",
+        "NVDA",
+        "MU",
+        "GEV",
+        "ALL",
+        "DECK",
+        "VLO",
+        "RDDT",
+        "HIG"
+      ],
+      "marks": {
+        "WDC": 248.32425057538137,
+        "NVDA": 116.57102158861679,
+        "MU": 552.8210928472457,
+        "GEV": 629.4773873838888,
+        "ALL": 204.32197909209546,
+        "DECK": 62.580472424559275,
+        "VLO": 274.0786621989277,
+        "RDDT": 74.66630518330504,
+        "HIG": 104.96923459073366
+      },
+      "skipped": [
+        {
+          "ticker": "SNDK",
+          "reason": "no close within 7 days of 2026-12-02"
+        }
+      ],
+      "strategies": [
+        {
+          "name": "sleeve-1-usa-strategy",
+          "slice": 1.0,
+          "signals": [
+            {
+              "model_name": "buffett",
+              "ticker": "WDC",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "abstained: LLM call failed: [Errno 104] Connection reset by peer",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "LLM call failed: [Errno 104] Connection reset by peer",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "WDC",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "The data provided is too sparse and incomplete to make an intelligent judgment, with missing historical periods and no market capitalization figures to evaluate the price. This belongs straight in the too-hard pile; we would rather miss a dozen ideas than jump into an investment blind.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "48c8e59475b64474d63869f2",
+                "snapshot_hash": "b2aa8ed056781e10093336c0",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "NVDA",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "Charlie and I always look for a long, consistent track record before we put serious money to work, and here we only have two recent periods of data with no market cap or P/E provided. While the returns on equity, operating margins, and current ratios look remarkably strong, buying a wonderful business requires knowing the price we are paying. Without a full multi-year history and valuation metrics, we must simply sit on our hands and watch from the sidelines.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "1dfa41769605d7a006ecb337",
+                "snapshot_hash": "a5217ad4544057513df6f6d7",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "NVDA",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "The data provided covers only two trailing-twelve-month periods, which is far too short a history to judge the enduring economic characteristics of a semiconductor business subject to cyclical swings. While the return on equity and margins look extraordinary in this brief snapshot, evaluating a business requires looking at a full cycle through good times and bad. Without a complete history across various operating environments, this goes straight into the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "b78c7dbae647469968969666",
+                "snapshot_hash": "a5217ad4544057513df6f6d7",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "MU",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "While Micron shows extraordinary profitability and returns on equity in the latest periods, the semiconductor industry is notoriously cyclical and capital-intensive, making it difficult to judge the durability of these margins over a full economic cycle based on just two snapshots of data. Without a longer history through varying industry conditions or a known market capitalization to assess valuation, we cannot responsibly call this a wonderful business at a fair price.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "f7012b5126ce0edb31bea1ca",
+                "snapshot_hash": "a6268e587b1e1c299ebf8510",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "MU",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "We are looking at an extremely brief and incomplete history here, lacking proper market capitalization figures and multiple years of cycle data for a notoriously cyclical semiconductor business. While the numbers shown display remarkable margins and returns on equity, buying based on two trailing periods without a clear price or long-term record is just gambling. It goes straight into the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "d92c1492db47fd9a4548ef90",
+                "snapshot_hash": "a6268e587b1e1c299ebf8510",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "GEV",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "Charlie and I always say that if you don't know who you are, the stock market is an expensive place to find out, and here we are missing the market capitalization entirely alongside multiple periods of fundamental data. While the debt-to-equity ratio looks manageable and the return on equity is high, we simply don't have enough consistent financial history or a stated price to determine if this is a wonderful business at a fair price. Without a complete picture of the long-term economics and valuation, we must sit on our hands.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "20083eb40f8f2f2add69e126",
+                "snapshot_hash": "24ad08f8c6ee831dd2c6d080",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "GEV",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "We are looking at an incomplete set of numbers with missing market capitalization and price multiples, which immediately puts this in the too-hard pile. While the debt-to-equity ratio looks manageable, we simply do not have enough consistent historical data to evaluate the durability of the economic moat or the sanity of the price. If you cannot see the whole picture, the only intelligent move is to sit on your hands.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 40.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "ad15ad0e2bf3b55546a6b1d0",
+                "snapshot_hash": "24ad08f8c6ee831dd2c6d080",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "ALL",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "abstained: LLM call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "LLM call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "ALL",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "We are looking at an incomplete set of numbers with missing market capitalization and P/E ratios, which immediately places it into the too-hard pile. While the reported return on equity and margins look decent at a glance, insurance is a tricky business full of hidden liabilities where a single bad catastrophe can ruin you. Without a full multi-decade history and a clear look at the price being asked, we are not touching this with a ten-foot pole.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 40.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "8f830837db14a9a42c2f937b",
+                "snapshot_hash": "18531110599d4f1034db4a1d",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "DECK",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "Charlie and I always like to see a long track record—at least a decade—before we can judge whether a business has a truly durable moat and management we can trust. While the recent return on equity and margins look attractive, the provided history only covers a couple of quarters and lacks market cap data, making it impossible to evaluate valuation or long-term consistency.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "92d85e5f62a012368a875c8f",
+                "snapshot_hash": "8890077b5fbef334202286af",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "DECK",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "abstained: LLM call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "LLM call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "VLO",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "While Valero shows solid book value compounding and manageable debt within its cyclical industry, the provided data lacks market capitalization and valuation multiples, making it impossible to determine if the price is sensible. As long-term investors, we must insist on knowing what we are paying before we commit our capital.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "e0c234472fa92d665851593b",
+                "snapshot_hash": "f5367f909b8ccc0f94b6316e",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "VLO",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "Refining is a commodity business with inherently volatile margins, and we have incomplete data across multiple periods here. While the returns and free cash flow generation look strong in the latest snapshots, I refuse to judge a cyclical business without a full, uninterrupted multi-year history. This goes straight into the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "0b19d6e6a662ab3f01c5b3df",
+                "snapshot_hash": "f5367f909b8ccc0f94b6316e",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "RDDT",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "abstained: LLM call failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 10.569098184s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '10s'}]}}",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "LLM call failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 10.569098184s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '10s'}]}}",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "RDDT",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "abstained: LLM call failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 6.558933744s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '6s'}]}}",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "LLM call failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 6.558933744s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '6s'}]}}",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "HIG",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "Charlie and I always say that evaluating an insurance business requires looking at decades of underwriting discipline, float generation, and consistent compounding of per-share book value, yet the data provided to us here is severely limited across multiple periods and lacks a market capitalization entirely. While the returns on equity and net margins look respectable in the few periods we do see, we simply do not have enough complete data to form the kind of rock-solid, long-term conviction we demand before writing a check.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "64ba2de5ace61a716d984aeb",
+                "snapshot_hash": "908897d800651dabcc57ff3d",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "HIG",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "Insurance is a tricky business where you can easily look smart for years until a hurricane or a stupid underwriting mistake wipes you out, and here we don't even have a market cap or a price to judge against. The book value per share has a negative CAGR, and while the recent ROE and margins look decent, the data is too sparse to make a rational judgment. This goes straight into the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "e6ed93f4ed4e19509cd0671f",
+                "snapshot_hash": "908897d800651dabcc57ff3d",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            }
+          ],
+          "convictions": {
+            "ALL": 0.0,
+            "DECK": 0.0,
+            "GEV": 0.0,
+            "HIG": 0.0,
+            "MU": 0.0,
+            "NVDA": 0.0,
+            "RDDT": 0.0,
+            "VLO": 0.0,
+            "WDC": 0.0
+          },
+          "weights": {
+            "ALL": 0.0,
+            "DECK": 0.0,
+            "GEV": 0.0,
+            "HIG": 0.0,
+            "MU": 0.0,
+            "NVDA": 0.0,
+            "RDDT": 0.0,
+            "VLO": 0.0,
+            "WDC": 0.0
+          },
+          "eligible_scores": {
+            "ALL": 0.0,
+            "DECK": 0.0,
+            "GEV": 0.0,
+            "HIG": 0.0,
+            "MU": 0.0,
+            "NVDA": 0.0,
+            "RDDT": 0.0,
+            "VLO": 0.0,
+            "WDC": 0.0
+          },
+          "flat_reason": "no_eligible_positions",
+          "final_contribution": {
+            "ALL": 0.0,
+            "DECK": 0.0,
+            "GEV": 0.0,
+            "HIG": 0.0,
+            "MU": 0.0,
+            "NVDA": 0.0,
+            "RDDT": 0.0,
+            "VLO": 0.0,
+            "WDC": 0.0
+          }
+        }
+      ],
+      "target_weights": {
+        "WDC": 0.0,
+        "NVDA": 0.0,
+        "MU": 0.0,
+        "GEV": 0.0,
+        "ALL": 0.0,
+        "DECK": 0.0,
+        "VLO": 0.0,
+        "RDDT": 0.0,
+        "HIG": 0.0
+      },
+      "clamps": [],
+      "final_weights": {
+        "ALL": 0.0,
+        "DECK": 0.0,
+        "GEV": 0.0,
+        "HIG": 0.0,
+        "MU": 0.0,
+        "NVDA": 0.0,
+        "RDDT": 0.0,
+        "VLO": 0.0,
+        "WDC": 0.0
+      },
+      "risk_scale_factor": null,
+      "drawdown": 0.0
+    },
+    "refreshed_assessment": {
+      "schema_version": 2,
+      "fund": "sleeve-1-usa",
+      "as_of": "2026-12-02",
+      "spec": {
+        "schema_version": 2,
+        "name": "sleeve-1-usa",
+        "strategies": [
+          {
+            "name": "sleeve-1-usa-strategy",
+            "display_name": "USA Value",
+            "weight": 1.0,
+            "models": [
+              {
+                "name": "buffett",
+                "weight": 1.0,
+                "params": {}
+              },
+              {
+                "name": "munger",
+                "weight": 1.0,
+                "params": {}
+              }
+            ],
+            "blend": {
+              "method": "conviction_weighted",
+              "gross_target": 1.0,
+              "mode": "long_only"
+            }
+          }
+        ],
+        "risk": {
+          "max_position_pct": 0.25,
+          "max_gross_exposure": 1.0,
+          "max_drawdown_pct": 0.2,
+          "halve_drawdown_pct": 0.1
+        },
+        "capital": 25000.0,
+        "rebalance": "daily",
+        "benchmark": "SPY"
+      },
+      "universe": [
+        "SNDK",
+        "WDC",
+        "NVDA",
+        "MU",
+        "GEV",
+        "ALL",
+        "DECK",
+        "VLO",
+        "RDDT",
+        "HIG"
+      ],
+      "marks": {
+        "WDC": 248.32425057538137,
+        "NVDA": 116.57102158861679,
+        "MU": 552.8210928472457,
+        "GEV": 629.4773873838888,
+        "ALL": 204.32197909209546,
+        "DECK": 62.580472424559275,
+        "VLO": 274.0786621989277,
+        "RDDT": 74.66630518330504,
+        "HIG": 104.96923459073366
+      },
+      "skipped": [
+        {
+          "ticker": "SNDK",
+          "reason": "no close within 7 days of 2026-12-02"
+        }
+      ],
+      "strategies": [
+        {
+          "name": "sleeve-1-usa-strategy",
+          "slice": 1.0,
+          "signals": [
+            {
+              "model_name": "buffett",
+              "ticker": "WDC",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "abstained: LLM call failed: [Errno 104] Connection reset by peer",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "LLM call failed: [Errno 104] Connection reset by peer",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "WDC",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "The data provided is too sparse and incomplete to make an intelligent judgment, with missing historical periods and no market capitalization figures to evaluate the price. This belongs straight in the too-hard pile; we would rather miss a dozen ideas than jump into an investment blind.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "48c8e59475b64474d63869f2",
+                "snapshot_hash": "b2aa8ed056781e10093336c0",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "NVDA",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "Charlie and I always look for a long, consistent track record before we put serious money to work, and here we only have two recent periods of data with no market cap or P/E provided. While the returns on equity, operating margins, and current ratios look remarkably strong, buying a wonderful business requires knowing the price we are paying. Without a full multi-year history and valuation metrics, we must simply sit on our hands and watch from the sidelines.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "1dfa41769605d7a006ecb337",
+                "snapshot_hash": "a5217ad4544057513df6f6d7",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "NVDA",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "The data provided covers only two trailing-twelve-month periods, which is far too short a history to judge the enduring economic characteristics of a semiconductor business subject to cyclical swings. While the return on equity and margins look extraordinary in this brief snapshot, evaluating a business requires looking at a full cycle through good times and bad. Without a complete history across various operating environments, this goes straight into the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "b78c7dbae647469968969666",
+                "snapshot_hash": "a5217ad4544057513df6f6d7",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "MU",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "While Micron shows extraordinary profitability and returns on equity in the latest periods, the semiconductor industry is notoriously cyclical and capital-intensive, making it difficult to judge the durability of these margins over a full economic cycle based on just two snapshots of data. Without a longer history through varying industry conditions or a known market capitalization to assess valuation, we cannot responsibly call this a wonderful business at a fair price.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "f7012b5126ce0edb31bea1ca",
+                "snapshot_hash": "a6268e587b1e1c299ebf8510",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "MU",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "We are looking at an extremely brief and incomplete history here, lacking proper market capitalization figures and multiple years of cycle data for a notoriously cyclical semiconductor business. While the numbers shown display remarkable margins and returns on equity, buying based on two trailing periods without a clear price or long-term record is just gambling. It goes straight into the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "d92c1492db47fd9a4548ef90",
+                "snapshot_hash": "a6268e587b1e1c299ebf8510",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "GEV",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "Charlie and I always say that if you don't know who you are, the stock market is an expensive place to find out, and here we are missing the market capitalization entirely alongside multiple periods of fundamental data. While the debt-to-equity ratio looks manageable and the return on equity is high, we simply don't have enough consistent financial history or a stated price to determine if this is a wonderful business at a fair price. Without a complete picture of the long-term economics and valuation, we must sit on our hands.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "20083eb40f8f2f2add69e126",
+                "snapshot_hash": "24ad08f8c6ee831dd2c6d080",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "GEV",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "We are looking at an incomplete set of numbers with missing market capitalization and price multiples, which immediately puts this in the too-hard pile. While the debt-to-equity ratio looks manageable, we simply do not have enough consistent historical data to evaluate the durability of the economic moat or the sanity of the price. If you cannot see the whole picture, the only intelligent move is to sit on your hands.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 40.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "ad15ad0e2bf3b55546a6b1d0",
+                "snapshot_hash": "24ad08f8c6ee831dd2c6d080",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "ALL",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "abstained: LLM call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "LLM call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "ALL",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "We are looking at an incomplete set of numbers with missing market capitalization and P/E ratios, which immediately places it into the too-hard pile. While the reported return on equity and margins look decent at a glance, insurance is a tricky business full of hidden liabilities where a single bad catastrophe can ruin you. Without a full multi-decade history and a clear look at the price being asked, we are not touching this with a ten-foot pole.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 40.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "8f830837db14a9a42c2f937b",
+                "snapshot_hash": "18531110599d4f1034db4a1d",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "DECK",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "Charlie and I always like to see a long track record—at least a decade—before we can judge whether a business has a truly durable moat and management we can trust. While the recent return on equity and margins look attractive, the provided history only covers a couple of quarters and lacks market cap data, making it impossible to evaluate valuation or long-term consistency.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "92d85e5f62a012368a875c8f",
+                "snapshot_hash": "8890077b5fbef334202286af",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "DECK",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "abstained: LLM call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "LLM call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "VLO",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "While Valero shows solid book value compounding and manageable debt within its cyclical industry, the provided data lacks market capitalization and valuation multiples, making it impossible to determine if the price is sensible. As long-term investors, we must insist on knowing what we are paying before we commit our capital.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "e0c234472fa92d665851593b",
+                "snapshot_hash": "f5367f909b8ccc0f94b6316e",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "VLO",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "Refining is a commodity business with inherently volatile margins, and we have incomplete data across multiple periods here. While the returns and free cash flow generation look strong in the latest snapshots, I refuse to judge a cyclical business without a full, uninterrupted multi-year history. This goes straight into the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "0b19d6e6a662ab3f01c5b3df",
+                "snapshot_hash": "f5367f909b8ccc0f94b6316e",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "RDDT",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "abstained: LLM call failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 10.569098184s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '10s'}]}}",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "LLM call failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 10.569098184s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '10s'}]}}",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "RDDT",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "abstained: LLM call failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 6.558933744s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '6s'}]}}",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "LLM call failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 6.558933744s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '6s'}]}}",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "HIG",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "Charlie and I always say that evaluating an insurance business requires looking at decades of underwriting discipline, float generation, and consistent compounding of per-share book value, yet the data provided to us here is severely limited across multiple periods and lacks a market capitalization entirely. While the returns on equity and net margins look respectable in the few periods we do see, we simply do not have enough complete data to form the kind of rock-solid, long-term conviction we demand before writing a check.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "64ba2de5ace61a716d984aeb",
+                "snapshot_hash": "908897d800651dabcc57ff3d",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "HIG",
+              "date": "2026-12-02",
+              "value": 0.0,
+              "reasoning": "Insurance is a tricky business where you can easily look smart for years until a hurricane or a stupid underwriting mistake wipes you out, and here we don't even have a market cap or a price to judge against. The book value per share has a negative CAGR, and while the recent ROE and margins look decent, the data is too sparse to make a rational judgment. This goes straight into the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "e6ed93f4ed4e19509cd0671f",
+                "snapshot_hash": "908897d800651dabcc57ff3d",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            }
+          ],
+          "convictions": {
+            "ALL": 0.0,
+            "DECK": 0.0,
+            "GEV": 0.0,
+            "HIG": 0.0,
+            "MU": 0.0,
+            "NVDA": 0.0,
+            "RDDT": 0.0,
+            "VLO": 0.0,
+            "WDC": 0.0
+          },
+          "weights": {
+            "ALL": 0.0,
+            "DECK": 0.0,
+            "GEV": 0.0,
+            "HIG": 0.0,
+            "MU": 0.0,
+            "NVDA": 0.0,
+            "RDDT": 0.0,
+            "VLO": 0.0,
+            "WDC": 0.0
+          },
+          "eligible_scores": {
+            "ALL": 0.0,
+            "DECK": 0.0,
+            "GEV": 0.0,
+            "HIG": 0.0,
+            "MU": 0.0,
+            "NVDA": 0.0,
+            "RDDT": 0.0,
+            "VLO": 0.0,
+            "WDC": 0.0
+          },
+          "flat_reason": "no_eligible_positions",
+          "final_contribution": {
+            "ALL": 0.0,
+            "DECK": 0.0,
+            "GEV": 0.0,
+            "HIG": 0.0,
+            "MU": 0.0,
+            "NVDA": 0.0,
+            "RDDT": 0.0,
+            "VLO": 0.0,
+            "WDC": 0.0
+          }
+        }
+      ],
+      "target_weights": {
+        "WDC": 0.0,
+        "NVDA": 0.0,
+        "MU": 0.0,
+        "GEV": 0.0,
+        "ALL": 0.0,
+        "DECK": 0.0,
+        "VLO": 0.0,
+        "RDDT": 0.0,
+        "HIG": 0.0
+      },
+      "clamps": [],
+      "final_weights": {
+        "ALL": 0.0,
+        "DECK": 0.0,
+        "GEV": 0.0,
+        "HIG": 0.0,
+        "MU": 0.0,
+        "NVDA": 0.0,
+        "RDDT": 0.0,
+        "VLO": 0.0,
+        "WDC": 0.0
+      },
+      "risk_scale_factor": null,
+      "drawdown": 0.0
+    },
+    "execution_as_of": "2026-12-03",
+    "execution_policy": "next_close",
+    "drawdown": 0.0
+  },
+  "decision": {
+    "schema_version": 2,
+    "fund": "sleeve-1-usa",
+    "as_of": "2026-12-03",
+    "spec": {
+      "schema_version": 2,
+      "name": "sleeve-1-usa",
+      "strategies": [
+        {
+          "name": "sleeve-1-usa-strategy",
+          "display_name": "USA Value",
+          "weight": 1.0,
+          "models": [
+            {
+              "name": "buffett",
+              "weight": 1.0,
+              "params": {}
+            },
+            {
+              "name": "munger",
+              "weight": 1.0,
+              "params": {}
+            }
+          ],
+          "blend": {
+            "method": "conviction_weighted",
+            "gross_target": 1.0,
+            "mode": "long_only"
+          }
+        }
+      ],
+      "risk": {
+        "max_position_pct": 0.25,
+        "max_gross_exposure": 1.0,
+        "max_drawdown_pct": 0.2,
+        "halve_drawdown_pct": 0.1
+      },
+      "capital": 25000.0,
+      "rebalance": "daily",
+      "benchmark": "SPY"
+    },
+    "universe": [
+      "SNDK",
+      "WDC",
+      "NVDA",
+      "MU",
+      "GEV",
+      "ALL",
+      "DECK",
+      "VLO",
+      "RDDT",
+      "HIG"
+    ],
+    "marks": {
+      "SNDK": 69.20347874001556,
+      "WDC": 248.32425057538137,
+      "NVDA": 116.57102158861679,
+      "MU": 552.8210928472457,
+      "GEV": 629.4773873838888,
+      "ALL": 204.32197909209546,
+      "DECK": 62.580472424559275,
+      "VLO": 274.0786621989277,
+      "RDDT": 74.66630518330504,
+      "HIG": 104.96923459073366
+    },
+    "skipped": [],
+    "strategies": [
+      {
+        "name": "sleeve-1-usa-strategy",
+        "slice": 1.0,
+        "signals": [
+          {
+            "model_name": "buffett",
+            "ticker": "SNDK",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "Charlie and I like to understand a business inside and out before putting our shareholders' hard-earned capital at risk, and the sparse data provided here leaves too many blanks in the historical record. While the pristine balance sheet with virtually no debt and staggering net margins of 67% in the latest period catch our eye, we simply don't have enough multi-year operating consistency to judge whether this is a durable moat or a temporary phenomenon. We'll sit on our hands until we can see a full movie instead of a couple of snapshots.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "cac954a99a4f369fd39e6cc0",
+              "snapshot_hash": "17574194c7c899db1b048e3f",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "SNDK",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "The data provided is sparse, lacking revenue growth figures and consistent trailing periods, which immediately puts this in the too-hard pile. While the balance sheet is clean with almost no debt and strong gross margins, you can't intelligently evaluate an investment without a complete, multi-year track record. We would rather miss this entirely than guess based on incomplete information.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "6efbad05c410ec1bd73990a7",
+              "snapshot_hash": "17574194c7c899db1b048e3f",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "WDC",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "Charlie and I like to buy businesses we can understand with predictable, growing economics, but the provided data for WDC is quite sparse and misses key earnings and revenue figures across several periods. While the low debt-to-equity and strong gross margins are encouraging signs, we simply do not have a sufficiently long and clear track record of earnings power to commit billions of our shareholders' hard-earned capital today.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "5dafc04f55ef1d55caf5f96a",
+              "snapshot_hash": "4a4d146a6e7e479582f0ce05",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "WDC",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "We are looking at an incomplete set of numbers with missing earnings and P/E ratios, which automatically lands it in the too-hard pile. While the debt-to-equity is low at 0.08, I don't see enough consistent history of earnings or capital returns to justify putting a single nickel into it. If the numbers don't paint a clear picture right away, you walk away.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "762ca785335ba447fe756158",
+              "snapshot_hash": "4a4d146a6e7e479582f0ce05",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "NVDA",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "Charlie and I always look for a business with a long, predictable record that we can understand with high confidence, but the data here only covers a couple of very recent snapshots rather than a full economic cycle. While the returns on equity and operating margins are extraordinary, paying a three-and-a-half trillion-dollar price tag requires a multi-decade view that we simply cannot responsibly assess from just two periods of data.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "eb94e271118e46876f87e24b",
+              "snapshot_hash": "e02d0027a44351ea1593a5fb",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "NVDA",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "We are looking at staggering profitability with net margins over 60% and high returns on equity, but the market cap sits at a colossal $3.6 trillion with missing price-to-earnings metrics in the recent periods. It's a phenomenal business by all operating measures, but paying a silly price for anything is a sin, and the limited multi-year historical data puts this squarely in the too-hard pile until we see how it weathers a cycle.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "a2a39414ef73f38620c942c1",
+              "snapshot_hash": "e02d0027a44351ea1593a5fb",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "MU",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "Charlie and I always look for businesses we can understand with predictability over decades, but the semiconductor industry has historically been cyclical and hard to forecast reliably. While the numbers show high returns on equity and minimal debt for the latest periods, we only have two data points to evaluate, which is far too short a history to judge a durable moat or long-term earning power.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "e19b15e27aad18cd7b14597a",
+              "snapshot_hash": "79a2cec7d8e3fc25ccdc8748",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "MU",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "We have precisely two data points here for a notoriously cyclical commodity memory business, which is about as useful as a screen door on a submarine. While the gross margins and returns on equity look extraordinary in these recent snapshots, memory is a brutal business where everybody tries to commit suicide simultaneously during downturns. Without a decade or two of full-cycle history to see how they behave when the music stops, this goes straight into the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "ec8a13eb81f10fbab8dd9710",
+              "snapshot_hash": "79a2cec7d8e3fc25ccdc8748",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "GEV",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "Charlie and I like to understand a business inside and out before putting our shareholders' hard-earned capital to work, but here the provided financial history is quite sparse, with missing P/E ratios, revenue growth figures, and earnings per share. While the debt-to-equity ratio is modest at 0.25 and free cash flow generation appears strong in the latest period, we simply don't have enough consistent, multi-year operating data to evaluate the durability of the competitive moat or management's long-term capital allocation. Therefore, we'll keep this one in the too-hard pile for now.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "57c17ddca655aa3078a276f7",
+              "snapshot_hash": "9b575776e7fff6679a3fe671",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "GEV",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "abstained: LLM call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "LLM call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "ALL",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "Charlie and I always say that evaluating an insurance business requires looking at a long underwriting history and float generation, which we simply cannot do with just a couple of quarters of sparse data. While the debt-to-equity ratio looks modest at 0.23 and return on equity appears high, the lack of complete, multi-year operating metrics and P/E ratios leaves us flying blind. We never buy a pig in a poke, so we must pass until we have a much clearer picture of the business's long-term earning power.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "c2a6133247a9810670d495f3",
+              "snapshot_hash": "1a3073a6d9837b83d5a36e4a",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "ALL",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "Property and casualty insurance is a notoriously cyclical business where you can easily get buried in catastrophe losses if you don't price risk correctly. The data provided spans a microscopic window of a few quarters with missing historical consistency and no clear view across a full underwriting cycle. This goes straight into the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 35.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "d02ba6207db42c4308806f90",
+              "snapshot_hash": "1a3073a6d9837b83d5a36e4a",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "DECK",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "Charlie and I like to see a long, unbroken history of earnings and book value growth before we put our capital to work, but the data provided here covers only two consecutive quarters. While the returns on equity and gross margins look impressive at first glance, the lack of a multi-year track record makes it impossible for us to judge the true durability of the competitive moat. We will sit on our hands until we have a proper decade-long look at how this business handles a storm.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "f05715881463e927ed7849e2",
+              "snapshot_hash": "d26de6c57564307b776646ef",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "DECK",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "abstained: LLM call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "LLM call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "VLO",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "While Valero demonstrates solid book value compounding and manageable debt levels, the provided dataset lacks a complete multi-year income statement and valuation history necessary to thoroughly evaluate its long-term competitive moat and pricing power. Without clear visibility into normalized earnings across a full commodity cycle, I cannot comfortably commit capital with high conviction.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "71b1f8c7e599b96efc9c14d2",
+              "snapshot_hash": "2432b9223d030482eaebb0f3",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "VLO",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "This is a commodity refining business subject to cyclical forces completely outside management's control, which immediately makes me suspicious of any permanent economic moat. While the return on equity and book value growth look decent over these limited periods, the lack of a full cycle of clean historical data means it goes straight into the too-hard pile. We would rather miss an opportunity than buy a business we cannot reliably predict over twenty years.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "880b27e8eed9315f171d30bf",
+              "snapshot_hash": "2432b9223d030482eaebb0f3",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "RDDT",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "Charlie and I like to see at least a decade of operating history before we swing hard at a pitch, and here we have just a couple of quarters of data for Reddit. While the gross margins are exceptionally high at over 90% and the balance sheet is pristine with virtually no debt and a wonderful current ratio, we simply don't have enough visibility into a full economic cycle to judge the durability of their moat. We'll watch this one from the dugout until we see how it handles a real storm.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "e25bdb62f1c9bd97417d2107",
+              "snapshot_hash": "ef7a1669ae06b93e3c97da93",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "RDDT",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "We have all sorts of clever people trying to value internet content companies with barely any history, but I call that playing in someone else's rigged casino. With only two periods of data available, we cannot possibly judge whether this business has the durable economic moat required to compound capital over a full cycle. It goes straight into the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "a808b1a06ea15d8d1aa435e8",
+              "snapshot_hash": "ef7a1669ae06b93e3c97da93",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "HIG",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "The provided data for this insurance business shows attractive profitability metrics like a 23% average ROE and manageable leverage, but the sparse history and missing figures across several quarters prevent a thorough, long-term assessment of book value compounding and earnings consistency. Charlie and I like to look at a full, uninterrupted movie of a business rather than a few scattered snapshots before committing capital.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "54cab944cc16def204776277",
+              "snapshot_hash": "e90a77bfdb5922a2f74e9050",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "HIG",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "Insurance is a complex business where underwriting discipline matters more than anything, and evaluating float and long-term liabilities requires more detailed data than the sparse figures provided here. While the return on equity looks reasonable on paper, the book value per share CAGR is slightly negative and we don't have a clear, multi-year picture of normalized earnings across underwriting cycles. When the numbers don't paint an unmistakably clear picture, Charlie Munger says to put it right in the too-hard pile and wait for something easier.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "6659442b2f14fb96ca2877f5",
+              "snapshot_hash": "e90a77bfdb5922a2f74e9050",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          }
+        ],
+        "convictions": {
+          "ALL": 0.0,
+          "DECK": 0.0,
+          "GEV": 0.0,
+          "HIG": 0.0,
+          "MU": 0.0,
+          "NVDA": 0.0,
+          "RDDT": 0.0,
+          "SNDK": 0.0,
+          "VLO": 0.0,
+          "WDC": 0.0
+        },
+        "weights": {
+          "ALL": 0.0,
+          "DECK": 0.0,
+          "GEV": 0.0,
+          "HIG": 0.0,
+          "MU": 0.0,
+          "NVDA": 0.0,
+          "RDDT": 0.0,
+          "SNDK": 0.0,
+          "VLO": 0.0,
+          "WDC": 0.0
+        },
+        "eligible_scores": {
+          "ALL": 0.0,
+          "DECK": 0.0,
+          "GEV": 0.0,
+          "HIG": 0.0,
+          "MU": 0.0,
+          "NVDA": 0.0,
+          "RDDT": 0.0,
+          "SNDK": 0.0,
+          "VLO": 0.0,
+          "WDC": 0.0
+        },
+        "flat_reason": "no_eligible_positions",
+        "final_contribution": {
+          "ALL": 0.0,
+          "DECK": 0.0,
+          "GEV": 0.0,
+          "HIG": 0.0,
+          "MU": 0.0,
+          "NVDA": 0.0,
+          "RDDT": 0.0,
+          "SNDK": 0.0,
+          "VLO": 0.0,
+          "WDC": 0.0
+        }
+      }
+    ],
+    "target_weights": {
+      "SNDK": 0.0,
+      "WDC": 0.0,
+      "NVDA": 0.0,
+      "MU": 0.0,
+      "GEV": 0.0,
+      "ALL": 0.0,
+      "DECK": 0.0,
+      "VLO": 0.0,
+      "RDDT": 0.0,
+      "HIG": 0.0
+    },
+    "clamps": [],
+    "final_weights": {
+      "ALL": 0.0,
+      "DECK": 0.0,
+      "GEV": 0.0,
+      "HIG": 0.0,
+      "MU": 0.0,
+      "NVDA": 0.0,
+      "RDDT": 0.0,
+      "SNDK": 0.0,
+      "VLO": 0.0,
+      "WDC": 0.0
+    },
+    "risk_scale_factor": null,
+    "drawdown": 0.0
+  },
+  "prev_hash": "a7453adb0f14f35bd660ad675f8612dca24e8e6b9af9a77980ca8f13917fc65b",
+  "hash": "db08ec8c45451c3a399ee7fc63149cef2037aadfa824a18a1930d7198ab1cc8d",
+  "code_version": "2.7.2+58471e7",
+  "mandate_hash": "afa9bfaf8714b971ab5340d0a4f58dd48dee735a6c5db87ffea8496bcd6d340d",
+  "llm_model": "gemini-3.5-flash-lite",
+  "snapshot_times": null
+}
