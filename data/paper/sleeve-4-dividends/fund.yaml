@@ -1,0 +1,35 @@
+schema_version: 2
+name: sleeve-4-dividends
+spec:
+  schema_version: 2
+  name: sleeve-4-dividends
+  strategies:
+  - name: sleeve-4-dividends-strategy
+    display_name: Quality Dividends
+    weight: 1.0
+    models:
+    - name: graham
+      weight: 1.0
+      params: {}
+    - name: buffett
+      weight: 1.0
+      params: {}
+    blend:
+      method: conviction_weighted
+      gross_target: 1.0
+      mode: long_only
+  risk:
+    max_position_pct: 0.25
+    max_gross_exposure: 1.0
+    max_drawdown_pct: 0.2
+    halve_drawdown_pct: 0.1
+  capital: 25000.0
+  rebalance: daily
+  benchmark: SPY
+universe:
+- PEP
+- XOM
+- MCD
+- KO
+broker: paper
+created: '2026-12-04'
