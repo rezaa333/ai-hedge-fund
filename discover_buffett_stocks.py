@@ -180,9 +180,9 @@ def start_paper_funds(candidates: list[Candidate], fund_prefix: str) -> list[tup
     """Deploy isolated US and UK paper funds and start their daily runners."""
     from hedge_fund.paper import deploy, is_running, spawn_runner
 
-    os.environ["HEDGE_FUND_LLM_MODEL"] = "gemini-2.5-flash"
+    os.environ["HEDGE_FUND_LLM_MODEL"] = "gemini-3.5-flash-lite"
     if not os.environ.get("GOOGLE_API_KEY"):
-        raise RuntimeError("Set GOOGLE_API_KEY to run Buffett paper funds with gemini-2.5-flash")
+        raise RuntimeError("Set GOOGLE_API_KEY to run Buffett paper funds with gemini-3.5-flash-lite")
     suffix = datetime.now().strftime("%Y%m%d-%H%M%S")
     started = []
     for market in ("US", "UK"):

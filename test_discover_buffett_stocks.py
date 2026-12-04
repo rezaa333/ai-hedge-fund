@@ -74,7 +74,7 @@ def test_paper_funds_use_gemini_and_separate_benchmarks(monkeypatch, tmp_path):
     assert len(started) == 2
     assert [spec.benchmark for spec, _ in deployed] == ["SPY", "^FTSE"]
     assert [tickers for _, tickers in deployed] == [["AAA"], ["BBB.L"]]
-    assert os.environ["HEDGE_FUND_LLM_MODEL"] == "gemini-2.5-flash"
+    assert os.environ["HEDGE_FUND_LLM_MODEL"] == "gemini-3.5-flash-lite"
 
 
 def test_auto_fund_refreshes_candidates_without_resetting_its_paper_book(tmp_path):

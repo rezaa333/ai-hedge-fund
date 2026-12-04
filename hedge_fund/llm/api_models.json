@@ -40,8 +40,8 @@
     "provider": "Kimi"
   },
   {
-    "display_name": "Gemini 2.5 Flash",
-    "model_name": "gemini-2.5-flash",
+    "display_name": "Gemini 3.5 Flash Lite",
+    "model_name": "gemini-3.5-flash-lite",
     "provider": "Google"
   },
   {

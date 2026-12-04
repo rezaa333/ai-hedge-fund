@@ -43,7 +43,7 @@ from hedge_fund.risk.limits import RiskLimits
 from hedge_fund.signals import ALPHA_MODEL_REGISTRY, LLMAgent
 from hedge_fund.tui.keys import apply_credentials
 
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_AGENTS = ["buffett", "munger"]
 RISK_LIMITS = RiskLimits(
     max_position_pct=0.25,
@@ -384,7 +384,7 @@ def _render_buffett_screener() -> None:
                 st.success(f"Continuous paper trading started (worker pid {pid}).")
         except (OSError, RuntimeError, ValueError) as exc:
             st.error(f"Auto-trader action failed ({type(exc).__name__}): {exc}")
-    st.caption("The worker screens and advances four isolated paper sleeves for each due market session. " "Gemini 2.5 Flash calls are paced four seconds apart, and deterministic risk limits apply to every sleeve.")
+    st.caption("The worker screens and advances four isolated paper sleeves for each due market session. " "Gemini 3.5 Flash Lite calls are paced four seconds apart, and deterministic risk limits apply to every sleeve.")
     if auto_trader_is_running():
         st.success("Continuous Auto-Trader is running.")
     else:

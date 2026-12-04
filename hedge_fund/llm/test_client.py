@@ -126,8 +126,8 @@ def test_provider_for_reads_the_registry():
     assert provider_for("not-a-model") is None
 
 
-def test_gemini_2_5_flash_routes_to_google():
-    assert provider_for("gemini-2.5-flash") == "Google"
+def test_gemini_3_5_flash_lite_routes_to_google():
+    assert provider_for("gemini-3.5-flash-lite") == "Google"
 
 
 def test_google_client_uses_api_key_header(monkeypatch, keyed):
@@ -161,15 +161,15 @@ def test_google_client_uses_api_key_header(monkeypatch, keyed):
     monkeypatch.setitem(sys.modules, "google.genai", genai_module)
     monkeypatch.setitem(sys.modules, "google.genai.types", types_module)
 
-    llm = make_llm("gemini-2.5-flash")
+    llm = make_llm("gemini-3.5-flash-lite")
 
-    assert llm.model == "gemini-2.5-flash"
+    assert llm.model == "gemini-3.5-flash-lite"
     assert captured["api_key"] == api_key
     headers = captured["http_options"].kwargs["headers"]
     assert headers["x-goog-api-key"] == api_key
     assert llm.complete("Return JSON", "Analyze AAPL") == '{"signal":"hold"}'
     assert captured["request"] == {
-        "model": "gemini-2.5-flash",
+        "model": "gemini-3.5-flash-lite",
         "contents": "Analyze AAPL",
         "config": {
             "system_instruction": "Return JSON",
