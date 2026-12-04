@@ -1,0 +1,1218 @@
+{
+  "schema_version": 2,
+  "fund": "sleeve-4-dividends",
+  "session": "2026-12-04",
+  "universe": [
+    "LAND.L",
+    "ABDN.L",
+    "RIO.L",
+    "BLND.L",
+    "PEP",
+    "SBRY.L",
+    "BT-A.L",
+    "EDV.L",
+    "RKT.L",
+    "CNA.L"
+  ],
+  "nav": 25000.0,
+  "cash": 25000.0,
+  "positions": {},
+  "marks": {},
+  "benchmark": "SPY",
+  "benchmark_close": 560.5633717188531,
+  "rebalance": true,
+  "executed": {
+    "schema_version": 2,
+    "fund": "sleeve-4-dividends",
+    "as_of": "2026-12-03",
+    "spec": {
+      "schema_version": 2,
+      "name": "sleeve-4-dividends",
+      "strategies": [
+        {
+          "name": "sleeve-4-dividends-strategy",
+          "display_name": "Quality Dividends",
+          "weight": 1.0,
+          "models": [
+            {
+              "name": "graham",
+              "weight": 1.0,
+              "params": {}
+            },
+            {
+              "name": "buffett",
+              "weight": 1.0,
+              "params": {}
+            }
+          ],
+          "blend": {
+            "method": "conviction_weighted",
+            "gross_target": 1.0,
+            "mode": "long_only"
+          }
+        }
+      ],
+      "risk": {
+        "max_position_pct": 0.25,
+        "max_gross_exposure": 1.0,
+        "max_drawdown_pct": 0.2,
+        "halve_drawdown_pct": 0.1
+      },
+      "capital": 25000.0,
+      "rebalance": "daily",
+      "benchmark": "SPY"
+    },
+    "universe": [
+      "PEP",
+      "XOM",
+      "MCD",
+      "KO"
+    ],
+    "marks": {},
+    "skipped": [],
+    "strategies": [
+      {
+        "name": "sleeve-4-dividends-strategy",
+        "slice": 1.0,
+        "signals": [
+          {
+            "model_name": "graham",
+            "ticker": "PEP",
+            "date": "2026-12-03",
+            "value": -0.85,
+            "reasoning": "As a defensive investor, I must insist upon both financial strength and a proven record of earnings stability before committing capital. Here, the company displays a current ratio of 0.94, which falls dangerously short of my minimum standard of 1.5, alongside a heavy debt-to-equity burden of 2.33. Furthermore, the data provided is insufficient to ascertain a reliable long-term earnings record or a satisfactory margin of safety.",
+            "components": {},
+            "metadata": {
+              "signal": "bearish",
+              "confidence": 85.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "b5d5a8dd1f7db42b687feeda",
+              "snapshot_hash": "7be05432136caa308b3f4570",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "PEP",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "While PepsiCo possesses strong brand power and steady returns on equity averaging around 50%, the limited historical data provided and elevated debt-to-equity ratio of 2.33 require a closer look before we can confidently commit capital. As long-term owners, we want a more complete picture of the economic characteristics across a full business cycle and a wider margin of safety before buying in.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "74d88022135f389c5301a3b8",
+              "snapshot_hash": "7be05432136caa308b3f4570",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "XOM",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "While ExxonMobil demonstrates a modest debt-to-equity ratio of 0.13 and a respectable book value per share of $65.16 relative to a massive enterprise, the current ratio sits below my conservative standard of 1.5 at 1.19, and missing P/E ratios along with incomplete historical trailing data prevent a full assessment of demonstrated earning power and margin of safety.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "5d00d0279793dffdeb4e3009",
+              "snapshot_hash": "69a2b3ae9fffc7a335b5e37b",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "XOM",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "Charlie and I always say that if you can't understand a business or evaluate its long-term prospects from the numbers provided, you simply pass and look at the thousands of other opportunities out there. While the debt-to-equity ratio of 0.13 is wonderfully conservative and shows financial strength, the historical data provided is far too sparse—covering only a few months of 2026 without full multi-year income statements or consistent metrics—to form a firm judgment on a durable competitive moat. We will sit on our hands until we have a proper, multi-decade look at the owner earnings.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "3433492cf50920b24a5275bd",
+              "snapshot_hash": "69a2b3ae9fffc7a335b5e37b",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "MCD",
+            "date": "2026-12-03",
+            "value": -0.95,
+            "reasoning": "As a defensive investor, I must examine the fundamentals with a skeptical eye, and the figures presented here reveal severe deficiencies. The company exhibits a deeply troubled financial structure, highlighted by a negative book value per share (-0.49 and -1.45) and a profoundly negative debt-to-equity ratio, alongside a current ratio that fails to reach my conservative standard of 1.5. Furthermore, the negative return on equity rules out this enterprise as a sound investment, as capital is not being put to work profitably for the owners.",
+            "components": {},
+            "metadata": {
+              "signal": "bearish",
+              "confidence": 95.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "3a2888bb7f81f49d052d0938",
+              "snapshot_hash": "0141135f63819b0b09a155eb",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "MCD",
+            "date": "2026-12-03",
+            "value": -0.95,
+            "reasoning": "When Charlie and I look at a business, negative shareholders' equity resulting in a deeply negative book value and negative return on equity—alongside bizarrely distorted debt-to-equity figures—tell us the balance sheet is fundamentally impaired. Even with impressive operating margins and free cash flow generation, a company carrying negative book value and negative ROE sits entirely outside our circle of competence regarding capital integrity. We simply won't touch a business where the equity base has been hollowed out to this degree, regardless of the brand name.",
+            "components": {},
+            "metadata": {
+              "signal": "bearish",
+              "confidence": 95.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "cbf9324bd6c023f3f20488aa",
+              "snapshot_hash": "0141135f63819b0b09a155eb",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "KO",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "While the enterprise demonstrates impressive net margins and a high return on equity, the current ratio sits below our conservative standard of 1.5, and the lack of comprehensive historical EPS data in the provided record prevents a full assessment of earnings stability and a definitive P/E calculation. Without a demonstrable margin of safety and a bulletproof balance sheet, a defensive investor must remain unpersuaded.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "a8460adc7eb47b51cc90c64f",
+              "snapshot_hash": "c5a5057dfdf82a888df12500",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "KO",
+            "date": "2026-12-03",
+            "value": 0.0,
+            "reasoning": "While Coca-Cola is a wonderful business with an extraordinary moat, high returns on equity, and consistent net margins around 29%, the provided data lacks sufficient valuation multiples like the P/E ratio and comprehensive historical revenue growth to properly assess the price we are being asked to pay. As long-term investors, we must insist on knowing the price before making a definitive judgment, even for an exceptional enterprise.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "bc57e23178e909260fa41b02",
+              "snapshot_hash": "c5a5057dfdf82a888df12500",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          }
+        ],
+        "convictions": {
+          "KO": 0.0,
+          "MCD": -0.95,
+          "PEP": -0.425,
+          "XOM": 0.0
+        },
+        "weights": {
+          "KO": 0.0,
+          "MCD": 0.0,
+          "PEP": 0.0,
+          "XOM": 0.0
+        },
+        "eligible_scores": {
+          "KO": 0.0,
+          "MCD": 0.0,
+          "PEP": 0.0,
+          "XOM": 0.0
+        },
+        "flat_reason": "no_eligible_positions",
+        "final_contribution": {
+          "KO": 0.0,
+          "MCD": 0.0,
+          "PEP": 0.0,
+          "XOM": 0.0
+        }
+      }
+    ],
+    "target_weights": {
+      "PEP": 0.0,
+      "XOM": 0.0,
+      "MCD": 0.0,
+      "KO": 0.0
+    },
+    "clamps": [],
+    "final_weights": {
+      "KO": 0.0,
+      "MCD": 0.0,
+      "PEP": 0.0,
+      "XOM": 0.0
+    },
+    "equity_before": 25000.0,
+    "cash_before": 25000.0,
+    "orders": [],
+    "fills": [],
+    "positions": {},
+    "cash": 25000.0,
+    "nav": 25000.0,
+    "risk_scale_factor": null,
+    "original_assessment": {
+      "schema_version": 2,
+      "fund": "sleeve-4-dividends",
+      "as_of": "2026-12-03",
+      "spec": {
+        "schema_version": 2,
+        "name": "sleeve-4-dividends",
+        "strategies": [
+          {
+            "name": "sleeve-4-dividends-strategy",
+            "display_name": "Quality Dividends",
+            "weight": 1.0,
+            "models": [
+              {
+                "name": "graham",
+                "weight": 1.0,
+                "params": {}
+              },
+              {
+                "name": "buffett",
+                "weight": 1.0,
+                "params": {}
+              }
+            ],
+            "blend": {
+              "method": "conviction_weighted",
+              "gross_target": 1.0,
+              "mode": "long_only"
+            }
+          }
+        ],
+        "risk": {
+          "max_position_pct": 0.25,
+          "max_gross_exposure": 1.0,
+          "max_drawdown_pct": 0.2,
+          "halve_drawdown_pct": 0.1
+        },
+        "capital": 25000.0,
+        "rebalance": "daily",
+        "benchmark": "SPY"
+      },
+      "universe": [
+        "PEP",
+        "XOM",
+        "MCD",
+        "KO"
+      ],
+      "marks": {
+        "PEP": 108.6188018731677,
+        "XOM": 125.28388045549835,
+        "MCD": 214.0567299286974,
+        "KO": 72.66864847477224
+      },
+      "skipped": [],
+      "strategies": [
+        {
+          "name": "sleeve-4-dividends-strategy",
+          "slice": 1.0,
+          "signals": [
+            {
+              "model_name": "graham",
+              "ticker": "PEP",
+              "date": "2026-12-03",
+              "value": -0.85,
+              "reasoning": "As a defensive investor, I must insist upon both financial strength and a proven record of earnings stability before committing capital. Here, the company displays a current ratio of 0.94, which falls dangerously short of my minimum standard of 1.5, alongside a heavy debt-to-equity burden of 2.33. Furthermore, the data provided is insufficient to ascertain a reliable long-term earnings record or a satisfactory margin of safety.",
+              "components": {},
+              "metadata": {
+                "signal": "bearish",
+                "confidence": 85.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "b5d5a8dd1f7db42b687feeda",
+                "snapshot_hash": "7be05432136caa308b3f4570",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "PEP",
+              "date": "2026-12-03",
+              "value": 0.0,
+              "reasoning": "While PepsiCo possesses strong brand power and steady returns on equity averaging around 50%, the limited historical data provided and elevated debt-to-equity ratio of 2.33 require a closer look before we can confidently commit capital. As long-term owners, we want a more complete picture of the economic characteristics across a full business cycle and a wider margin of safety before buying in.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "74d88022135f389c5301a3b8",
+                "snapshot_hash": "7be05432136caa308b3f4570",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "XOM",
+              "date": "2026-12-03",
+              "value": 0.0,
+              "reasoning": "While ExxonMobil demonstrates a modest debt-to-equity ratio of 0.13 and a respectable book value per share of $65.16 relative to a massive enterprise, the current ratio sits below my conservative standard of 1.5 at 1.19, and missing P/E ratios along with incomplete historical trailing data prevent a full assessment of demonstrated earning power and margin of safety.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "5d00d0279793dffdeb4e3009",
+                "snapshot_hash": "69a2b3ae9fffc7a335b5e37b",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "XOM",
+              "date": "2026-12-03",
+              "value": 0.0,
+              "reasoning": "Charlie and I always say that if you can't understand a business or evaluate its long-term prospects from the numbers provided, you simply pass and look at the thousands of other opportunities out there. While the debt-to-equity ratio of 0.13 is wonderfully conservative and shows financial strength, the historical data provided is far too sparse—covering only a few months of 2026 without full multi-year income statements or consistent metrics—to form a firm judgment on a durable competitive moat. We will sit on our hands until we have a proper, multi-decade look at the owner earnings.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "3433492cf50920b24a5275bd",
+                "snapshot_hash": "69a2b3ae9fffc7a335b5e37b",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "MCD",
+              "date": "2026-12-03",
+              "value": -0.95,
+              "reasoning": "As a defensive investor, I must examine the fundamentals with a skeptical eye, and the figures presented here reveal severe deficiencies. The company exhibits a deeply troubled financial structure, highlighted by a negative book value per share (-0.49 and -1.45) and a profoundly negative debt-to-equity ratio, alongside a current ratio that fails to reach my conservative standard of 1.5. Furthermore, the negative return on equity rules out this enterprise as a sound investment, as capital is not being put to work profitably for the owners.",
+              "components": {},
+              "metadata": {
+                "signal": "bearish",
+                "confidence": 95.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "3a2888bb7f81f49d052d0938",
+                "snapshot_hash": "0141135f63819b0b09a155eb",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "MCD",
+              "date": "2026-12-03",
+              "value": -0.95,
+              "reasoning": "When Charlie and I look at a business, negative shareholders' equity resulting in a deeply negative book value and negative return on equity—alongside bizarrely distorted debt-to-equity figures—tell us the balance sheet is fundamentally impaired. Even with impressive operating margins and free cash flow generation, a company carrying negative book value and negative ROE sits entirely outside our circle of competence regarding capital integrity. We simply won't touch a business where the equity base has been hollowed out to this degree, regardless of the brand name.",
+              "components": {},
+              "metadata": {
+                "signal": "bearish",
+                "confidence": 95.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "cbf9324bd6c023f3f20488aa",
+                "snapshot_hash": "0141135f63819b0b09a155eb",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "KO",
+              "date": "2026-12-03",
+              "value": 0.0,
+              "reasoning": "While the enterprise demonstrates impressive net margins and a high return on equity, the current ratio sits below our conservative standard of 1.5, and the lack of comprehensive historical EPS data in the provided record prevents a full assessment of earnings stability and a definitive P/E calculation. Without a demonstrable margin of safety and a bulletproof balance sheet, a defensive investor must remain unpersuaded.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "a8460adc7eb47b51cc90c64f",
+                "snapshot_hash": "c5a5057dfdf82a888df12500",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "KO",
+              "date": "2026-12-03",
+              "value": 0.0,
+              "reasoning": "While Coca-Cola is a wonderful business with an extraordinary moat, high returns on equity, and consistent net margins around 29%, the provided data lacks sufficient valuation multiples like the P/E ratio and comprehensive historical revenue growth to properly assess the price we are being asked to pay. As long-term investors, we must insist on knowing the price before making a definitive judgment, even for an exceptional enterprise.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "bc57e23178e909260fa41b02",
+                "snapshot_hash": "c5a5057dfdf82a888df12500",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            }
+          ],
+          "convictions": {
+            "KO": 0.0,
+            "MCD": -0.95,
+            "PEP": -0.425,
+            "XOM": 0.0
+          },
+          "weights": {
+            "KO": 0.0,
+            "MCD": 0.0,
+            "PEP": 0.0,
+            "XOM": 0.0
+          },
+          "eligible_scores": {
+            "KO": 0.0,
+            "MCD": 0.0,
+            "PEP": 0.0,
+            "XOM": 0.0
+          },
+          "flat_reason": "no_eligible_positions",
+          "final_contribution": {
+            "KO": 0.0,
+            "MCD": 0.0,
+            "PEP": 0.0,
+            "XOM": 0.0
+          }
+        }
+      ],
+      "target_weights": {
+        "PEP": 0.0,
+        "XOM": 0.0,
+        "MCD": 0.0,
+        "KO": 0.0
+      },
+      "clamps": [],
+      "final_weights": {
+        "KO": 0.0,
+        "MCD": 0.0,
+        "PEP": 0.0,
+        "XOM": 0.0
+      },
+      "risk_scale_factor": null,
+      "drawdown": 0.0
+    },
+    "refreshed_assessment": {
+      "schema_version": 2,
+      "fund": "sleeve-4-dividends",
+      "as_of": "2026-12-03",
+      "spec": {
+        "schema_version": 2,
+        "name": "sleeve-4-dividends",
+        "strategies": [
+          {
+            "name": "sleeve-4-dividends-strategy",
+            "display_name": "Quality Dividends",
+            "weight": 1.0,
+            "models": [
+              {
+                "name": "graham",
+                "weight": 1.0,
+                "params": {}
+              },
+              {
+                "name": "buffett",
+                "weight": 1.0,
+                "params": {}
+              }
+            ],
+            "blend": {
+              "method": "conviction_weighted",
+              "gross_target": 1.0,
+              "mode": "long_only"
+            }
+          }
+        ],
+        "risk": {
+          "max_position_pct": 0.25,
+          "max_gross_exposure": 1.0,
+          "max_drawdown_pct": 0.2,
+          "halve_drawdown_pct": 0.1
+        },
+        "capital": 25000.0,
+        "rebalance": "daily",
+        "benchmark": "SPY"
+      },
+      "universe": [
+        "PEP",
+        "XOM",
+        "MCD",
+        "KO"
+      ],
+      "marks": {
+        "PEP": 108.6188018731677,
+        "XOM": 125.28388045549835,
+        "MCD": 214.0567299286974,
+        "KO": 72.66864847477224
+      },
+      "skipped": [],
+      "strategies": [
+        {
+          "name": "sleeve-4-dividends-strategy",
+          "slice": 1.0,
+          "signals": [
+            {
+              "model_name": "graham",
+              "ticker": "PEP",
+              "date": "2026-12-03",
+              "value": -0.85,
+              "reasoning": "As a defensive investor, I must insist upon both financial strength and a proven record of earnings stability before committing capital. Here, the company displays a current ratio of 0.94, which falls dangerously short of my minimum standard of 1.5, alongside a heavy debt-to-equity burden of 2.33. Furthermore, the data provided is insufficient to ascertain a reliable long-term earnings record or a satisfactory margin of safety.",
+              "components": {},
+              "metadata": {
+                "signal": "bearish",
+                "confidence": 85.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "b5d5a8dd1f7db42b687feeda",
+                "snapshot_hash": "7be05432136caa308b3f4570",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "PEP",
+              "date": "2026-12-03",
+              "value": 0.0,
+              "reasoning": "While PepsiCo possesses strong brand power and steady returns on equity averaging around 50%, the limited historical data provided and elevated debt-to-equity ratio of 2.33 require a closer look before we can confidently commit capital. As long-term owners, we want a more complete picture of the economic characteristics across a full business cycle and a wider margin of safety before buying in.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "74d88022135f389c5301a3b8",
+                "snapshot_hash": "7be05432136caa308b3f4570",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "XOM",
+              "date": "2026-12-03",
+              "value": 0.0,
+              "reasoning": "While ExxonMobil demonstrates a modest debt-to-equity ratio of 0.13 and a respectable book value per share of $65.16 relative to a massive enterprise, the current ratio sits below my conservative standard of 1.5 at 1.19, and missing P/E ratios along with incomplete historical trailing data prevent a full assessment of demonstrated earning power and margin of safety.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "5d00d0279793dffdeb4e3009",
+                "snapshot_hash": "69a2b3ae9fffc7a335b5e37b",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "XOM",
+              "date": "2026-12-03",
+              "value": 0.0,
+              "reasoning": "Charlie and I always say that if you can't understand a business or evaluate its long-term prospects from the numbers provided, you simply pass and look at the thousands of other opportunities out there. While the debt-to-equity ratio of 0.13 is wonderfully conservative and shows financial strength, the historical data provided is far too sparse—covering only a few months of 2026 without full multi-year income statements or consistent metrics—to form a firm judgment on a durable competitive moat. We will sit on our hands until we have a proper, multi-decade look at the owner earnings.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "3433492cf50920b24a5275bd",
+                "snapshot_hash": "69a2b3ae9fffc7a335b5e37b",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "MCD",
+              "date": "2026-12-03",
+              "value": -0.95,
+              "reasoning": "As a defensive investor, I must examine the fundamentals with a skeptical eye, and the figures presented here reveal severe deficiencies. The company exhibits a deeply troubled financial structure, highlighted by a negative book value per share (-0.49 and -1.45) and a profoundly negative debt-to-equity ratio, alongside a current ratio that fails to reach my conservative standard of 1.5. Furthermore, the negative return on equity rules out this enterprise as a sound investment, as capital is not being put to work profitably for the owners.",
+              "components": {},
+              "metadata": {
+                "signal": "bearish",
+                "confidence": 95.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "3a2888bb7f81f49d052d0938",
+                "snapshot_hash": "0141135f63819b0b09a155eb",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "MCD",
+              "date": "2026-12-03",
+              "value": -0.95,
+              "reasoning": "When Charlie and I look at a business, negative shareholders' equity resulting in a deeply negative book value and negative return on equity—alongside bizarrely distorted debt-to-equity figures—tell us the balance sheet is fundamentally impaired. Even with impressive operating margins and free cash flow generation, a company carrying negative book value and negative ROE sits entirely outside our circle of competence regarding capital integrity. We simply won't touch a business where the equity base has been hollowed out to this degree, regardless of the brand name.",
+              "components": {},
+              "metadata": {
+                "signal": "bearish",
+                "confidence": 95.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "cbf9324bd6c023f3f20488aa",
+                "snapshot_hash": "0141135f63819b0b09a155eb",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "KO",
+              "date": "2026-12-03",
+              "value": 0.0,
+              "reasoning": "While the enterprise demonstrates impressive net margins and a high return on equity, the current ratio sits below our conservative standard of 1.5, and the lack of comprehensive historical EPS data in the provided record prevents a full assessment of earnings stability and a definitive P/E calculation. Without a demonstrable margin of safety and a bulletproof balance sheet, a defensive investor must remain unpersuaded.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "a8460adc7eb47b51cc90c64f",
+                "snapshot_hash": "c5a5057dfdf82a888df12500",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "KO",
+              "date": "2026-12-03",
+              "value": 0.0,
+              "reasoning": "While Coca-Cola is a wonderful business with an extraordinary moat, high returns on equity, and consistent net margins around 29%, the provided data lacks sufficient valuation multiples like the P/E ratio and comprehensive historical revenue growth to properly assess the price we are being asked to pay. As long-term investors, we must insist on knowing the price before making a definitive judgment, even for an exceptional enterprise.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "bc57e23178e909260fa41b02",
+                "snapshot_hash": "c5a5057dfdf82a888df12500",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            }
+          ],
+          "convictions": {
+            "KO": 0.0,
+            "MCD": -0.95,
+            "PEP": -0.425,
+            "XOM": 0.0
+          },
+          "weights": {
+            "KO": 0.0,
+            "MCD": 0.0,
+            "PEP": 0.0,
+            "XOM": 0.0
+          },
+          "eligible_scores": {
+            "KO": 0.0,
+            "MCD": 0.0,
+            "PEP": 0.0,
+            "XOM": 0.0
+          },
+          "flat_reason": "no_eligible_positions",
+          "final_contribution": {
+            "KO": 0.0,
+            "MCD": 0.0,
+            "PEP": 0.0,
+            "XOM": 0.0
+          }
+        }
+      ],
+      "target_weights": {
+        "PEP": 0.0,
+        "XOM": 0.0,
+        "MCD": 0.0,
+        "KO": 0.0
+      },
+      "clamps": [],
+      "final_weights": {
+        "KO": 0.0,
+        "MCD": 0.0,
+        "PEP": 0.0,
+        "XOM": 0.0
+      },
+      "risk_scale_factor": null,
+      "drawdown": 0.0
+    },
+    "execution_as_of": "2026-12-04",
+    "execution_policy": "next_close",
+    "drawdown": 0.0
+  },
+  "decision": {
+    "schema_version": 2,
+    "fund": "sleeve-4-dividends",
+    "as_of": "2026-12-04",
+    "spec": {
+      "schema_version": 2,
+      "name": "sleeve-4-dividends",
+      "strategies": [
+        {
+          "name": "sleeve-4-dividends-strategy",
+          "display_name": "Quality Dividends",
+          "weight": 1.0,
+          "models": [
+            {
+              "name": "graham",
+              "weight": 1.0,
+              "params": {}
+            },
+            {
+              "name": "buffett",
+              "weight": 1.0,
+              "params": {}
+            }
+          ],
+          "blend": {
+            "method": "conviction_weighted",
+            "gross_target": 1.0,
+            "mode": "long_only"
+          }
+        }
+      ],
+      "risk": {
+        "max_position_pct": 0.25,
+        "max_gross_exposure": 1.0,
+        "max_drawdown_pct": 0.2,
+        "halve_drawdown_pct": 0.1
+      },
+      "capital": 25000.0,
+      "rebalance": "daily",
+      "benchmark": "SPY"
+    },
+    "universe": [
+      "LAND.L",
+      "ABDN.L",
+      "RIO.L",
+      "BLND.L",
+      "PEP",
+      "SBRY.L",
+      "BT-A.L",
+      "EDV.L",
+      "RKT.L",
+      "CNA.L"
+    ],
+    "marks": {
+      "LAND.L": 6.875,
+      "ABDN.L": 2.38,
+      "RIO.L": 61.71,
+      "BLND.L": 4.282000122070313,
+      "PEP": 106.3798459317064,
+      "SBRY.L": 3.3710000610351565,
+      "BT-A.L": 2.09,
+      "EDV.L": 36.79,
+      "RKT.L": 57.160000000000004,
+      "CNA.L": 1.556999969482422
+    },
+    "skipped": [],
+    "strategies": [
+      {
+        "name": "sleeve-4-dividends-strategy",
+        "slice": 1.0,
+        "signals": [
+          {
+            "model_name": "graham",
+            "ticker": "LAND.L",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: LAND.L as of 2026-12-04: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: LAND.L as of 2026-12-04: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "LAND.L",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: LAND.L as of 2026-12-04: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: LAND.L as of 2026-12-04: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "ABDN.L",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: ABDN.L as of 2026-12-04: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: ABDN.L as of 2026-12-04: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "ABDN.L",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: ABDN.L as of 2026-12-04: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: ABDN.L as of 2026-12-04: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "RIO.L",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: RIO.L as of 2026-12-04: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: RIO.L as of 2026-12-04: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "RIO.L",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: RIO.L as of 2026-12-04: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: RIO.L as of 2026-12-04: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "BLND.L",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: BLND.L as of 2026-12-04: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: BLND.L as of 2026-12-04: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "BLND.L",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: BLND.L as of 2026-12-04: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: BLND.L as of 2026-12-04: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "PEP",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "abstained: LLM call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "LLM call failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "PEP",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "While PepsiCo possesses the strong brand power and consumer defensive characteristics we traditionally admire, the limited historical data provided makes a thorough evaluation impossible. Specifically, the debt-to-equity ratio of 2.33 and current ratio below 1.0 warrant a closer look at their balance sheet before we can commit capital for a ten-year hold. We prefer to wait for more complete financial statements before making a definitive judgment on whether this wonderful business is available at a sensible price.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "78a0f9009d7fd37e9bfda0da",
+              "snapshot_hash": "2abcdd6ce0ee13f1cae3b38b",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "SBRY.L",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: SBRY.L as of 2026-12-04: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: SBRY.L as of 2026-12-04: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "SBRY.L",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: SBRY.L as of 2026-12-04: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: SBRY.L as of 2026-12-04: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "BT-A.L",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: BT-A.L as of 2026-12-04: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: BT-A.L as of 2026-12-04: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "BT-A.L",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: BT-A.L as of 2026-12-04: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: BT-A.L as of 2026-12-04: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "EDV.L",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "While the company demonstrates a reasonably sound financial position with a current ratio above 1.5 and a modest debt-to-equity ratio of 0.20, the provided data lacks a complete earnings history and concrete P/E ratios to evaluate the margin of safety adequately. Without demonstrated long-term earnings stability and a clear price relative to earning power, a conservative investor must withhold a definitive bullish stance.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "3c677084f01fa5a059952a93",
+              "snapshot_hash": "6c686a0f72bb46a375e96f70",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "EDV.L",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "While the numbers show a respectable return on equity and a manageable debt-to-equity ratio, I simply don't like commodities businesses where we are price-takers rather than price-makers with an unshakeable moat. Furthermore, the lack of complete data across all periods and missing P/E figures makes it difficult to assess valuation with the certainty required for a ten-year hold.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "79e3479650885781fccb8833",
+              "snapshot_hash": "6c686a0f72bb46a375e96f70",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "RKT.L",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: RKT.L as of 2026-12-04: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: RKT.L as of 2026-12-04: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "RKT.L",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: RKT.L as of 2026-12-04: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: RKT.L as of 2026-12-04: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "CNA.L",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: CNA.L as of 2026-12-04: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: CNA.L as of 2026-12-04: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "CNA.L",
+            "date": "2026-12-04",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: CNA.L as of 2026-12-04: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: CNA.L as of 2026-12-04: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          }
+        ],
+        "convictions": {
+          "ABDN.L": 0.0,
+          "BLND.L": 0.0,
+          "BT-A.L": 0.0,
+          "CNA.L": 0.0,
+          "EDV.L": 0.0,
+          "LAND.L": 0.0,
+          "PEP": 0.0,
+          "RIO.L": 0.0,
+          "RKT.L": 0.0,
+          "SBRY.L": 0.0
+        },
+        "weights": {
+          "ABDN.L": 0.0,
+          "BLND.L": 0.0,
+          "BT-A.L": 0.0,
+          "CNA.L": 0.0,
+          "EDV.L": 0.0,
+          "LAND.L": 0.0,
+          "PEP": 0.0,
+          "RIO.L": 0.0,
+          "RKT.L": 0.0,
+          "SBRY.L": 0.0
+        },
+        "eligible_scores": {
+          "ABDN.L": 0.0,
+          "BLND.L": 0.0,
+          "BT-A.L": 0.0,
+          "CNA.L": 0.0,
+          "EDV.L": 0.0,
+          "LAND.L": 0.0,
+          "PEP": 0.0,
+          "RIO.L": 0.0,
+          "RKT.L": 0.0,
+          "SBRY.L": 0.0
+        },
+        "flat_reason": "no_eligible_positions",
+        "final_contribution": {
+          "ABDN.L": 0.0,
+          "BLND.L": 0.0,
+          "BT-A.L": 0.0,
+          "CNA.L": 0.0,
+          "EDV.L": 0.0,
+          "LAND.L": 0.0,
+          "PEP": 0.0,
+          "RIO.L": 0.0,
+          "RKT.L": 0.0,
+          "SBRY.L": 0.0
+        }
+      }
+    ],
+    "target_weights": {
+      "LAND.L": 0.0,
+      "ABDN.L": 0.0,
+      "RIO.L": 0.0,
+      "BLND.L": 0.0,
+      "PEP": 0.0,
+      "SBRY.L": 0.0,
+      "BT-A.L": 0.0,
+      "EDV.L": 0.0,
+      "RKT.L": 0.0,
+      "CNA.L": 0.0
+    },
+    "clamps": [],
+    "final_weights": {
+      "ABDN.L": 0.0,
+      "BLND.L": 0.0,
+      "BT-A.L": 0.0,
+      "CNA.L": 0.0,
+      "EDV.L": 0.0,
+      "LAND.L": 0.0,
+      "PEP": 0.0,
+      "RIO.L": 0.0,
+      "RKT.L": 0.0,
+      "SBRY.L": 0.0
+    },
+    "risk_scale_factor": null,
+    "drawdown": 0.0
+  },
+  "prev_hash": "0cf9781ea84d8a2c1f75c6dafbe7fe81019bf33c3b1833a1fac0dbf2d0e9fb8a",
+  "hash": "5b6684e44250674bed4e627854fe94a5a06957dfbb3809a78d16c914f9002eba",
+  "code_version": "2.7.2+bf836bf",
+  "mandate_hash": "a2265770e354dcd673481c549125bb71a375975e0773ab9ce903349b255332b4",
+  "llm_model": "gemini-3.5-flash-lite",
+  "snapshot_times": null
+}

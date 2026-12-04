@@ -27,9 +27,15 @@ spec:
   rebalance: daily
   benchmark: SPY
 universe:
+- LAND.L
+- ABDN.L
+- RIO.L
+- BLND.L
 - PEP
-- XOM
-- MCD
-- KO
+- SBRY.L
+- BT-A.L
+- EDV.L
+- RKT.L
+- CNA.L
 broker: paper
 created: '2026-12-04'
