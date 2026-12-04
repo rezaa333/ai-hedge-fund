@@ -347,7 +347,7 @@ def portfolio_detail(record: CycleRecord) -> Group:
                 else Text("SHORT", style=f"bold {RED}"))
         tone = GREEN if value >= 0 else RED
         table.add_row(
-            ticker, side, f"{shares:+d}",
+            ticker, side, f"{shares:+g}",
             Text(f"${value:+,.0f}", style=tone),
             Text(f"{value / record.nav:+.1%}", style=tone),
         )
@@ -642,7 +642,7 @@ def _session_book(record: SessionRecord) -> Group:
         side = (Text("LONG", style=f"bold {GREEN}") if shares > 0
                 else Text("SHORT", style=f"bold {RED}"))
         tone = GREEN if value >= 0 else RED
-        table.add_row(ticker, side, f"{shares:+d}",
+        table.add_row(ticker, side, f"{shares:+g}",
                       Text(f"${value:+,.0f}", style=tone),
                       Text(f"{value / record.nav:+.1%}", style=tone))
     return Group(*head, Text(""), table)

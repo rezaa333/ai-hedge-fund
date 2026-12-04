@@ -53,11 +53,15 @@ USD-denominated stocks and benchmarks are converted to GBP with Yahoo Finance
 GBPUSD=X rates; London quotes are normalized from GBp to GBP by yfinance.
 The US and UK value screens require ROE above 15%, positive free cash flow,
 trailing P/E no higher than 25, and debt/equity at or below 0.50. The AI
-screen requires positive revenue growth and operating margin; the dividend
-screen requires at least 3% yield, payout no higher than 75%, and positive
-free cash flow. All model calls use Gemini 3.5 Flash Lite, paced four seconds
-apart. The Performance Tracker shows combined NAV against the £100,000
-baseline, individual sleeve cards, holdings, signals, and trade history.
+screen requires positive revenue growth and operating margin. Dividend
+discovery checks live FTSE 100 constituents and the configured UK/US dividend
+payers, then ranks companies with at least 3% yield, payout no higher than 75%,
+and positive free cash flow. Held dividend stocks automatically reinvest
+eligible payouts into fractional shares of the same stock at its latest GBP
+close; reinvestments are recorded in the sleeve ledger. All model calls use
+Gemini 3.5 Flash Lite, paced four seconds apart. The Performance Tracker shows
+combined NAV against the £100,000 baseline, individual sleeve cards, holdings,
+signals, trade history, and dividends reinvested in GBP.
 
 The dashboard and the scheduled GitHub Actions workflow share the tracked
 `data/paper/` ledgers by default. The workflow runs one four-sleeve cycle at

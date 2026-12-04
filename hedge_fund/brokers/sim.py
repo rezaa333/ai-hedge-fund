@@ -28,7 +28,7 @@ class SimBroker:
     def __init__(self, cash: float, costs: TradingCosts | None = None) -> None:
         self._cash = cash
         self._costs = costs
-        self._shares: dict[str, int] = {}
+        self._shares: dict[str, int | float] = {}
 
     def positions(self) -> dict[str, Position]:
         return {

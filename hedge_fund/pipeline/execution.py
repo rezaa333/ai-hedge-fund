@@ -26,7 +26,8 @@ def build_orders(
 
     Sizing: target_shares = int(weight * equity / mark) — floor toward zero,
     never overshoot the target; sub-share dust stays in cash and is
-    re-evaluated next cycle. Orders below one share are not emitted.
+    re-evaluated next cycle. A fractional DRIP holding can produce a
+    fractional delta so rebalances and exits can fully close that holding.
 
     *min_notional* is the no-trade band: an add worth less than it is not
     worth the spread, so it waits and is re-targeted next cycle. A trim, a

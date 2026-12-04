@@ -167,6 +167,27 @@ class YFinanceClient:
             )
         return bars
 
+    def get_dividends(self, ticker: str, start_date: str, end_date: str) -> list[tuple[str, float]]:
+        """Return dividend-per-share amounts with ex-dates in (start, end]."""
+        start = date.fromisoformat(start_date)
+        end = date.fromisoformat(end_date)
+        if end < start:
+            raise ValueError(f"end_date {end_date} is before start_date {start_date}")
+        frame = self._call(
+            ticker,
+            "dividends",
+            lambda: self._ticker(ticker).dividends,
+        )
+        if frame is None or frame.empty:
+            return []
+        dividends = []
+        for moment, raw_amount in frame.items():
+            day = moment.date() if hasattr(moment, "date") else date.fromisoformat(str(moment)[:10])
+            amount = _number(raw_amount)
+            if start < day <= end and amount is not None and amount > 0:
+                dividends.append((day.isoformat(), amount))
+        return sorted(dividends)
+
     def get_snapshot(self, ticker: str) -> PriceSnapshot | None:
         symbol = ticker.strip().upper()
         frame = self._call(

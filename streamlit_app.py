@@ -302,6 +302,28 @@ def _render_performance_tracker() -> None:
             else:
                 _render_html_table(signals)
 
+            drip_events = [
+                event for event in Ledger(directories[name]).events()
+                if event.get("kind") == "DRIP_REINVEST"
+            ]
+            total_reinvested = sum(event.get("amount_gbp", 0.0) for event in drip_events)
+            st.metric("Dividends reinvested", f"£{total_reinvested:,.2f}")
+            st.markdown("**Dividend reinvestment history**")
+            if drip_events:
+                _render_html_table(pd.DataFrame([
+                    {
+                        "Session": event["session"],
+                        "Ex-date": event["ex_date"],
+                        "Ticker": event["ticker"],
+                        "Dividend reinvested (£)": event["amount_gbp"],
+                        "Shares added": event["shares"],
+                        "Price (£)": event["price_gbp"],
+                    }
+                    for event in reversed(drip_events)
+                ]))
+            else:
+                st.info("No dividends have been reinvested yet.")
+
             trades = [
                 {
                     "Session": item.session,

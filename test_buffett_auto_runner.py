@@ -126,7 +126,13 @@ def test_currency_data_client_converts_usd_snapshots_with_live_fx_and_keeps_uk()
     assert uk_snapshot.price == 100
 
 
-def test_ai_and_dividend_screens_apply_growth_margin_and_payout_rules():
+def test_ai_and_dividend_screens_apply_growth_margin_payout_and_rank_rules(monkeypatch):
+    monkeypatch.setattr(
+        buffett_auto_runner,
+        "load_constituents",
+        lambda **_kwargs: {"UK": [("AAA.L", "Dynamic UK Co")]},
+    )
+
     class FakeClient:
         def get_buffett_fundamentals(self, ticker):
             if ticker == "NVDA":
@@ -134,11 +140,64 @@ def test_ai_and_dividend_screens_apply_growth_margin_and_payout_rules():
             if ticker == "JNJ":
                 return BuffettFundamentals(ticker, ticker, 0.2, 0.2, 100, 1000, 18, dividend_yield=0.03, payout_ratio=0.75)
             if ticker == "KO":
-                return BuffettFundamentals(ticker, ticker, 0.2, 0.2, 100, 1000, 18, dividend_yield=0.029, payout_ratio=0.5)
+                return BuffettFundamentals(ticker, ticker, 0.2, 0.2, 100, 1000, 18, dividend_yield=0.04, payout_ratio=0.5)
+            if ticker == "AAA.L":
+                return BuffettFundamentals(ticker, ticker, 0.2, 0.2, 100, 1000, 18, dividend_yield=0.06, payout_ratio=0.5)
+            if ticker == "PEP":
+                return BuffettFundamentals(ticker, ticker, 0.2, 0.2, 100, 1000, 18, dividend_yield=0.08, payout_ratio=0.76)
+            if ticker == "MCD":
+                return BuffettFundamentals(ticker, ticker, 0, 0, 0, 1000, 18, dividend_yield=0.1, payout_ratio=0.5)
             return BuffettFundamentals(ticker, ticker, 0.2, 0.2, 100, 1000, 18)
 
     ai, _ = buffett_auto_runner.screen_sleeve("sleeve-3-ai", top=10, client=FakeClient())
     dividends, _ = buffett_auto_runner.screen_sleeve("sleeve-4-dividends", top=10, client=FakeClient())
 
     assert [candidate.ticker for candidate in ai] == ["NVDA"]
-    assert [candidate.ticker for candidate in dividends] == ["JNJ"]
+    assert [candidate.ticker for candidate in dividends] == ["AAA.L", "KO", "JNJ"]
+    assert [candidate.score for candidate in dividends] == [0.06, 0.04, 0.03]
+
+
+def test_dividends_reinvest_into_the_same_stock_in_gbp(tmp_path):
+    from hedge_fund.brokers.models import Order
+    from hedge_fund.brokers.paper import PaperBroker
+
+    def price(day, close):
+        return Price(open=close, high=close, low=close, close=close, volume=10, time=f"{day}T16:00:00+00:00")
+
+    class FakeData:
+        def get_prices(self, ticker, start_date, end_date, **_kwargs):
+            if ticker == "GBPUSD=X":
+                return [price("2026-01-02", 1.25), price("2026-01-03", 1.2)]
+            close = {"KO": 42, "NG.L": 11}[ticker]
+            return [price("2026-01-05", close)]
+
+    class FakeDividends:
+        def get_dividends(self, ticker, start_date, end_date):
+            return {
+                "KO": [("2026-01-02", 0.5)],
+                "NG.L": [("2026-01-03", 25)],
+            }[ticker]
+
+    broker = PaperBroker.create(tmp_path / "broker.json", 10_000)
+    broker.place_order(Order(ticker="KO", side="buy", quantity=10, price=40))
+    broker.place_order(Order(ticker="NG.L", side="buy", quantity=5, price=10))
+    state = SimpleNamespace(last_session="2026-01-01", positions={"KO": 10, "NG.L": 5})
+    record = SimpleNamespace(
+        session="2026-01-05",
+        positions={"KO": 10, "NG.L": 5},
+        marks={"KO": 42, "NG.L": 11},
+        cash=broker.cash(),
+        nav=0,
+        hash="",
+        compute_hash=lambda: "updated",
+    )
+
+    events = buffett_auto_runner._dividend_drips(record, broker, state, FakeData(), FakeDividends())
+
+    assert [event["ticker"] for event in events] == ["KO", "NG.L"]
+    assert [event["amount_gbp"] for event in events] == [4.0, 1.25]
+    assert broker.positions()["KO"].shares == 10 + 4 / 42
+    assert broker.positions()["NG.L"].shares == 5 + 1.25 / 11
+    assert broker.cash() == 9_550
+    assert record.nav == 9_550 + (10 + 4 / 42) * 42 + (5 + 1.25 / 11) * 11
+    assert record.hash == "updated"

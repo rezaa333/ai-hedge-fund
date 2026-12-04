@@ -339,7 +339,7 @@ def _paper(args, parser: argparse.ArgumentParser, console: Console) -> None:
         if latest is not None and latest.positions:
             print("  book:")
             for ticker, shares in sorted(latest.positions.items()):
-                print(f"    {ticker}: {shares:+d} @ {latest.marks[ticker]:,.2f}")
+                print(f"    {ticker}: {shares:+g} @ {latest.marks[ticker]:,.2f}")
         return
 
     if args.action == "scorecard":

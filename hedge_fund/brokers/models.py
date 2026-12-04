@@ -16,7 +16,7 @@ class Position(BaseModel):
     """Signed share count in one ticker. Negative = short."""
 
     ticker: str
-    shares: int
+    shares: int | float
 
 
 class Liquidity(NamedTuple):
@@ -39,7 +39,7 @@ class Order(BaseModel):
 
     ticker: str
     side: Literal["buy", "sell"]
-    quantity: int = Field(gt=0)
+    quantity: int | float = Field(gt=0)
     price: float
     adv: float | None = None
     volatility: float | None = None
@@ -68,5 +68,5 @@ class Fill(BaseModel):
 
     ticker: str
     side: Literal["buy", "sell"]
-    quantity: int
+    quantity: int | float
     price: float

@@ -100,6 +100,17 @@ def test_london_prices_are_converted_from_pence_to_pounds():
     assert prices[0].close == 0.11
 
 
+def test_dividends_are_filtered_by_ex_date_in_a_half_open_interval():
+    client, tickers = _client()
+    ticker = client._ticker("TEST")
+    ticker.dividends = pd.Series(
+        [0.25, 0.5, 0.75],
+        index=pd.to_datetime(["2025-01-01", "2025-01-02", "2025-01-05"]),
+    )
+
+    assert client.get_dividends("TEST", "2025-01-01", "2025-01-04") == [("2025-01-02", 0.5)]
+
+
 def test_current_buffett_metrics_normalize_yahoo_debt_ratio():
     client, _ = _client()
     facts = client.get_buffett_fundamentals("TEST")

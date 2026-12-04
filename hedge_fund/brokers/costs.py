@@ -69,5 +69,5 @@ class TradingCosts(BaseModel):
         """The square-root law, as a fraction of the mark."""
         return self.impact_coefficient * volatility * sqrt(participation)
 
-    def commission(self, quantity: int) -> float:
+    def commission(self, quantity: int | float) -> float:
         return quantity * self.commission_per_share

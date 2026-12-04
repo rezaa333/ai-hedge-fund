@@ -66,7 +66,7 @@ class FundState(BaseModel):
     """What the fund carries between sessions. Derived by folding
     `next_state` over the ledger; never edited by hand."""
 
-    positions: dict[str, int] = Field(default_factory=dict)  # signed shares
+    positions: dict[str, int | float] = Field(default_factory=dict)  # signed shares
     cash: float
     last_session: str | None = None
     pending: DecisionRecord | None = None       # assessed, awaiting execution
@@ -91,7 +91,7 @@ class SessionRecord(BaseModel):
     universe: list[str]
     nav: float                          # cash + sum(shares * mark) at this close
     cash: float
-    positions: dict[str, int]           # signed shares after this session
+    positions: dict[str, int | float]   # signed shares after this session
     marks: dict[str, float]             # closes used to value the book
     benchmark: str
     benchmark_close: float
@@ -237,7 +237,7 @@ def reconcile(state: FundState, broker: Broker, name: str) -> None:
     for ticker in sorted(set(held) | set(expected)):
         if held.get(ticker, 0) != expected.get(ticker, 0):
             problems.append(
-                f"{ticker}: broker {held.get(ticker, 0):+d} vs ledger {expected.get(ticker, 0):+d}"
+                f"{ticker}: broker {held.get(ticker, 0):+g} vs ledger {expected.get(ticker, 0):+g}"
             )
     if not isclose(broker.cash(), state.cash, rel_tol=0, abs_tol=_CASH_TOLERANCE):
         problems.append(f"cash: broker {broker.cash():,.2f} vs ledger {state.cash:,.2f}")

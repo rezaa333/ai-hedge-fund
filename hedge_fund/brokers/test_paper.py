@@ -59,3 +59,13 @@ def test_costs_are_charged_whichever_way_the_book_is_opened(tmp_path):
     restored = PaperBroker.restore(path, cash=1_000, shares={}, costs=costs)
     restored.place_order(Order(ticker="A", side="buy", quantity=1, price=100))
     assert restored.cash() == pytest.approx(1_000 - 100.05 - 0.005)
+
+
+def test_fractional_drip_shares_persist_without_changing_cash(tmp_path):
+    path = tmp_path / "broker.json"
+    broker = PaperBroker.create(path, cash=1_000)
+    assert broker.reinvest_dividend("KO", amount=2.5, price=50) == 0.05
+
+    reopened = PaperBroker(path)
+    assert reopened.positions()["KO"].shares == 0.05
+    assert reopened.cash() == 1_000

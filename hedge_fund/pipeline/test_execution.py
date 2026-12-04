@@ -33,6 +33,12 @@ def test_held_name_missing_from_targets_is_closed():
     assert orders[0].quantity == 7
 
 
+def test_fractional_drip_position_can_be_rebalanced_or_closed():
+    closed = build_orders({}, _positions(AAPL=2.05), {"AAPL": 100.0}, equity=10_000.0)
+    assert closed[0].side == "sell"
+    assert closed[0].quantity == pytest.approx(2.05)
+
+
 def test_subshare_delta_emits_nothing():
     orders = build_orders({"AAPL": 0.005}, {}, {"AAPL": 100.0}, equity=10_000.0)
     assert orders == []  # 50 dollars / 100 = 0.5 shares -> floor 0

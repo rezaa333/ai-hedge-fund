@@ -122,7 +122,7 @@ class CycleRecord(BaseModel):
     cash_before: float
     orders: list[Order]
     fills: list[Fill]
-    positions: dict[str, int]           # signed shares after fills
+    positions: dict[str, int | float]   # signed shares after fills
     cash: float
     nav: float                          # cash + sum(shares * mark)
     risk_scale_factor: float | None = None

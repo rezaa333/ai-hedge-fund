@@ -16,6 +16,7 @@ it until someone looks.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 from hedge_fund.brokers.costs import TradingCosts
@@ -34,10 +35,7 @@ class PaperBroker(SimBroker):
         except (OSError, json.JSONDecodeError) as exc:
             raise ValueError(f"{self._path}: cannot read the paper broker's book: {exc}") from exc
         super().__init__(cash=float(data["cash"]), costs=costs)
-        self._shares = {
-            ticker: int(shares) for ticker, shares in data.get("shares", {}).items()
-            if int(shares) != 0
-        }
+        self._shares = {ticker: shares for ticker, shares in data.get("shares", {}).items() if shares != 0}
 
     @classmethod
     def create(cls, path: str | Path, cash: float, costs: TradingCosts | None = None) -> PaperBroker:
@@ -51,14 +49,25 @@ class PaperBroker(SimBroker):
 
     @classmethod
     def restore(
-        cls, path: str | Path, cash: float, shares: dict[str, int], costs: TradingCosts | None = None,
+        cls,
+        path: str | Path,
+        cash: float,
+        shares: dict[str, int | float],
+        costs: TradingCosts | None = None,
     ) -> PaperBroker:
         """Rewrite the book wholesale to a known state. Only a redo does this,
         to put the book back where the ledger says it was before the session
         being run again; the fills of that session are discarded with it."""
-        write_atomic(Path(path), json.dumps({
-            "cash": cash, "shares": {t: s for t, s in sorted(shares.items()) if s != 0},
-        }, indent=2))
+        write_atomic(
+            Path(path),
+            json.dumps(
+                {
+                    "cash": cash,
+                    "shares": {t: s for t, s in sorted(shares.items()) if s != 0},
+                },
+                indent=2,
+            ),
+        )
         return cls(path, costs)
 
     @property
@@ -70,8 +79,23 @@ class PaperBroker(SimBroker):
         self._save()
         return fill
 
+    def reinvest_dividend(self, ticker: str, amount: float, price: float) -> float:
+        """Buy fractional shares; the dividend is credited and spent at once."""
+        if not math.isfinite(amount) or not math.isfinite(price) or amount <= 0 or price <= 0:
+            raise ValueError("dividend amount and share price must be finite and positive")
+        shares = amount / price
+        self._shares[ticker] = self._shares.get(ticker, 0) + shares
+        self._save()
+        return shares
+
     def _save(self) -> None:
-        write_atomic(self._path, json.dumps({
-            "cash": self._cash,
-            "shares": dict(sorted(self._shares.items())),
-        }, indent=2))
+        write_atomic(
+            self._path,
+            json.dumps(
+                {
+                    "cash": self._cash,
+                    "shares": dict(sorted(self._shares.items())),
+                },
+                indent=2,
+            ),
+        )

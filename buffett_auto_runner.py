@@ -11,7 +11,8 @@ import signal
 import subprocess
 import sys
 import threading
-from datetime import datetime
+from concurrent.futures import as_completed, ThreadPoolExecutor
+from datetime import date, datetime
 from datetime import time as wall_time
 from datetime import timedelta
 from math import isfinite
@@ -57,7 +58,24 @@ SLEEVE_NAMES = (
     "sleeve-4-dividends",
 )
 AI_TICKERS = ("NVDA", "MSFT", "GOOGL", "META", "AVGO", "AMD", "TSM", "PLTR")
-DIVIDEND_TICKERS = ("JNJ", "KO", "PEP", "MCD", "ABBV", "XOM", "NG.L", "BATS.L")
+DIVIDEND_TICKERS = (
+    "NG.L",
+    "BATS.L",
+    "LGEN.L",
+    "RIO.L",
+    "HSBA.L",
+    "ULVR.L",
+    "GSK.L",
+    "SHEL.L",
+    "JNJ",
+    "KO",
+    "PEP",
+    "MCD",
+    "ABBV",
+    "XOM",
+    "PG",
+    "O",
+)
 UK_TICKERS = (
     ("AZN.L", "AstraZeneca"),
     ("SHEL.L", "Shell"),
@@ -262,15 +280,113 @@ def screen_sleeve(name: str, *, top: int, client: YFinanceClient) -> tuple[list[
             score=lambda facts: (facts.revenue_growth or 0.0) + (facts.operating_margin or 0.0),
         )
     if name == "sleeve-4-dividends":
-        return _screen_fixed_tickers(
-            DIVIDEND_TICKERS,
-            market="US",
-            top=top,
-            client=client,
-            predicate=lambda facts: (facts.dividend_yield is not None and facts.dividend_yield >= 0.03 and facts.payout_ratio is not None and 0 <= facts.payout_ratio <= 0.75 and facts.free_cash_flow is not None and facts.free_cash_flow > 0),
-            score=lambda facts: (facts.dividend_yield or 0.0) - (facts.payout_ratio or 0.0),
-        )
+        try:
+            uk = load_constituents(markets=("UK",))["UK"]
+        except RuntimeError as exc:
+            logger.warning("Could not load live FTSE 100 constituents; screening configured dividend names only: %s", exc)
+            uk = []
+        universe = {ticker: (market, company) for market, tickers in (("UK", uk),) for ticker, company in tickers}
+        for ticker in DIVIDEND_TICKERS:
+            universe.setdefault(ticker, ("UK" if ticker.endswith(".L") else "US", ticker))
+        return _screen_dividend_universe(universe, top=top, client=client)
     raise ValueError(f"unknown paper sleeve {name!r}")
+
+
+def _screen_dividend_universe(
+    universe: dict[str, tuple[str, str]],
+    *,
+    top: int,
+    client: YFinanceClient,
+) -> tuple[list[Candidate], int]:
+    candidates = []
+    failures = 0
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        jobs = {pool.submit(client.get_buffett_fundamentals, ticker): (ticker, market, name) for ticker, (market, name) in universe.items()}
+        for future in as_completed(jobs):
+            ticker, market, listed_name = jobs[future]
+            try:
+                facts = future.result()
+            except YFinanceClientError as exc:
+                failures += 1
+                logger.warning("%s: %s", ticker, exc)
+                continue
+            yield_pct = facts.dividend_yield
+            payout = facts.payout_ratio
+            if yield_pct is None or yield_pct < 0.03 or payout is None or not 0 <= payout <= 0.75 or facts.free_cash_flow is None or facts.free_cash_flow <= 0 or facts.market_cap is None or facts.market_cap <= 0:
+                continue
+            candidates.append(
+                Candidate(
+                    ticker=facts.ticker,
+                    name=facts.name or listed_name,
+                    market=market,
+                    roe=facts.return_on_equity or 0.0,
+                    debt_to_equity=facts.debt_to_equity or 0.0,
+                    free_cash_flow=facts.free_cash_flow,
+                    market_cap=facts.market_cap,
+                    score=yield_pct,
+                    trailing_pe=facts.trailing_pe,
+                )
+            )
+    candidates.sort(key=lambda row: (-row.score, row.ticker))
+    return candidates[:top], failures
+
+
+def _dividend_drips(record, broker, state, data, dividend_client) -> list[dict]:
+    """Apply eligible cash dividends to held shares at current GBP closes."""
+    if state.last_session is None:
+        return []
+    events = []
+    for ticker, held_shares in sorted(state.positions.items()):
+        if held_shares <= 0:
+            continue
+        payouts = dividend_client.get_dividends(ticker, state.last_session, record.session)
+        if not payouts:
+            continue
+
+        per_session: dict[str, float] = {}
+        for ex_date, amount in payouts:
+            dividend_gbp = amount / 100 if ticker.endswith(".L") else amount
+            if not ticker.endswith(".L"):
+                fx_start = (date.fromisoformat(ex_date) - timedelta(days=7)).isoformat()
+                fx_bars = data.get_prices("GBPUSD=X", fx_start, ex_date)
+                fx_closes = [bar for bar in fx_bars if bar.time[:10] <= ex_date and bar.close > 0]
+                if not fx_closes:
+                    raise ValueError(f"GBPUSD=X: no conversion rate for {ticker} dividend on {ex_date}")
+                dividend_gbp /= max(fx_closes, key=lambda bar: bar.time).close
+            per_session[ex_date] = per_session.get(ex_date, 0.0) + held_shares * dividend_gbp
+
+        start = (date.fromisoformat(record.session) - timedelta(days=10)).isoformat()
+        closes = data.get_prices(ticker, start, record.session)
+        closes = [bar for bar in closes if bar.time[:10] <= record.session and bar.close > 0]
+        if not closes:
+            raise ValueError(f"{ticker}: no closing price available on or before {record.session} for DRIP")
+        price = max(closes, key=lambda bar: bar.time).close
+        for ex_date, amount_gbp in sorted(per_session.items()):
+            if amount_gbp <= 0:
+                continue
+            added_shares = broker.reinvest_dividend(ticker, amount_gbp, price)
+            events.append(
+                {
+                    "session": record.session,
+                    "ex_date": ex_date,
+                    "ticker": ticker,
+                    "amount_gbp": amount_gbp,
+                    "shares": added_shares,
+                    "price_gbp": price,
+                }
+            )
+
+    if events:
+        positions = {ticker: position.shares for ticker, position in sorted(broker.positions().items())}
+        marks = dict(record.marks)
+        for event in events:
+            marks[event["ticker"]] = event["price_gbp"]
+        record.positions = positions
+        record.cash = broker.cash()
+        record.marks = marks
+        record.nav = record.cash + sum(shares * marks[ticker] for ticker, shares in positions.items())
+        record.hash = record.compute_hash()
+    return events
 
 
 def _update_universe(directory: Path, candidates: list[Candidate]) -> None:
@@ -325,20 +441,30 @@ def run_cycle(*, top: int = TOP_CANDIDATES, fund_name: str = AUTO_FUND_NAME) -> 
                 logger.warning("%s: %d Yahoo Finance lookups failed during screening", sleeve_name, failures)
             if not candidates:
                 logger.warning("%s: no companies qualified for due session %s", sleeve_name, due)
-                continue
+                if sleeve_name != "sleeve-4-dividends" or not directory.exists():
+                    continue
             tickers = [candidate.ticker for candidate in candidates]
-            if directory.exists():
+            if directory.exists() and candidates:
                 _update_universe(directory, candidates)
-            else:
+            elif not directory.exists():
                 deploy(sleeve_name, spec, tickers, root=PAPER_DIR)
             sleeve_data = GBPUSDDataClient(data)
+            after_advance = None
+            if sleeve_name == "sleeve-4-dividends":
+                after_advance = lambda record, broker, state: _dividend_drips(
+                    record,
+                    broker,
+                    state,
+                    sleeve_data,
+                    market_data,
+                )
             try:
-                record = tick(directory, sleeve_data, build_fund=build_fund)
+                record = tick(directory, sleeve_data, build_fund=build_fund, after_advance=after_advance)
             except NothingDue as exc:
                 logger.info("%s", exc)
                 continue
             records[sleeve_name] = record
-            logger.info("%s: recorded %s; NAV $%s", sleeve_name, record.session, f"{record.nav:,.2f}")
+            logger.info("%s: recorded %s; NAV £%s", sleeve_name, record.session, f"{record.nav:,.2f}")
     return records or None
 
 

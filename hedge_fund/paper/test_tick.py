@@ -159,6 +159,40 @@ def test_ticks_advance_one_session_each_and_match_the_backtest(tmp_path, clock, 
     assert kinds == ["tick", "tick", "tick"]
 
 
+def test_tick_callback_persists_fractional_drip_shares_and_event(tmp_path, clock, SPEC):
+    clock("2024-06-04")
+    directory = deploy("alpha", SPEC, ["AAPL"], root=tmp_path)
+    _tick(directory)
+
+    clock("2024-06-06")
+    _tick(directory)
+
+    def reinvest(record, broker, state):
+        assert state.positions == {"AAPL": 500}
+        price = record.marks["AAPL"]
+        added = broker.reinvest_dividend("AAPL", 10.0, price)
+        record.positions = {ticker: position.shares for ticker, position in broker.positions().items()}
+        record.cash = broker.cash()
+        record.nav = record.cash + sum(shares * record.marks[ticker] for ticker, shares in record.positions.items())
+        record.hash = record.compute_hash()
+        return [{
+            "session": record.session,
+            "ex_date": record.session,
+            "ticker": "AAPL",
+            "amount_gbp": 10.0,
+            "shares": added,
+            "price_gbp": price,
+        }]
+
+    wednesday = tick(directory, FakeDataClient(SERIES), build_fund=build_fund, after_advance=reinvest)
+    ledger = Ledger(directory)
+
+    assert wednesday.positions["AAPL"] > 500
+    assert ledger.replay(SPEC.capital, full=True).positions == wednesday.positions
+    assert [event["kind"] for event in ledger.events()] == ["tick", "tick", "tick", "DRIP_REINVEST"]
+    assert ledger.events()[-1]["amount_gbp"] == 10.0
+
+
 def test_a_ticking_fund_with_an_allocator_records_what_it_used_and_replays_it(tmp_path, clock, SPEC):
     spec = SPEC.model_copy(update={"allocation": AllocationPolicy()})
     clock("2024-06-04")  # deployed Tuesday morning: Monday is the latest close

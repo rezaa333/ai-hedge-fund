@@ -26,14 +26,33 @@ from pathlib import Path
 from typing import Callable
 
 from hedge_fund.brokers.paper import PaperBroker
-from hedge_fund.data.bars import current_bar, is_intraday, is_last_bar, next_bar, previous_bar, session_date
+from hedge_fund.data.bars import (
+    current_bar,
+    is_intraday,
+    is_last_bar,
+    next_bar,
+    previous_bar,
+    session_date,
+)
 from hedge_fund.data.protocol import DataClient
-from hedge_fund.data.sessions import completed_through, NEW_YORK, previous_day, session_closes
+from hedge_fund.data.sessions import (
+    completed_through,
+    NEW_YORK,
+    previous_day,
+    session_closes,
+)
 from hedge_fund.fund import Fund, FundSpec, TradingWindow
 from hedge_fund.paper.deployed import BROKER_FILE, load_deployed
 from hedge_fund.paper.ledger import Ledger
 from hedge_fund.pipeline.clock import Clock, LiveClock, Marked
-from hedge_fund.pipeline.session import advance, FundHalted, FundState, is_rebalance_session, next_state, SessionRecord
+from hedge_fund.pipeline.session import (
+    advance,
+    FundHalted,
+    FundState,
+    is_rebalance_session,
+    next_state,
+    SessionRecord,
+)
 from hedge_fund.scorecard import current_allocation
 
 # A fresh fund starts at the most recent completed session; this is how far
@@ -155,6 +174,7 @@ def tick(
     *,
     session: str | None = None,
     build_fund: Callable[[FundSpec], Fund] | None = None,
+    after_advance: Callable[[SessionRecord, PaperBroker, FundState], list[dict]] | None = None,
     now: Callable[[], datetime] | None = None,
 ) -> SessionRecord:
     """Advance the paper fund in *directory* by one session and record it.
@@ -164,7 +184,9 @@ def tick(
     unchanged (idempotent). Raises NothingDue when no session can be run
     yet (no completed close after the last one; no bar boundary passed; the
     benchmark has not printed today), FundHalted when the kill switch is
-    set. *now* is the clock; tests inject it.
+    set. *after_advance* can adjust the broker and record before it is
+    appended; returned event fields are logged as `DRIP_REINVEST`. *now* is
+    the clock; tests inject it.
     """
     directory = Path(directory)
     deployed = load_deployed(directory)
@@ -198,7 +220,10 @@ def tick(
                 f"{deployed.name}: {spec.benchmark} has not printed today (market closed); "
                 f"next {following_session(spec, state.last_session, now())}"
             )
-    return _run(directory, deployed, ledger, state, due, data_client, build_fund, clock=clock)
+    return _run(
+        directory, deployed, ledger, state, due, data_client, build_fund,
+        clock=clock, after_advance=after_advance,
+    )
 
 
 def print_day(time: str) -> str:
@@ -252,6 +277,7 @@ def _run(
     *,
     clock: Clock | None = None,
     fund: Fund | None = None,
+    after_advance: Callable[[SessionRecord, PaperBroker, FundState], list[dict]] | None = None,
 ) -> SessionRecord:
     """Advance one session from *state* and record it, halting on failure.
     *fund* lets a long-running caller keep one Fund (and its analysts'
@@ -260,10 +286,13 @@ def _run(
     replay starts from tonight."""
     broker = PaperBroker(directory / BROKER_FILE, deployed.spec.costs)
     fund = fund or (build_fund or Fund)(deployed.spec)
+    drip_events = []
     try:
         allocation = (current_allocation(deployed.spec, state, session, ledger.records)
                       if is_rebalance_session(session, state.last_session, deployed.spec.rebalance) else None)
         record = advance(fund, state, session, broker, data_client, deployed.universe, clock, allocation)
+        if after_advance is not None:
+            drip_events = after_advance(record, broker, state)
         ledger.append(record)
     except FundHalted:
         raise
@@ -276,6 +305,8 @@ def _run(
         "tick", session=session, nav=record.nav,
         executed=record.executed is not None, decided=record.decision is not None,
     )
+    for event in drip_events:
+        ledger.log_event("DRIP_REINVEST", **event)
     if is_intraday(session) and is_last_bar(session, deployed.spec.window):
         ledger.checkpoint(next_state(state, record))
     return record
