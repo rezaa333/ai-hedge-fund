@@ -28,6 +28,7 @@ from buffett_auto_runner import (
 from discover_buffett_stocks import load_constituents, screen_constituents
 from hedge_fund.backtesting import backtest_fund, save_result
 from hedge_fund.data import CachedDataClient, YFinanceClient
+from hedge_fund.data.yfinance import YFinanceClientError
 from hedge_fund.fund import custom_strategy, Fund, FundSpec, normalize_universe
 from hedge_fund.llm.client import make_llm
 from hedge_fund.llm.registry import load_api_models, provider_for
@@ -46,6 +47,13 @@ from hedge_fund.tui.keys import apply_credentials
 
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_AGENTS = ["buffett", "munger"]
+SLEEVE_LABELS = {
+    "sleeve-1-usa": "Sleeve 1 USA",
+    "sleeve-2-uk": "Sleeve 2 UK",
+    "sleeve-3-ai": "Sleeve 3 AI",
+    "sleeve-4-dividends": "Sleeve 4 Dividends",
+}
+PERFORMANCE_TIMEFRAMES = ("1D", "5D", "1M", "6M", "YTD", "ALL")
 RISK_LIMITS = RiskLimits(
     max_position_pct=0.25,
     max_gross_exposure=1.0,
@@ -271,13 +279,6 @@ def _render_performance_tracker() -> None:
     combined_nav = sum(record.nav if record is not None else SLEEVE_CAPITAL for record in latest.values())
 
     st.metric("Combined Total NAV (£100k baseline)", f"£{combined_nav:,.2f}", f"{combined_nav / TOTAL_CAPITAL - 1:.2%}")
-    cards = st.columns(4)
-    for column, name in zip(cards, SLEEVE_NAMES):
-        record = latest[name]
-        nav = record.nav if record is not None else SLEEVE_CAPITAL
-        label = name.replace("-", " ").title()
-        column.metric(f"{label} NAV", f"£{nav:,.2f}", f"{nav / SLEEVE_CAPITAL - 1:.2%}")
-
     curve = _combined_nav_curve(sleeve_records)
     if curve.empty:
         st.info("No completed paper sessions are available yet; all four sleeves are at their £25,000.00 baseline.")
@@ -285,13 +286,319 @@ def _render_performance_tracker() -> None:
         _render_svg_line_chart(curve)
         st.caption("Combined and sleeve NAVs use a £25,000.00 baseline per sleeve; US prices are converted from USD to GBP and UK prices are reported in GBP.")
 
-    tabs = st.tabs([name.replace("-", " ").title() for name in SLEEVE_NAMES])
+    st.subheader("All 4 Sleeves Overview")
+    for row_start in range(0, len(SLEEVE_NAMES), 2):
+        columns = st.columns(2)
+        for column, name in zip(columns, SLEEVE_NAMES[row_start:row_start + 2]):
+            with column.container(border=True):
+                record = latest[name]
+                nav = record.nav if record is not None else SLEEVE_CAPITAL
+                st.markdown(f"### {SLEEVE_LABELS[name]}")
+                change = nav - SLEEVE_CAPITAL
+                percent = change / SLEEVE_CAPITAL
+                _render_performance_change(nav, change, percent)
+                timeframe = _render_timeframe_pills(f"sleeve-timeframe-{name}")
+                sleeve_curve = _sleeve_nav_curve(sleeve_records[name], timeframe)
+                _render_performance_area_chart(
+                    sleeve_curve,
+                    reference=SLEEVE_CAPITAL,
+                    chart_key=f"sleeve-{name}",
+                )
+                if st.button("View Individual Stocks", key=f"view-stocks-{name}"):
+                    st.session_state["performance_selected_sleeve"] = name
+
+    selected = st.session_state.get("performance_selected_sleeve")
+    if selected in SLEEVE_NAMES:
+        _render_individual_stock_performance(selected, sleeve_records[selected])
+    _render_sleeve_ledger_details(sleeve_records, directories)
+
+
+def _render_performance_change(value: float, change: float, percent: float) -> None:
+    positive = change >= 0
+    color = "#188038" if positive else "#d93025"
+    arrow = "↑" if positive else "↓"
+    signed_change = f"£{abs(change):,.2f}" if positive else f"-£{abs(change):,.2f}"
+    st.markdown(
+        f'<div style="font-size:1.55rem;font-weight:600">£{value:,.2f}</div>'
+        f'<div style="color:{color};font-size:0.95rem">{arrow} {signed_change} '
+        f'({percent:+.2%})</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def _render_timeframe_pills(key: str) -> str:
+    state_key = f"{key}-selected"
+    selected = st.session_state.get(state_key, "ALL")
+    with st.container(key=f"performance-timeframe-pills-{key}"):
+        columns = st.columns(len(PERFORMANCE_TIMEFRAMES))
+        for column, timeframe in zip(columns, PERFORMANCE_TIMEFRAMES):
+            if column.button(
+                timeframe,
+                key=f"{key}-{timeframe}",
+                type="primary" if selected == timeframe else "secondary",
+            ):
+                selected = timeframe
+                st.session_state[state_key] = timeframe
+    return selected
+
+
+def _timeframe_start(timeframe: str, today: date, *, earliest: date | None = None) -> date:
+    if timeframe == "1D":
+        return today - timedelta(days=4)
+    if timeframe == "5D":
+        return today - timedelta(days=9)
+    if timeframe == "1M":
+        return today - timedelta(days=31)
+    if timeframe == "6M":
+        return today - timedelta(days=183)
+    if timeframe == "YTD":
+        return date(today.year, 1, 1)
+    if timeframe == "ALL":
+        return earliest or date(1970, 1, 1)
+    raise ValueError(f"unknown performance timeframe {timeframe!r}")
+
+
+def _sleeve_nav_curve(records: list, timeframe: str) -> pd.Series:
+    today = date.today()
+    if timeframe == "1D":
+        selected_records = records[-2:]
+    elif timeframe == "5D":
+        selected_records = records[-5:]
+    else:
+        anchor = date.fromisoformat(records[-1].session[:10]) if records else today
+        earliest = date.fromisoformat(records[0].session[:10]) if records else None
+        start = _timeframe_start(timeframe, anchor, earliest=earliest)
+        selected_records = [
+            record for record in records
+            if start.isoformat() <= record.session[:10] <= anchor.isoformat()
+        ]
+    points = [
+        (pd.Timestamp(record.session), float(record.nav))
+        for record in selected_records
+    ]
+    if not points:
+        points = [(pd.Timestamp(today), SLEEVE_CAPITAL)]
+    return pd.Series(
+        [value for _, value in points],
+        index=pd.DatetimeIndex([stamp for stamp, _ in points]),
+        dtype=float,
+    )
+
+
+def _render_performance_area_chart(curve: pd.Series, *, reference: float, chart_key: str) -> None:
+    if curve.empty:
+        raise ValueError("chart needs at least one dated value")
+    values = curve.to_numpy(dtype=float)
+    if not all(math.isfinite(float(value)) for value in values) or not math.isfinite(reference):
+        raise ValueError("chart series and reference must be finite")
+
+    positive = float(values[-1]) >= reference
+    color = "#188038" if positive else "#d93025"
+    safe_key = "".join(character if character.isalnum() else "-" for character in chart_key)
+    gradient_id = f"area-{safe_key}"
+    width, height = 640, 210
+    left, right, top, bottom = 68, 18, 14, 32
+    plot_width, plot_height = width - left - right, height - top - bottom
+    minimum = min(float(values.min()), reference)
+    maximum = max(float(values.max()), reference)
+    padding = max((maximum - minimum) * 0.08, abs(reference) * 0.002, 0.01)
+    minimum -= padding
+    maximum += padding
+
+    def x_position(index: int) -> float:
+        return left + index * plot_width / max(len(values) - 1, 1)
+
+    def y_position(value: float) -> float:
+        return top + (maximum - value) * plot_height / (maximum - minimum)
+
+    points = " ".join(
+        f"{x_position(index):.1f},{y_position(float(value)):.1f}"
+        for index, value in enumerate(values)
+    )
+    area = (
+        f"M {x_position(0):.1f},{height-bottom} "
+        + " ".join(f"L {x_position(index):.1f},{y_position(float(value)):.1f}" for index, value in enumerate(values))
+        + f" L {x_position(len(values)-1):.1f},{height-bottom} Z"
+    )
+    parts = [
+        f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(chart_key)} performance chart" '
+        'xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">',
+        "<defs>"
+        f'<linearGradient id="{gradient_id}" x1="0" x2="0" y1="0" y2="1">'
+        f'<stop offset="0%" stop-color="{color}" stop-opacity="0.28"/>'
+        f'<stop offset="100%" stop-color="{color}" stop-opacity="0.02"/>'
+        "</linearGradient></defs>",
+    ]
+    for tick in range(4):
+        value = maximum - tick * (maximum - minimum) / 3
+        y = y_position(value)
+        parts.append(
+            f'<text x="{left-8}" y="{y+4:.1f}" text-anchor="end" font-size="11" fill="#667085">'
+            f"£{value:,.0f}</text>"
+        )
+    baseline_y = y_position(reference)
+    parts.extend(
+        [
+            f'<line x1="{left}" y1="{baseline_y:.1f}" x2="{width-right}" y2="{baseline_y:.1f}" '
+            'stroke="#77808f" stroke-width="1.2" stroke-dasharray="4 4"/>',
+            f'<path d="{area}" fill="url(#{gradient_id})"/>',
+            f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="2.5" '
+            'stroke-linejoin="round" stroke-linecap="round"/>',
+            f'<circle cx="{x_position(len(values)-1):.1f}" cy="{y_position(float(values[-1])):.1f}" '
+            f'r="4.5" fill="{color}" stroke="white" stroke-width="2"/>',
+            f'<text x="{width-right}" y="{baseline_y-5:.1f}" text-anchor="end" font-size="10" fill="#667085">'
+            f"Reference £{reference:,.2f}</text>",
+        ]
+    )
+    label_indices = sorted({0, len(values) // 2, len(values) - 1})
+    for index in label_indices:
+        stamp = pd.Timestamp(curve.index[index])
+        label = stamp.strftime("%H:%M") if len({pd.Timestamp(item).date() for item in curve.index}) == 1 else stamp.strftime("%b %d")
+        parts.append(
+            f'<text x="{x_position(index):.1f}" y="{height-8}" text-anchor="middle" '
+            f'font-size="10" fill="#667085">{html.escape(label)}</text>'
+        )
+    parts.append("</svg>")
+    st.markdown(
+        f'<div style="overflow-x:auto">{"".join(parts)}</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def _recent_stock_tickers(records: list) -> list[str]:
+    latest = records[-1] if records else None
+    held = sorted(
+        ticker for ticker, shares in (latest.positions.items() if latest is not None else [])
+        if shares != 0
+    )
+    if held:
+        return held
+    recent = records[-5:]
+    tickers = set()
+    for record in recent:
+        if record.executed is not None:
+            tickers.update(fill.ticker for fill in record.executed.fills)
+        for cycle in (record.decision, record.executed):
+            if cycle is not None:
+                for strategy in cycle.strategies:
+                    tickers.update(signal.ticker for signal in strategy.signals)
+    return sorted(tickers)
+
+
+def _entry_prices(records: list) -> dict[str, float]:
+    shares_by_ticker: dict[str, float] = {}
+    basis_by_ticker: dict[str, float] = {}
+    for record in records:
+        if record.executed is None:
+            continue
+        for fill in record.executed.fills:
+            shares = float(fill.quantity)
+            held = shares_by_ticker.get(fill.ticker, 0.0)
+            basis = basis_by_ticker.get(fill.ticker, 0.0)
+            if fill.side == "buy":
+                total = held + shares
+                basis_by_ticker[fill.ticker] = (held * basis + shares * fill.price) / total if total else 0.0
+                shares_by_ticker[fill.ticker] = total
+            else:
+                remaining = max(0.0, held - shares)
+                shares_by_ticker[fill.ticker] = remaining
+                if remaining == 0:
+                    basis_by_ticker.pop(fill.ticker, None)
+    return {ticker: basis_by_ticker[ticker] for ticker, shares in shares_by_ticker.items() if shares > 0 and ticker in basis_by_ticker}
+
+
+def _render_individual_stock_performance(name: str, records: list) -> None:
+    st.subheader("Individual Stock Performance")
+    st.caption(f"{SLEEVE_LABELS[name]} · held stocks and recent ledger activity")
+    tickers = _recent_stock_tickers(records)
+    if not tickers:
+        st.info("This sleeve has no current holdings or recent ledger trades/signals to chart.")
+        return
+
+    today = date.today()
+    entry_prices = _entry_prices(records)
+    columns = st.columns(2)
+    try:
+        with YFinanceClient() as market_data:
+            client = GBPUSDDataClient(CachedDataClient(market_data))
+            for index, ticker in enumerate(tickers):
+                with columns[index % 2].container(border=True):
+                    try:
+                        facts = market_data.get_company_facts(ticker)
+                        name_label = facts.name if facts is not None and facts.name else "Company name unavailable"
+                    except YFinanceClientError as exc:
+                        name_label = "Company name unavailable"
+                        st.warning(f"{ticker}: company name lookup failed ({exc})")
+                    try:
+                        timeframe = _render_timeframe_pills(f"stock-timeframe-{name}-{ticker}")
+                        start = _timeframe_start(timeframe, today)
+                        if timeframe == "1D":
+                            bars = client.get_prices(ticker, today.isoformat(), today.isoformat(), interval="minute")
+                            if not bars:
+                                bars = client.get_prices(ticker, start.isoformat(), today.isoformat())
+                            daily_bars = client.get_prices(
+                                ticker,
+                                (today - timedelta(days=10)).isoformat(),
+                                today.isoformat(),
+                            )
+                        else:
+                            bars = client.get_prices(ticker, start.isoformat(), today.isoformat())
+                            daily_bars = bars
+                        snapshot = client.get_snapshot(ticker)
+                    except (YFinanceClientError, ValueError) as exc:
+                        st.error(f"{ticker}: market data unavailable ({exc})")
+                        continue
+
+                    if snapshot is not None:
+                        current_price = snapshot.price
+                    elif bars:
+                        current_price = bars[-1].close
+                    else:
+                        st.warning(f"{ticker}: no current price data is available.")
+                        continue
+
+                    reference = entry_prices.get(ticker)
+                    if reference is None:
+                        quote_day = snapshot.time[:10] if snapshot is not None else today.isoformat()
+                        previous_bars = [bar for bar in daily_bars if bar.time[:10] < quote_day]
+                        reference = previous_bars[-1].close if previous_bars else (daily_bars[-1].close if daily_bars else current_price)
+                    change = current_price - reference
+                    percent = change / reference if reference else 0.0
+                    st.markdown(f"### {html.escape(ticker)} · {html.escape(name_label)}")
+                    _render_performance_change(current_price, change, percent)
+                    st.caption(f"Compared with {'entry price' if ticker in entry_prices else 'previous close'}")
+                    if bars:
+                        stock_curve = pd.Series(
+                            [bar.close for bar in bars],
+                            index=pd.to_datetime([bar.time for bar in bars]),
+                            dtype=float,
+                        )
+                        if snapshot is not None:
+                            quote_time = pd.Timestamp(snapshot.time)
+                            if quote_time >= stock_curve.index[-1]:
+                                stock_curve.loc[quote_time] = current_price
+                            elif quote_time.date() == stock_curve.index[-1].date():
+                                stock_curve.iloc[-1] = current_price
+                        _render_performance_area_chart(
+                            stock_curve,
+                            reference=reference,
+                            chart_key=f"stock-{name}-{ticker}",
+                        )
+                    else:
+                        st.info(f"{ticker}: no chart history is available for {timeframe}.")
+    except (OSError, RuntimeError) as exc:
+        st.error(f"Could not load market data for {SLEEVE_LABELS[name]} ({type(exc).__name__}): {exc}")
+
+
+def _render_sleeve_ledger_details(sleeve_records: dict[str, list], directories: dict) -> None:
+    tabs = st.tabs([SLEEVE_LABELS[name] for name in SLEEVE_NAMES])
     for tab, name in zip(tabs, SLEEVE_NAMES):
         with tab:
-            record = latest[name]
-            if record is None:
-                st.info(f"{name}: no paper ledger yet; starting NAV is £{SLEEVE_CAPITAL:,.2f}.")
+            records = sleeve_records[name]
+            if not records:
+                st.info(f"{SLEEVE_LABELS[name]}: no paper ledger yet; starting NAV is £{SLEEVE_CAPITAL:,.2f}.")
                 continue
+            record = records[-1]
             st.metric("Latest NAV", f"£{record.nav:,.2f}", f"{record.nav / SLEEVE_CAPITAL - 1:.2%}")
             st.markdown("**Holdings**")
             _render_html_table(_portfolio_table(record))
@@ -305,7 +612,7 @@ def _render_performance_tracker() -> None:
             drip_events = [
                 event for event in Ledger(directories[name]).events()
                 if event.get("kind") == "DRIP_REINVEST"
-            ]
+            ] if name in directories else []
             total_reinvested = sum(event.get("amount_gbp", 0.0) for event in drip_events)
             st.metric("Dividends reinvested", f"£{total_reinvested:,.2f}")
             st.markdown("**Dividend reinvestment history**")
@@ -333,7 +640,7 @@ def _render_performance_tracker() -> None:
                     "Fill price (GBP)": fill.price,
                     "Notional (GBP)": fill.quantity * fill.price,
                 }
-                for item in reversed(sleeve_records[name])
+                for item in reversed(records)
                 if item.executed is not None
                 for fill in item.executed.fills
             ]
@@ -481,6 +788,7 @@ def main() -> None:
         """
         <style>
         .stButton button { min-height: 3.2rem; font-size: 1.05rem; width: 100%; }
+        [class*="st-key-performance-timeframe-pills-"] .stButton button { min-height: 2rem; border-radius: 999px; }
         div[data-testid="stTextInput"] input,
         div[data-testid="stNumberInput"] input { min-height: 2.8rem; }
         </style>
