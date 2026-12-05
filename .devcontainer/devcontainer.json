@@ -1,3 +1,11 @@
 {
-  "forwardPorts": [8501]
+  "forwardPorts": [8501],
+  "portsAttributes": {
+    "8501": {
+      "label": "Streamlit dashboard",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postStartCommand": "bash -lc 'git pull && if ! pgrep -f \"[s]treamlit run streamlit_app.py\" >/dev/null; then nohup poetry run streamlit run streamlit_app.py --server.address 0.0.0.0 --server.port 8501 > /tmp/streamlit.log 2>&1 & fi'",
+  "postAttachCommand": "bash -lc 'git pull && if ! pgrep -f \"[s]treamlit run streamlit_app.py\" >/dev/null; then nohup poetry run streamlit run streamlit_app.py --server.address 0.0.0.0 --server.port 8501 > /tmp/streamlit.log 2>&1 & fi'"
 }
