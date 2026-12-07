@@ -47,6 +47,7 @@ def test_one_cycle_deploys_and_ticks_four_independent_ledgers(monkeypatch, tmp_p
     deployments = []
     ticks = []
     tick_clients = []
+    sleeps = []
 
     class FakeMarketData:
         def __enter__(self):
@@ -78,6 +79,7 @@ def test_one_cycle_deploys_and_ticks_four_independent_ledgers(monkeypatch, tmp_p
         return SimpleNamespace(session="2026-01-02", nav=25_000)
 
     monkeypatch.setattr(buffett_auto_runner, "tick", fake_tick)
+    monkeypatch.setattr(buffett_auto_runner.time, "sleep", lambda seconds: sleeps.append(seconds))
 
     records = buffett_auto_runner.run_cycle()
 
@@ -85,6 +87,7 @@ def test_one_cycle_deploys_and_ticks_four_independent_ledgers(monkeypatch, tmp_p
     assert [deployment[0] for deployment in deployments] == list(buffett_auto_runner.SLEEVE_NAMES)
     assert [deployment[1].capital for deployment in deployments] == [25_000] * 4
     assert ticks == list(buffett_auto_runner.SLEEVE_NAMES)
+    assert sleeps == [60, 60, 60]
     assert all(isinstance(client, buffett_auto_runner.GBPUSDDataClient) for client in tick_clients)
 
 

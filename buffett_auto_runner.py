@@ -11,6 +11,7 @@ import signal
 import subprocess
 import sys
 import threading
+import time
 from concurrent.futures import as_completed, ThreadPoolExecutor
 from datetime import date, datetime
 from datetime import time as wall_time
@@ -421,7 +422,7 @@ def run_cycle(*, top: int = TOP_CANDIDATES, fund_name: str = AUTO_FUND_NAME) -> 
 
     with YFinanceClient() as market_data:
         data = CachedDataClient(market_data)
-        for sleeve_name in SLEEVE_NAMES:
+        for sleeve_index, sleeve_name in enumerate(SLEEVE_NAMES):
             spec = build_sleeve_spec(sleeve_name)
             directory = PAPER_DIR / sleeve_name
             if directory.exists():
@@ -465,6 +466,9 @@ def run_cycle(*, top: int = TOP_CANDIDATES, fund_name: str = AUTO_FUND_NAME) -> 
                 continue
             records[sleeve_name] = record
             logger.info("%s: recorded %s; NAV £%s", sleeve_name, record.session, f"{record.nav:,.2f}")
+            if sleeve_index < len(SLEEVE_NAMES) - 1:
+                logger.info("Waiting 60 seconds before the next sleeve to respect Gemini's free-tier rate limit")
+                time.sleep(60)
     return records or None
 
 
