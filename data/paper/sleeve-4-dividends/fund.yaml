@@ -31,11 +31,11 @@ universe:
 - ABDN.L
 - RIO.L
 - BLND.L
+- IMB.L
+- FRES.L
 - PEP
 - SBRY.L
 - BT-A.L
 - EDV.L
-- RKT.L
-- CNA.L
 broker: paper
 created: '2026-12-04'
