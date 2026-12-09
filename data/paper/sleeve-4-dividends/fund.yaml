@@ -34,8 +34,8 @@ universe:
 - IMB.L
 - PEP
 - SBRY.L
-- BT-A.L
 - EDV.L
+- BT-A.L
 - RKT.L
 broker: paper
 created: '2026-12-04'

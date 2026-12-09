@@ -32,10 +32,10 @@ universe:
 - NVDA
 - MU
 - GEV
-- FIX
 - ALL
 - DECK
 - VLO
 - RDDT
+- EME
 broker: paper
 created: '2026-12-04'
