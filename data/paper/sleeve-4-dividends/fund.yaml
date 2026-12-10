@@ -32,10 +32,10 @@ universe:
 - RIO.L
 - BLND.L
 - IMB.L
+- FRES.L
 - PEP
 - SBRY.L
-- EDV.L
 - BT-A.L
-- RKT.L
+- EDV.L
 broker: paper
 created: '2026-12-04'

@@ -28,8 +28,8 @@ spec:
   benchmark: SPY
 universe:
 - NVDA
-- PLTR
 - AVGO
+- PLTR
 - TSM
 - MSFT
 - META
