@@ -1,0 +1,2068 @@
+{
+  "schema_version": 2,
+  "fund": "sleeve-1-usa",
+  "session": "2026-12-18",
+  "universe": [
+    "SNDK",
+    "WDC",
+    "NVDA",
+    "MU",
+    "GEV",
+    "ALL",
+    "DECK",
+    "VLO",
+    "HIG",
+    "RDDT"
+  ],
+  "nav": 24844.6581827756,
+  "cash": 24844.6581827756,
+  "positions": {},
+  "marks": {},
+  "benchmark": "SPY",
+  "benchmark_close": 569.5536742565281,
+  "rebalance": true,
+  "executed": {
+    "schema_version": 2,
+    "fund": "sleeve-1-usa",
+    "as_of": "2026-12-17",
+    "spec": {
+      "schema_version": 2,
+      "name": "sleeve-1-usa",
+      "strategies": [
+        {
+          "name": "sleeve-1-usa-strategy",
+          "display_name": "USA Value",
+          "weight": 1.0,
+          "models": [
+            {
+              "name": "buffett",
+              "weight": 1.0,
+              "params": {}
+            },
+            {
+              "name": "munger",
+              "weight": 1.0,
+              "params": {}
+            }
+          ],
+          "blend": {
+            "method": "conviction_weighted",
+            "gross_target": 1.0,
+            "mode": "long_only"
+          }
+        }
+      ],
+      "risk": {
+        "max_position_pct": 0.25,
+        "max_gross_exposure": 1.0,
+        "max_drawdown_pct": 0.2,
+        "halve_drawdown_pct": 0.1
+      },
+      "capital": 25000.0,
+      "rebalance": "daily",
+      "benchmark": "SPY"
+    },
+    "universe": [
+      "SNDK",
+      "WDC",
+      "NVDA",
+      "MU",
+      "GEV",
+      "ALL",
+      "DECK",
+      "VLO",
+      "RDDT",
+      "HIG"
+    ],
+    "marks": {},
+    "skipped": [],
+    "strategies": [
+      {
+        "name": "sleeve-1-usa-strategy",
+        "slice": 1.0,
+        "signals": [
+          {
+            "model_name": "buffett",
+            "ticker": "SNDK",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "While the company shows exceptionally high margins and virtually no debt, the data is far too incomplete—missing market capitalization, P/E ratios, and significant historical operational figures across multiple periods—to make a definitive long-term owner's assessment. Without a clear picture of valuation and a longer, more complete operating history, Charlie and I would simply pass and look at something we can understand completely.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "240f80128ef7f9c33fc45b7a",
+              "snapshot_hash": "8cf74e2e3363aab94814bd85",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "SNDK",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "We have missing market capitalization data and intermittent financial histories, which instantly lands this in the too-hard pile. I'd rather miss ten good ideas than accept one where I cannot clearly verify the price or the full track record of capital allocation.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 35.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "64eff09fdf8678124861926c",
+              "snapshot_hash": "8cf74e2e3363aab94814bd85",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "WDC",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "Charlie and I like to understand a business inside and out before putting our shareholders' hard-earned capital to work, but here we lack a market cap and a complete picture of earnings consistency. While the debt-to-equity ratio looks low and free cash flow generation in the latest periods appears robust, the sparse historical data leaves us unable to properly judge long-term earning power or valuation. We'll simply watch this one from the sidelines until the numbers are clearer.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "07010eb8cb48460122122f35",
+              "snapshot_hash": "ac35b1a4f1915fe34c85dbcd",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "WDC",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "The data provided is incomplete with missing periods, undefined market caps, and no valuation multiples to work with. Inverting the problem, we cannot intelligently evaluate a business when the record is this fragmentary; it goes straight into the too-hard pile until someone brings us complete numbers.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "9faf06e5d8336e8542bcc1d2",
+              "snapshot_hash": "ac35b1a4f1915fe34c85dbcd",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "NVDA",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "Charlie and I always look for a durable economic moat and a clear, understandable business, but the market cap and P/E data are entirely missing from these figures. While the gross and net margins are exceptionally high and debt is modest, we simply don't have enough historical depth or valuation data to determine if the price is right for a ten-year hold.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "fa2837c536431864ff18fe21",
+              "snapshot_hash": "ed5c661124f94e9b0e72f44e",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "NVDA",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "We only have two snapshots of trailing periods for this business, which isn't enough history to judge whether these extraordinary returns on equity and 60-plus-percent net margins are durable or just a cyclical flash in the pan. I would rather miss out than bet my grandmother's money on a sparse data set with no market cap or P/E provided. Into the too-hard pile it goes.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 30.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "7373dfaefe117cd0f3b63ee0",
+              "snapshot_hash": "ed5c661124f94e9b0e72f44e",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "MU",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "While Micron shows phenomenal recent margins and a conservative balance sheet, the data provided covers only two trailing periods, which is far too thin a reed to judge a notoriously cyclical semiconductor business over a ten-year horizon. Without a complete historical cycle and market capitalization data to judge valuation, Charlie and I cannot firmly establish whether this is a durable wonderful business or merely the peak of a temporary boom.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 40.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "b82dc1028a15b55fe88b8629",
+              "snapshot_hash": "72ee924c4059aae1c81a3566",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "MU",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "This is a classical cyclical commodity semiconductor business wearing fancy clothes for a moment or two. While the recent margins and returns on equity look extraordinary, memory chips are prone to brutal downcycles that can wipe out capital just as fast as it was made. Since we only have a couple of snapshots and no market cap to judge the price, this goes straight into the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "d47f1a14482bc32078cd9247",
+              "snapshot_hash": "72ee924c4059aae1c81a3566",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "GEV",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "Charlie and I like to examine a business with a long, predictable track record, but the data provided for GEV is sparse, missing market capitalizations and P/E ratios entirely, and covers only a few recent periods. While the low debt-to-equity and healthy free cash flow generation in the latest TTM look interesting at first glance, we simply don't have enough verified historical numbers to properly evaluate the durability of its moat or buy with high conviction.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "248309f1b5b0e7b1a2023dd6",
+              "snapshot_hash": "8739d428ced4b725852d9472",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "GEV",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "We have an incomplete set of numbers with missing market caps, P/E ratios, and choppy historical data that makes it impossible to properly evaluate the consistency of the business or its valuation. When the data is sparse and requires guessing, it belongs straight in the too-hard pile, and I would rather miss it than lose money on a blind bet.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "0e39cb14ccaf7f2d9362aab9",
+              "snapshot_hash": "8739d428ced4b725852d9472",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "ALL",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "Charlie and I always say that evaluating an insurance business requires looking at decades of underwriting discipline, float management, and consistent book value growth, but the data provided here is far too sparse and incomplete to form a durable judgment. With missing market caps, P/E ratios, and revenue growth figures alongside only a handful of recent periods, we simply cannot see enough of the underlying economics to feel comfortable owning it for the next ten years.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "1c8218a93980bc635102ec0b",
+              "snapshot_hash": "e92f2f20d27ca4ce0df7cd1b",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "ALL",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "The data provided is sparse, lacking a market capitalization, a meaningful multi-year history, and clear P/E ratios to evaluate the price against the quality. While the return on equity looks high at 39%, property and casualty insurance is a volatile business where a few bad hurricanes can wipe out years of underwriting profits. Without a full cycle of numbers to inspect, this goes straight into the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "4dcb9f303cf4133f91a380a2",
+              "snapshot_hash": "e92f2f20d27ca4ce0df7cd1b",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "DECK",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "While the business exhibits wonderful operational characteristics with an average ROE of 43% and strong net margins around 19%, the data provided is far too sparse—covering only two recent TTM periods with no market cap or P/E valuation figures. Charlie and I need a longer track record and a known price to determine if we can buy this wonderful business at a sensible valuation.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "b107c86a58e1476beb5257c0",
+              "snapshot_hash": "5bbc3c7aca6d6f84a7fa795c",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "DECK",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "The numbers show high returns on equity and solid operating margins, but we have virtually no historical depth to test the durability of this footwear business across a full economic cycle. Without a market capitalization to judge the price, or a multi-year trend that proves this isn't just a fleeting fad for their brands, this goes straight into the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "d8cc3d51b876422bbd833339",
+              "snapshot_hash": "5bbc3c7aca6d6f84a7fa795c",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "VLO",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "While the business shows solid book value compounding and manageable leverage, the lack of a market capitalization and missing valuation multiples in the provided data make it impossible to determine if the price is sensible. As an investor who insists on a margin of safety, I cannot make a definitive judgment without knowing what price we are being asked to pay for these earnings.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "781eae73e7e7eddd50cd00e5",
+              "snapshot_hash": "e18c0cd2ed04a73860a60d99",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "VLO",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "Refining is a notoriously cyclical, capital-intensive commodity business where pricing power is elusive and long-term moats are rare. While the numbers show decent recent returns on equity and a manageable debt-to-equity ratio of 0.39, the incomplete history and lack of market cap data mean we cannot properly evaluate the price. This belongs straight in the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 45.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "e88cca063f0ba1ec985085ec",
+              "snapshot_hash": "e18c0cd2ed04a73860a60d99",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "RDDT",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "While the business exhibits strong early financial indicators such as an exceptional current ratio and high net margins, the lack of a reported market cap and P/E ratio in the data makes it impossible to judge whether we are getting a wonderful company at a fair price. As long-term investors, we cannot determine valuation from the data provided, so we must remain on the sidelines until we have a complete picture.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "473fc99f8869c05e39d4c45f",
+              "snapshot_hash": "c957f41c73bdf2264256119a",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "RDDT",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "The data shows very clean margins and essentially no debt, but the history is far too short to establish durable competitive advantage across different economic cycles. When you only have a couple of periods to look at, you don't really know the business; you just know a snapshot. That belongs firmly in the too-hard pile until we see how it behaves when the wind blows against it.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 40.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "3f792a22cb75e1ee6bdaa817",
+              "snapshot_hash": "c957f41c73bdf2264256119a",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "HIG",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "Charlie and I always say that in insurance, you need to understand the underwriting risks and long-term float dynamics, but the data provided here is far too sparse to form a definitive judgment. While the return on equity and net margins look respectable on the surface, we lack a complete multi-year picture of earnings consistency and, most importantly, we don't have a market cap or P/E ratio to evaluate the price. Without knowing what we're asked to pay for the business, we must simply sit on our hands.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "66281d052ac1f3855deb588e",
+              "snapshot_hash": "d42eb4476505c174eb8ec451",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "HIG",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "The data provided is sparse, lacking multi-year revenue growth, clean P/E ratios, and a full history of book value compounding. When you don't have the clear, undeniable facts to make a sensible judgment, the only intelligent place to put the file is in the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "b642bbfe06fda27d630c8876",
+              "snapshot_hash": "d42eb4476505c174eb8ec451",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          }
+        ],
+        "convictions": {
+          "ALL": 0.0,
+          "DECK": 0.0,
+          "GEV": 0.0,
+          "HIG": 0.0,
+          "MU": 0.0,
+          "NVDA": 0.0,
+          "RDDT": 0.0,
+          "SNDK": 0.0,
+          "VLO": 0.0,
+          "WDC": 0.0
+        },
+        "weights": {
+          "ALL": 0.0,
+          "DECK": 0.0,
+          "GEV": 0.0,
+          "HIG": 0.0,
+          "MU": 0.0,
+          "NVDA": 0.0,
+          "RDDT": 0.0,
+          "SNDK": 0.0,
+          "VLO": 0.0,
+          "WDC": 0.0
+        },
+        "eligible_scores": {
+          "ALL": 0.0,
+          "DECK": 0.0,
+          "GEV": 0.0,
+          "HIG": 0.0,
+          "MU": 0.0,
+          "NVDA": 0.0,
+          "RDDT": 0.0,
+          "SNDK": 0.0,
+          "VLO": 0.0,
+          "WDC": 0.0
+        },
+        "flat_reason": "no_eligible_positions",
+        "final_contribution": {
+          "ALL": 0.0,
+          "DECK": 0.0,
+          "GEV": 0.0,
+          "HIG": 0.0,
+          "MU": 0.0,
+          "NVDA": 0.0,
+          "RDDT": 0.0,
+          "SNDK": 0.0,
+          "VLO": 0.0,
+          "WDC": 0.0
+        }
+      }
+    ],
+    "target_weights": {
+      "SNDK": 0.0,
+      "WDC": 0.0,
+      "NVDA": 0.0,
+      "MU": 0.0,
+      "GEV": 0.0,
+      "ALL": 0.0,
+      "DECK": 0.0,
+      "VLO": 0.0,
+      "RDDT": 0.0,
+      "HIG": 0.0
+    },
+    "clamps": [],
+    "final_weights": {
+      "ALL": 0.0,
+      "DECK": 0.0,
+      "GEV": 0.0,
+      "HIG": 0.0,
+      "MU": 0.0,
+      "NVDA": 0.0,
+      "RDDT": 0.0,
+      "SNDK": 0.0,
+      "VLO": 0.0,
+      "WDC": 0.0
+    },
+    "equity_before": 24844.6581827756,
+    "cash_before": 24844.6581827756,
+    "orders": [],
+    "fills": [],
+    "positions": {},
+    "cash": 24844.6581827756,
+    "nav": 24844.6581827756,
+    "risk_scale_factor": null,
+    "original_assessment": {
+      "schema_version": 2,
+      "fund": "sleeve-1-usa",
+      "as_of": "2026-12-17",
+      "spec": {
+        "schema_version": 2,
+        "name": "sleeve-1-usa",
+        "strategies": [
+          {
+            "name": "sleeve-1-usa-strategy",
+            "display_name": "USA Value",
+            "weight": 1.0,
+            "models": [
+              {
+                "name": "buffett",
+                "weight": 1.0,
+                "params": {}
+              },
+              {
+                "name": "munger",
+                "weight": 1.0,
+                "params": {}
+              }
+            ],
+            "blend": {
+              "method": "conviction_weighted",
+              "gross_target": 1.0,
+              "mode": "long_only"
+            }
+          }
+        ],
+        "risk": {
+          "max_position_pct": 0.25,
+          "max_gross_exposure": 1.0,
+          "max_drawdown_pct": 0.2,
+          "halve_drawdown_pct": 0.1
+        },
+        "capital": 25000.0,
+        "rebalance": "daily",
+        "benchmark": "SPY"
+      },
+      "universe": [
+        "SNDK",
+        "WDC",
+        "NVDA",
+        "MU",
+        "GEV",
+        "ALL",
+        "DECK",
+        "VLO",
+        "RDDT",
+        "HIG"
+      ],
+      "marks": {
+        "SNDK": 75.66333892643313,
+        "WDC": 297.81810140840173,
+        "NVDA": 107.96621644408708,
+        "MU": 673.8072832865342,
+        "GEV": 631.0110771775837,
+        "ALL": 197.4613257281376,
+        "DECK": 58.320718450344216,
+        "VLO": 272.3174735743084,
+        "RDDT": 78.78234209722652,
+        "HIG": 97.15156833339546
+      },
+      "skipped": [],
+      "strategies": [
+        {
+          "name": "sleeve-1-usa-strategy",
+          "slice": 1.0,
+          "signals": [
+            {
+              "model_name": "buffett",
+              "ticker": "SNDK",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "While the company shows exceptionally high margins and virtually no debt, the data is far too incomplete—missing market capitalization, P/E ratios, and significant historical operational figures across multiple periods—to make a definitive long-term owner's assessment. Without a clear picture of valuation and a longer, more complete operating history, Charlie and I would simply pass and look at something we can understand completely.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "240f80128ef7f9c33fc45b7a",
+                "snapshot_hash": "8cf74e2e3363aab94814bd85",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "SNDK",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "We have missing market capitalization data and intermittent financial histories, which instantly lands this in the too-hard pile. I'd rather miss ten good ideas than accept one where I cannot clearly verify the price or the full track record of capital allocation.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 35.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "64eff09fdf8678124861926c",
+                "snapshot_hash": "8cf74e2e3363aab94814bd85",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "WDC",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "Charlie and I like to understand a business inside and out before putting our shareholders' hard-earned capital to work, but here we lack a market cap and a complete picture of earnings consistency. While the debt-to-equity ratio looks low and free cash flow generation in the latest periods appears robust, the sparse historical data leaves us unable to properly judge long-term earning power or valuation. We'll simply watch this one from the sidelines until the numbers are clearer.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "07010eb8cb48460122122f35",
+                "snapshot_hash": "ac35b1a4f1915fe34c85dbcd",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "WDC",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "The data provided is incomplete with missing periods, undefined market caps, and no valuation multiples to work with. Inverting the problem, we cannot intelligently evaluate a business when the record is this fragmentary; it goes straight into the too-hard pile until someone brings us complete numbers.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "9faf06e5d8336e8542bcc1d2",
+                "snapshot_hash": "ac35b1a4f1915fe34c85dbcd",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "NVDA",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "Charlie and I always look for a durable economic moat and a clear, understandable business, but the market cap and P/E data are entirely missing from these figures. While the gross and net margins are exceptionally high and debt is modest, we simply don't have enough historical depth or valuation data to determine if the price is right for a ten-year hold.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "fa2837c536431864ff18fe21",
+                "snapshot_hash": "ed5c661124f94e9b0e72f44e",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "NVDA",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "We only have two snapshots of trailing periods for this business, which isn't enough history to judge whether these extraordinary returns on equity and 60-plus-percent net margins are durable or just a cyclical flash in the pan. I would rather miss out than bet my grandmother's money on a sparse data set with no market cap or P/E provided. Into the too-hard pile it goes.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 30.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "7373dfaefe117cd0f3b63ee0",
+                "snapshot_hash": "ed5c661124f94e9b0e72f44e",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "MU",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "While Micron shows phenomenal recent margins and a conservative balance sheet, the data provided covers only two trailing periods, which is far too thin a reed to judge a notoriously cyclical semiconductor business over a ten-year horizon. Without a complete historical cycle and market capitalization data to judge valuation, Charlie and I cannot firmly establish whether this is a durable wonderful business or merely the peak of a temporary boom.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 40.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "b82dc1028a15b55fe88b8629",
+                "snapshot_hash": "72ee924c4059aae1c81a3566",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "MU",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "This is a classical cyclical commodity semiconductor business wearing fancy clothes for a moment or two. While the recent margins and returns on equity look extraordinary, memory chips are prone to brutal downcycles that can wipe out capital just as fast as it was made. Since we only have a couple of snapshots and no market cap to judge the price, this goes straight into the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "d47f1a14482bc32078cd9247",
+                "snapshot_hash": "72ee924c4059aae1c81a3566",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "GEV",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "Charlie and I like to examine a business with a long, predictable track record, but the data provided for GEV is sparse, missing market capitalizations and P/E ratios entirely, and covers only a few recent periods. While the low debt-to-equity and healthy free cash flow generation in the latest TTM look interesting at first glance, we simply don't have enough verified historical numbers to properly evaluate the durability of its moat or buy with high conviction.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "248309f1b5b0e7b1a2023dd6",
+                "snapshot_hash": "8739d428ced4b725852d9472",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "GEV",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "We have an incomplete set of numbers with missing market caps, P/E ratios, and choppy historical data that makes it impossible to properly evaluate the consistency of the business or its valuation. When the data is sparse and requires guessing, it belongs straight in the too-hard pile, and I would rather miss it than lose money on a blind bet.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "0e39cb14ccaf7f2d9362aab9",
+                "snapshot_hash": "8739d428ced4b725852d9472",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "ALL",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "Charlie and I always say that evaluating an insurance business requires looking at decades of underwriting discipline, float management, and consistent book value growth, but the data provided here is far too sparse and incomplete to form a durable judgment. With missing market caps, P/E ratios, and revenue growth figures alongside only a handful of recent periods, we simply cannot see enough of the underlying economics to feel comfortable owning it for the next ten years.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "1c8218a93980bc635102ec0b",
+                "snapshot_hash": "e92f2f20d27ca4ce0df7cd1b",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "ALL",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "The data provided is sparse, lacking a market capitalization, a meaningful multi-year history, and clear P/E ratios to evaluate the price against the quality. While the return on equity looks high at 39%, property and casualty insurance is a volatile business where a few bad hurricanes can wipe out years of underwriting profits. Without a full cycle of numbers to inspect, this goes straight into the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "4dcb9f303cf4133f91a380a2",
+                "snapshot_hash": "e92f2f20d27ca4ce0df7cd1b",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "DECK",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "While the business exhibits wonderful operational characteristics with an average ROE of 43% and strong net margins around 19%, the data provided is far too sparse—covering only two recent TTM periods with no market cap or P/E valuation figures. Charlie and I need a longer track record and a known price to determine if we can buy this wonderful business at a sensible valuation.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "b107c86a58e1476beb5257c0",
+                "snapshot_hash": "5bbc3c7aca6d6f84a7fa795c",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "DECK",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "The numbers show high returns on equity and solid operating margins, but we have virtually no historical depth to test the durability of this footwear business across a full economic cycle. Without a market capitalization to judge the price, or a multi-year trend that proves this isn't just a fleeting fad for their brands, this goes straight into the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "d8cc3d51b876422bbd833339",
+                "snapshot_hash": "5bbc3c7aca6d6f84a7fa795c",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "VLO",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "While the business shows solid book value compounding and manageable leverage, the lack of a market capitalization and missing valuation multiples in the provided data make it impossible to determine if the price is sensible. As an investor who insists on a margin of safety, I cannot make a definitive judgment without knowing what price we are being asked to pay for these earnings.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "781eae73e7e7eddd50cd00e5",
+                "snapshot_hash": "e18c0cd2ed04a73860a60d99",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "VLO",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "Refining is a notoriously cyclical, capital-intensive commodity business where pricing power is elusive and long-term moats are rare. While the numbers show decent recent returns on equity and a manageable debt-to-equity ratio of 0.39, the incomplete history and lack of market cap data mean we cannot properly evaluate the price. This belongs straight in the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 45.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "e88cca063f0ba1ec985085ec",
+                "snapshot_hash": "e18c0cd2ed04a73860a60d99",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "RDDT",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "While the business exhibits strong early financial indicators such as an exceptional current ratio and high net margins, the lack of a reported market cap and P/E ratio in the data makes it impossible to judge whether we are getting a wonderful company at a fair price. As long-term investors, we cannot determine valuation from the data provided, so we must remain on the sidelines until we have a complete picture.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "473fc99f8869c05e39d4c45f",
+                "snapshot_hash": "c957f41c73bdf2264256119a",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "RDDT",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "The data shows very clean margins and essentially no debt, but the history is far too short to establish durable competitive advantage across different economic cycles. When you only have a couple of periods to look at, you don't really know the business; you just know a snapshot. That belongs firmly in the too-hard pile until we see how it behaves when the wind blows against it.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 40.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "3f792a22cb75e1ee6bdaa817",
+                "snapshot_hash": "c957f41c73bdf2264256119a",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "HIG",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "Charlie and I always say that in insurance, you need to understand the underwriting risks and long-term float dynamics, but the data provided here is far too sparse to form a definitive judgment. While the return on equity and net margins look respectable on the surface, we lack a complete multi-year picture of earnings consistency and, most importantly, we don't have a market cap or P/E ratio to evaluate the price. Without knowing what we're asked to pay for the business, we must simply sit on our hands.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "66281d052ac1f3855deb588e",
+                "snapshot_hash": "d42eb4476505c174eb8ec451",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "HIG",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "The data provided is sparse, lacking multi-year revenue growth, clean P/E ratios, and a full history of book value compounding. When you don't have the clear, undeniable facts to make a sensible judgment, the only intelligent place to put the file is in the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "b642bbfe06fda27d630c8876",
+                "snapshot_hash": "d42eb4476505c174eb8ec451",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            }
+          ],
+          "convictions": {
+            "ALL": 0.0,
+            "DECK": 0.0,
+            "GEV": 0.0,
+            "HIG": 0.0,
+            "MU": 0.0,
+            "NVDA": 0.0,
+            "RDDT": 0.0,
+            "SNDK": 0.0,
+            "VLO": 0.0,
+            "WDC": 0.0
+          },
+          "weights": {
+            "ALL": 0.0,
+            "DECK": 0.0,
+            "GEV": 0.0,
+            "HIG": 0.0,
+            "MU": 0.0,
+            "NVDA": 0.0,
+            "RDDT": 0.0,
+            "SNDK": 0.0,
+            "VLO": 0.0,
+            "WDC": 0.0
+          },
+          "eligible_scores": {
+            "ALL": 0.0,
+            "DECK": 0.0,
+            "GEV": 0.0,
+            "HIG": 0.0,
+            "MU": 0.0,
+            "NVDA": 0.0,
+            "RDDT": 0.0,
+            "SNDK": 0.0,
+            "VLO": 0.0,
+            "WDC": 0.0
+          },
+          "flat_reason": "no_eligible_positions",
+          "final_contribution": {
+            "ALL": 0.0,
+            "DECK": 0.0,
+            "GEV": 0.0,
+            "HIG": 0.0,
+            "MU": 0.0,
+            "NVDA": 0.0,
+            "RDDT": 0.0,
+            "SNDK": 0.0,
+            "VLO": 0.0,
+            "WDC": 0.0
+          }
+        }
+      ],
+      "target_weights": {
+        "SNDK": 0.0,
+        "WDC": 0.0,
+        "NVDA": 0.0,
+        "MU": 0.0,
+        "GEV": 0.0,
+        "ALL": 0.0,
+        "DECK": 0.0,
+        "VLO": 0.0,
+        "RDDT": 0.0,
+        "HIG": 0.0
+      },
+      "clamps": [],
+      "final_weights": {
+        "ALL": 0.0,
+        "DECK": 0.0,
+        "GEV": 0.0,
+        "HIG": 0.0,
+        "MU": 0.0,
+        "NVDA": 0.0,
+        "RDDT": 0.0,
+        "SNDK": 0.0,
+        "VLO": 0.0,
+        "WDC": 0.0
+      },
+      "risk_scale_factor": null,
+      "drawdown": 0.00621367268897588
+    },
+    "refreshed_assessment": {
+      "schema_version": 2,
+      "fund": "sleeve-1-usa",
+      "as_of": "2026-12-17",
+      "spec": {
+        "schema_version": 2,
+        "name": "sleeve-1-usa",
+        "strategies": [
+          {
+            "name": "sleeve-1-usa-strategy",
+            "display_name": "USA Value",
+            "weight": 1.0,
+            "models": [
+              {
+                "name": "buffett",
+                "weight": 1.0,
+                "params": {}
+              },
+              {
+                "name": "munger",
+                "weight": 1.0,
+                "params": {}
+              }
+            ],
+            "blend": {
+              "method": "conviction_weighted",
+              "gross_target": 1.0,
+              "mode": "long_only"
+            }
+          }
+        ],
+        "risk": {
+          "max_position_pct": 0.25,
+          "max_gross_exposure": 1.0,
+          "max_drawdown_pct": 0.2,
+          "halve_drawdown_pct": 0.1
+        },
+        "capital": 25000.0,
+        "rebalance": "daily",
+        "benchmark": "SPY"
+      },
+      "universe": [
+        "SNDK",
+        "WDC",
+        "NVDA",
+        "MU",
+        "GEV",
+        "ALL",
+        "DECK",
+        "VLO",
+        "RDDT",
+        "HIG"
+      ],
+      "marks": {
+        "SNDK": 75.66333892643313,
+        "WDC": 297.81810140840173,
+        "NVDA": 107.96621644408708,
+        "MU": 673.8072832865342,
+        "GEV": 631.0110771775837,
+        "ALL": 197.4613257281376,
+        "DECK": 58.320718450344216,
+        "VLO": 272.3174735743084,
+        "RDDT": 78.78234209722652,
+        "HIG": 97.15156833339546
+      },
+      "skipped": [],
+      "strategies": [
+        {
+          "name": "sleeve-1-usa-strategy",
+          "slice": 1.0,
+          "signals": [
+            {
+              "model_name": "buffett",
+              "ticker": "SNDK",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "While the company shows exceptionally high margins and virtually no debt, the data is far too incomplete—missing market capitalization, P/E ratios, and significant historical operational figures across multiple periods—to make a definitive long-term owner's assessment. Without a clear picture of valuation and a longer, more complete operating history, Charlie and I would simply pass and look at something we can understand completely.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "240f80128ef7f9c33fc45b7a",
+                "snapshot_hash": "8cf74e2e3363aab94814bd85",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "SNDK",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "We have missing market capitalization data and intermittent financial histories, which instantly lands this in the too-hard pile. I'd rather miss ten good ideas than accept one where I cannot clearly verify the price or the full track record of capital allocation.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 35.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "64eff09fdf8678124861926c",
+                "snapshot_hash": "8cf74e2e3363aab94814bd85",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "WDC",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "Charlie and I like to understand a business inside and out before putting our shareholders' hard-earned capital to work, but here we lack a market cap and a complete picture of earnings consistency. While the debt-to-equity ratio looks low and free cash flow generation in the latest periods appears robust, the sparse historical data leaves us unable to properly judge long-term earning power or valuation. We'll simply watch this one from the sidelines until the numbers are clearer.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "07010eb8cb48460122122f35",
+                "snapshot_hash": "ac35b1a4f1915fe34c85dbcd",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "WDC",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "The data provided is incomplete with missing periods, undefined market caps, and no valuation multiples to work with. Inverting the problem, we cannot intelligently evaluate a business when the record is this fragmentary; it goes straight into the too-hard pile until someone brings us complete numbers.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "9faf06e5d8336e8542bcc1d2",
+                "snapshot_hash": "ac35b1a4f1915fe34c85dbcd",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "NVDA",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "Charlie and I always look for a durable economic moat and a clear, understandable business, but the market cap and P/E data are entirely missing from these figures. While the gross and net margins are exceptionally high and debt is modest, we simply don't have enough historical depth or valuation data to determine if the price is right for a ten-year hold.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "fa2837c536431864ff18fe21",
+                "snapshot_hash": "ed5c661124f94e9b0e72f44e",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "NVDA",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "We only have two snapshots of trailing periods for this business, which isn't enough history to judge whether these extraordinary returns on equity and 60-plus-percent net margins are durable or just a cyclical flash in the pan. I would rather miss out than bet my grandmother's money on a sparse data set with no market cap or P/E provided. Into the too-hard pile it goes.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 30.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "7373dfaefe117cd0f3b63ee0",
+                "snapshot_hash": "ed5c661124f94e9b0e72f44e",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "MU",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "While Micron shows phenomenal recent margins and a conservative balance sheet, the data provided covers only two trailing periods, which is far too thin a reed to judge a notoriously cyclical semiconductor business over a ten-year horizon. Without a complete historical cycle and market capitalization data to judge valuation, Charlie and I cannot firmly establish whether this is a durable wonderful business or merely the peak of a temporary boom.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 40.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "b82dc1028a15b55fe88b8629",
+                "snapshot_hash": "72ee924c4059aae1c81a3566",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "MU",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "This is a classical cyclical commodity semiconductor business wearing fancy clothes for a moment or two. While the recent margins and returns on equity look extraordinary, memory chips are prone to brutal downcycles that can wipe out capital just as fast as it was made. Since we only have a couple of snapshots and no market cap to judge the price, this goes straight into the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "d47f1a14482bc32078cd9247",
+                "snapshot_hash": "72ee924c4059aae1c81a3566",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "GEV",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "Charlie and I like to examine a business with a long, predictable track record, but the data provided for GEV is sparse, missing market capitalizations and P/E ratios entirely, and covers only a few recent periods. While the low debt-to-equity and healthy free cash flow generation in the latest TTM look interesting at first glance, we simply don't have enough verified historical numbers to properly evaluate the durability of its moat or buy with high conviction.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "248309f1b5b0e7b1a2023dd6",
+                "snapshot_hash": "8739d428ced4b725852d9472",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "GEV",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "We have an incomplete set of numbers with missing market caps, P/E ratios, and choppy historical data that makes it impossible to properly evaluate the consistency of the business or its valuation. When the data is sparse and requires guessing, it belongs straight in the too-hard pile, and I would rather miss it than lose money on a blind bet.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "0e39cb14ccaf7f2d9362aab9",
+                "snapshot_hash": "8739d428ced4b725852d9472",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "ALL",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "Charlie and I always say that evaluating an insurance business requires looking at decades of underwriting discipline, float management, and consistent book value growth, but the data provided here is far too sparse and incomplete to form a durable judgment. With missing market caps, P/E ratios, and revenue growth figures alongside only a handful of recent periods, we simply cannot see enough of the underlying economics to feel comfortable owning it for the next ten years.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "1c8218a93980bc635102ec0b",
+                "snapshot_hash": "e92f2f20d27ca4ce0df7cd1b",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "ALL",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "The data provided is sparse, lacking a market capitalization, a meaningful multi-year history, and clear P/E ratios to evaluate the price against the quality. While the return on equity looks high at 39%, property and casualty insurance is a volatile business where a few bad hurricanes can wipe out years of underwriting profits. Without a full cycle of numbers to inspect, this goes straight into the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "4dcb9f303cf4133f91a380a2",
+                "snapshot_hash": "e92f2f20d27ca4ce0df7cd1b",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "DECK",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "While the business exhibits wonderful operational characteristics with an average ROE of 43% and strong net margins around 19%, the data provided is far too sparse—covering only two recent TTM periods with no market cap or P/E valuation figures. Charlie and I need a longer track record and a known price to determine if we can buy this wonderful business at a sensible valuation.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "b107c86a58e1476beb5257c0",
+                "snapshot_hash": "5bbc3c7aca6d6f84a7fa795c",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "DECK",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "The numbers show high returns on equity and solid operating margins, but we have virtually no historical depth to test the durability of this footwear business across a full economic cycle. Without a market capitalization to judge the price, or a multi-year trend that proves this isn't just a fleeting fad for their brands, this goes straight into the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "d8cc3d51b876422bbd833339",
+                "snapshot_hash": "5bbc3c7aca6d6f84a7fa795c",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "VLO",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "While the business shows solid book value compounding and manageable leverage, the lack of a market capitalization and missing valuation multiples in the provided data make it impossible to determine if the price is sensible. As an investor who insists on a margin of safety, I cannot make a definitive judgment without knowing what price we are being asked to pay for these earnings.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "781eae73e7e7eddd50cd00e5",
+                "snapshot_hash": "e18c0cd2ed04a73860a60d99",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "VLO",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "Refining is a notoriously cyclical, capital-intensive commodity business where pricing power is elusive and long-term moats are rare. While the numbers show decent recent returns on equity and a manageable debt-to-equity ratio of 0.39, the incomplete history and lack of market cap data mean we cannot properly evaluate the price. This belongs straight in the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 45.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "e88cca063f0ba1ec985085ec",
+                "snapshot_hash": "e18c0cd2ed04a73860a60d99",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "RDDT",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "While the business exhibits strong early financial indicators such as an exceptional current ratio and high net margins, the lack of a reported market cap and P/E ratio in the data makes it impossible to judge whether we are getting a wonderful company at a fair price. As long-term investors, we cannot determine valuation from the data provided, so we must remain on the sidelines until we have a complete picture.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "473fc99f8869c05e39d4c45f",
+                "snapshot_hash": "c957f41c73bdf2264256119a",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "RDDT",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "The data shows very clean margins and essentially no debt, but the history is far too short to establish durable competitive advantage across different economic cycles. When you only have a couple of periods to look at, you don't really know the business; you just know a snapshot. That belongs firmly in the too-hard pile until we see how it behaves when the wind blows against it.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 40.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "3f792a22cb75e1ee6bdaa817",
+                "snapshot_hash": "c957f41c73bdf2264256119a",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "HIG",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "Charlie and I always say that in insurance, you need to understand the underwriting risks and long-term float dynamics, but the data provided here is far too sparse to form a definitive judgment. While the return on equity and net margins look respectable on the surface, we lack a complete multi-year picture of earnings consistency and, most importantly, we don't have a market cap or P/E ratio to evaluate the price. Without knowing what we're asked to pay for the business, we must simply sit on our hands.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "66281d052ac1f3855deb588e",
+                "snapshot_hash": "d42eb4476505c174eb8ec451",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "HIG",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "The data provided is sparse, lacking multi-year revenue growth, clean P/E ratios, and a full history of book value compounding. When you don't have the clear, undeniable facts to make a sensible judgment, the only intelligent place to put the file is in the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "b642bbfe06fda27d630c8876",
+                "snapshot_hash": "d42eb4476505c174eb8ec451",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            }
+          ],
+          "convictions": {
+            "ALL": 0.0,
+            "DECK": 0.0,
+            "GEV": 0.0,
+            "HIG": 0.0,
+            "MU": 0.0,
+            "NVDA": 0.0,
+            "RDDT": 0.0,
+            "SNDK": 0.0,
+            "VLO": 0.0,
+            "WDC": 0.0
+          },
+          "weights": {
+            "ALL": 0.0,
+            "DECK": 0.0,
+            "GEV": 0.0,
+            "HIG": 0.0,
+            "MU": 0.0,
+            "NVDA": 0.0,
+            "RDDT": 0.0,
+            "SNDK": 0.0,
+            "VLO": 0.0,
+            "WDC": 0.0
+          },
+          "eligible_scores": {
+            "ALL": 0.0,
+            "DECK": 0.0,
+            "GEV": 0.0,
+            "HIG": 0.0,
+            "MU": 0.0,
+            "NVDA": 0.0,
+            "RDDT": 0.0,
+            "SNDK": 0.0,
+            "VLO": 0.0,
+            "WDC": 0.0
+          },
+          "flat_reason": "no_eligible_positions",
+          "final_contribution": {
+            "ALL": 0.0,
+            "DECK": 0.0,
+            "GEV": 0.0,
+            "HIG": 0.0,
+            "MU": 0.0,
+            "NVDA": 0.0,
+            "RDDT": 0.0,
+            "SNDK": 0.0,
+            "VLO": 0.0,
+            "WDC": 0.0
+          }
+        }
+      ],
+      "target_weights": {
+        "SNDK": 0.0,
+        "WDC": 0.0,
+        "NVDA": 0.0,
+        "MU": 0.0,
+        "GEV": 0.0,
+        "ALL": 0.0,
+        "DECK": 0.0,
+        "VLO": 0.0,
+        "RDDT": 0.0,
+        "HIG": 0.0
+      },
+      "clamps": [],
+      "final_weights": {
+        "ALL": 0.0,
+        "DECK": 0.0,
+        "GEV": 0.0,
+        "HIG": 0.0,
+        "MU": 0.0,
+        "NVDA": 0.0,
+        "RDDT": 0.0,
+        "SNDK": 0.0,
+        "VLO": 0.0,
+        "WDC": 0.0
+      },
+      "risk_scale_factor": null,
+      "drawdown": 0.00621367268897588
+    },
+    "execution_as_of": "2026-12-18",
+    "execution_policy": "next_close",
+    "drawdown": 0.00621367268897588
+  },
+  "decision": {
+    "schema_version": 2,
+    "fund": "sleeve-1-usa",
+    "as_of": "2026-12-18",
+    "spec": {
+      "schema_version": 2,
+      "name": "sleeve-1-usa",
+      "strategies": [
+        {
+          "name": "sleeve-1-usa-strategy",
+          "display_name": "USA Value",
+          "weight": 1.0,
+          "models": [
+            {
+              "name": "buffett",
+              "weight": 1.0,
+              "params": {}
+            },
+            {
+              "name": "munger",
+              "weight": 1.0,
+              "params": {}
+            }
+          ],
+          "blend": {
+            "method": "conviction_weighted",
+            "gross_target": 1.0,
+            "mode": "long_only"
+          }
+        }
+      ],
+      "risk": {
+        "max_position_pct": 0.25,
+        "max_gross_exposure": 1.0,
+        "max_drawdown_pct": 0.2,
+        "halve_drawdown_pct": 0.1
+      },
+      "capital": 25000.0,
+      "rebalance": "daily",
+      "benchmark": "SPY"
+    },
+    "universe": [
+      "SNDK",
+      "WDC",
+      "NVDA",
+      "MU",
+      "GEV",
+      "ALL",
+      "DECK",
+      "VLO",
+      "HIG",
+      "RDDT"
+    ],
+    "marks": {
+      "SNDK": 72.28748535812971,
+      "WDC": 285.87696525892204,
+      "NVDA": 110.5766768225949,
+      "MU": 631.3957908140763,
+      "GEV": 640.2359568024107,
+      "ALL": 200.63848140667992,
+      "DECK": 59.273856575990756,
+      "VLO": 279.81645140896586,
+      "HIG": 97.33597441605902,
+      "RDDT": 84.43979833259328
+    },
+    "skipped": [],
+    "strategies": [
+      {
+        "name": "sleeve-1-usa-strategy",
+        "slice": 1.0,
+        "signals": [
+          {
+            "model_name": "buffett",
+            "ticker": "SNDK",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "Charlie and I like to look at a long, unblemished record of earnings and capital allocation before we write a big check, but the data provided here covers only a few quarters and lacks crucial historical depth. While the business boasts high gross margins and virtually no debt, the absence of comprehensive earnings histories and revenue growth figures makes it impossible to form a firm, long-term judgment on its competitive moat.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "09a57ec7f5c44ca8d1a9a439",
+              "snapshot_hash": "8e75d10b4c32751fbeacc47b",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "SNDK",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "We have a handful of partial trailing-twelve-month figures with missing periods and no earnings or revenue growth history to speak of, which is completely useless for making a rational judgment. This goes straight into the too-hard pile because I'm not in the business of guessing what a company looks like based on incomplete fragments of data.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 35.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "70276fe576b197aff2a7dcd7",
+              "snapshot_hash": "8e75d10b4c32751fbeacc47b",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "WDC",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "When looking at a business, I want to see a clear, predictable earning power over a long economic cycle, but the data provided here is sparse and limited to just a few recent periods. While the low debt and positive free cash flow generation are encouraging signs, the lack of a full historical record makes it impossible to properly evaluate the durability of its competitive moat and long-term prospects.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "67859515c623995f706c923e",
+              "snapshot_hash": "ce6cb913c863077287f3abb4",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "WDC",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "This is a computer hardware outfit with missing pieces in its history and blanks where the P/E ought to be, which immediately lands it in the too-hard pile. While the debt-to-equity is low at 0.08, we don't have enough consistent, long-term operational history or normalized earnings power to make a sensible judgment. We'd rather miss ten mediocre opportunities than buy something we don't fully understand.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "ca535bc35121c547e4e01cb2",
+              "snapshot_hash": "ce6cb913c863077287f3abb4",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "NVDA",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "While NVIDIA displays staggering profitability with net margins above 60% and a strong balance sheet with a low debt-to-equity ratio of 0.17, the provided data covers only two TTM periods in 2026 and lacks historical depth across different economic cycles. Furthermore, the market capitalization sits at a lofty $3,389 billion, and without sufficient multi-year context to evaluate long-term earnings power and cyclicality, I cannot recommend purchasing this wonderful business at this exact price.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "00f2cfd99858f323012a2971",
+              "snapshot_hash": "480043b4aedf085162189704",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "NVDA",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "The historical record provided is far too short—just two trailing periods in 2026—to judge whether these extraordinary margins and returns on equity are durable or merely a cyclical peak. When a business trades at a three-trillion-dollar valuation based on an instantaneous snapshot, you are relying on heroic assumptions about the future that I refuse to make. This belongs firmly in the too-hard pile until we see how it behaves across a full economic cycle.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "f653248ab0a1519020779661",
+              "snapshot_hash": "480043b4aedf085162189704",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "MU",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "We are looking at an extraordinarily profitable semiconductor business with phenomenal gross margins above 70%, minimal leverage, and huge cash flows. However, the available data history covers only two recent periods, making it impossible to properly evaluate a ten-year economic cycle or durable competitive moat. Charlie and I never buy based on a snapshot; we need to see how a business behaves in the tough times before we can write a check for $900 billion.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 40.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "e7026dbc585dc2764055b826",
+              "snapshot_hash": "d3361ea3573b53c9c2bdab35",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "MU",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "We have a microscopic two-period slice of history showing wildly cyclical, commodity-like memory chips trading at a staggering nearly trillion-dollar market cap. This business has historically been a brutal, capital-intensive meat grinder where returns vanish overnight, so two periods of high margins without a full cycle tell me almost nothing. It belongs firmly in the too-hard pile until I see how they handle the inevitable downturn.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "c8896642d25ce9c907b2a69c",
+              "snapshot_hash": "d3361ea3573b53c9c2bdab35",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "GEV",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "When Charlie and I look at a business, we like to see a long, unbroken track record of earnings, consistent book value compounding, and clear operational history. The data provided for GEV is simply too sparse and incomplete—with missing earnings, P/E ratios, and revenue growth figures—to form a confident, long-term judgment. Until we can properly inspect the economic engine under the hood, we'll keep our hands in our pockets.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "f7e60716b4402fdf87991b8c",
+              "snapshot_hash": "27e1eafcef79e38cf9162841",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "GEV",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "We have a massive 216 billion dollar market capitalization with missing P/E ratios, no revenue growth figures, and a history that is far too thin to understand the true economics of the business. When the data is sparse and the answers aren't obvious, the only sensible place to put the company is right in the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "814744400710f333ba07d34f",
+              "snapshot_hash": "27e1eafcef79e38cf9162841",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "ALL",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "Charlie and I always say that evaluating an insurance business requires looking at a full underwriting cycle, and the sparse historical data provided here is simply not enough for us to judge the company's long-term competitive moat and earnings consistency. While the debt-to-equity ratio looks modest at 0.23, the lack of complete multi-year income statement and price-to-earnings metrics leaves us flying blind on valuation and management's long-term capital allocation record. Until we can see how they weather a major catastrophe cycle over many years, we'll keep this one in the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "5c484daba1d667a2f4bc88dc",
+              "snapshot_hash": "24f072c148a0376d5e26b9ad",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "ALL",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "Property and casualty insurance is a notoriously fickle business where people routinely misprice the tail risk, and the sparse historical data provided here doesn't give me enough multi-year consistency to form a firm conclusion. When the picture is this incomplete, the only sensible place for it is the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "ccc65d96a81dd541c1211980",
+              "snapshot_hash": "24f072c148a0376d5e26b9ad",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "DECK",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "The data provided is too sparse across time periods to make a definitive long-term judgment about the durability of the economic moat and consistent earnings power. While the return on equity is impressive at over 40% and debt is low, I require a much longer history of financial statements to be certain I am buying a wonderful business at a fair price.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "ac12bff69bccd6a897845c92",
+              "snapshot_hash": "e689ecb21531391d92d3498e",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "DECK",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "We only have two snapshots in time for this footwear business, which is nowhere near enough history to understand the durability of its earnings or the character of the management. While the return on equity and margins look attractive on the surface, two data points don't make a trend, and I'd rather miss a good idea than leap into the dark. Into the too-hard pile it goes until we see a full decade of economic cycles.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 35.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "6ae678089fed8f1a3567ef95",
+              "snapshot_hash": "e689ecb21531391d92d3498e",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "VLO",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "abstained: LLM call failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 2.832119138s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '2s'}]}}",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "LLM call failed: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 2.832119138s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '2s'}]}}",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "VLO",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "This is a commodity refining business with spotty historical data provided in the prompt, which immediately puts it in the too-hard pile for me. While the book value per share compounding and recent free cash flow generation look interesting on the surface, refining is a capital-intensive, cyclical trap where competitive advantages are rare. I'd rather skip ten good-looking commodity plays than step on a landmine when the cycle turns.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "2e59787487419b62ca7d5ec0",
+              "snapshot_hash": "dee78878a97d0f5b275f67f5",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "HIG",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "Charlie and I always say that evaluating insurance companies requires a deep look at underwriting discipline and float quality over a full economic cycle, which the sparse data provided here simply doesn't allow us to do thoroughly. While the modest debt-to-equity and solid ROE numbers hint at a reasonably run operation, we lack the consistent multi-year income statements and loss-ratio history necessary to declare this a wonderful long-term fortress with absolute conviction.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "b28a2d44e9dd8f7114ff70f9",
+              "snapshot_hash": "5089d4cec161ac73addfe2dc",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "HIG",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "We are looking at an insurance company with limited historical data points provided, making it impossible to properly evaluate the consistency of underwriting discipline across a full economic cycle. While the returns on equity and leverage look modest, evaluating insurance float and underwriting performance requires deep, multi-year visibility that is simply absent here. When the picture isn't crystal clear, Charlie's rule is absolute: put it straight into the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "c8a219758b8f7ed0653d5b61",
+              "snapshot_hash": "5089d4cec161ac73addfe2dc",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "RDDT",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "Charlie and I like to see a long track record of earnings power spanning at least a full economic cycle before we put billions of our shareholders' money to work. While Reddit shows sparkling gross margins and essentially no debt in the limited two periods provided, we simply don't have enough history to judge whether this business has a durable, unassailable moat for the next decade. We'll be watching from the sidelines until we see how this enterprise behaves in tougher weather.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "5b14bd88dff73cd66262a4c9",
+              "snapshot_hash": "c5aa63e027971e0f61b67128",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "RDDT",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "We have a very short history here, just a couple of quarters of data, which immediately puts this in the too-hard pile because I like to see how a business behaves over a full decade, including through a severe recession. While the gross margins are high and debt is practically nonexistent, evaluating a business on two snapshots is like trying to judge a man's character by watching him cross the street once. We need more data before committing capital.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "8689841e8ea0edd942504ada",
+              "snapshot_hash": "c5aa63e027971e0f61b67128",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          }
+        ],
+        "convictions": {
+          "ALL": 0.0,
+          "DECK": 0.0,
+          "GEV": 0.0,
+          "HIG": 0.0,
+          "MU": 0.0,
+          "NVDA": 0.0,
+          "RDDT": 0.0,
+          "SNDK": 0.0,
+          "VLO": 0.0,
+          "WDC": 0.0
+        },
+        "weights": {
+          "ALL": 0.0,
+          "DECK": 0.0,
+          "GEV": 0.0,
+          "HIG": 0.0,
+          "MU": 0.0,
+          "NVDA": 0.0,
+          "RDDT": 0.0,
+          "SNDK": 0.0,
+          "VLO": 0.0,
+          "WDC": 0.0
+        },
+        "eligible_scores": {
+          "ALL": 0.0,
+          "DECK": 0.0,
+          "GEV": 0.0,
+          "HIG": 0.0,
+          "MU": 0.0,
+          "NVDA": 0.0,
+          "RDDT": 0.0,
+          "SNDK": 0.0,
+          "VLO": 0.0,
+          "WDC": 0.0
+        },
+        "flat_reason": "no_eligible_positions",
+        "final_contribution": {
+          "ALL": 0.0,
+          "DECK": 0.0,
+          "GEV": 0.0,
+          "HIG": 0.0,
+          "MU": 0.0,
+          "NVDA": 0.0,
+          "RDDT": 0.0,
+          "SNDK": 0.0,
+          "VLO": 0.0,
+          "WDC": 0.0
+        }
+      }
+    ],
+    "target_weights": {
+      "SNDK": 0.0,
+      "WDC": 0.0,
+      "NVDA": 0.0,
+      "MU": 0.0,
+      "GEV": 0.0,
+      "ALL": 0.0,
+      "DECK": 0.0,
+      "VLO": 0.0,
+      "HIG": 0.0,
+      "RDDT": 0.0
+    },
+    "clamps": [],
+    "final_weights": {
+      "ALL": 0.0,
+      "DECK": 0.0,
+      "GEV": 0.0,
+      "HIG": 0.0,
+      "MU": 0.0,
+      "NVDA": 0.0,
+      "RDDT": 0.0,
+      "SNDK": 0.0,
+      "VLO": 0.0,
+      "WDC": 0.0
+    },
+    "risk_scale_factor": null,
+    "drawdown": 0.00621367268897588
+  },
+  "prev_hash": "48a1600aa33fd3c2df55610f29363c2fcdca4a145dbfe74b2d0618d73318c2a7",
+  "hash": "1afb171887addb3fa9c5ab855cf952b1bf89a6b538a3da28b650e34018ff09e2",
+  "code_version": "2.7.2+01e23f7",
+  "mandate_hash": "afa9bfaf8714b971ab5340d0a4f58dd48dee735a6c5db87ffea8496bcd6d340d",
+  "llm_model": "gemini-3.5-flash-lite",
+  "snapshot_times": null
+}

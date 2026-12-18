@@ -1,0 +1,632 @@
+{
+  "schema_version": 2,
+  "fund": "sleeve-2-uk",
+  "session": "2026-12-18",
+  "universe": [
+    "SHEL.L",
+    "RIO.L"
+  ],
+  "nav": 25000.0,
+  "cash": 25000.0,
+  "positions": {},
+  "marks": {},
+  "benchmark": "^FTSE",
+  "benchmark_close": 8366.870914518502,
+  "rebalance": true,
+  "executed": {
+    "schema_version": 2,
+    "fund": "sleeve-2-uk",
+    "as_of": "2026-12-17",
+    "spec": {
+      "schema_version": 2,
+      "name": "sleeve-2-uk",
+      "strategies": [
+        {
+          "name": "sleeve-2-uk-strategy",
+          "display_name": "UK Value",
+          "weight": 1.0,
+          "models": [
+            {
+              "name": "buffett",
+              "weight": 1.0,
+              "params": {}
+            },
+            {
+              "name": "graham",
+              "weight": 1.0,
+              "params": {}
+            }
+          ],
+          "blend": {
+            "method": "conviction_weighted",
+            "gross_target": 1.0,
+            "mode": "long_only"
+          }
+        }
+      ],
+      "risk": {
+        "max_position_pct": 0.25,
+        "max_gross_exposure": 1.0,
+        "max_drawdown_pct": 0.2,
+        "halve_drawdown_pct": 0.1
+      },
+      "capital": 25000.0,
+      "rebalance": "daily",
+      "benchmark": "^FTSE"
+    },
+    "universe": [
+      "SHEL.L",
+      "RIO.L"
+    ],
+    "marks": {},
+    "skipped": [],
+    "strategies": [
+      {
+        "name": "sleeve-2-uk-strategy",
+        "slice": 1.0,
+        "signals": [
+          {
+            "model_name": "buffett",
+            "ticker": "SHEL.L",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "While Shell demonstrates solid book value compounding and manageable debt, the provided dataset lacks market capitalization and price-to-earnings figures entirely. Without knowing the price we are asked to pay, even a wonderful business cannot be properly evaluated as an investment.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "800a4a17d97ec4172c4fbd26",
+              "snapshot_hash": "05f31c7691a1c7bee45f22f4",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "SHEL.L",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "As a defensive investor, I require complete data on demonstrated earning power, price-to-earnings ratios, and market capitalization to judge whether an adequate margin of safety is present. While the debt-to-equity ratio of 0.38 is modest and book value shows a favorable upward trend, the absence of market capitalization and P/E figures prevents a proper calculation of intrinsic value relative to price. Without sufficient numerical proof of value, I must remain neutral until the facts are fully disclosed.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "382fa92abd09c7d476b2e929",
+              "snapshot_hash": "05f31c7691a1c7bee45f22f4",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "RIO.L",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: RIO.L as of 2026-12-17: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: RIO.L as of 2026-12-17: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "RIO.L",
+            "date": "2026-12-17",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: RIO.L as of 2026-12-17: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: RIO.L as of 2026-12-17: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          }
+        ],
+        "convictions": {
+          "RIO.L": 0.0,
+          "SHEL.L": 0.0
+        },
+        "weights": {
+          "RIO.L": 0.0,
+          "SHEL.L": 0.0
+        },
+        "eligible_scores": {
+          "RIO.L": 0.0,
+          "SHEL.L": 0.0
+        },
+        "flat_reason": "no_eligible_positions",
+        "final_contribution": {
+          "RIO.L": 0.0,
+          "SHEL.L": 0.0
+        }
+      }
+    ],
+    "target_weights": {
+      "SHEL.L": 0.0,
+      "RIO.L": 0.0
+    },
+    "clamps": [],
+    "final_weights": {
+      "RIO.L": 0.0,
+      "SHEL.L": 0.0
+    },
+    "equity_before": 25000.0,
+    "cash_before": 25000.0,
+    "orders": [],
+    "fills": [],
+    "positions": {},
+    "cash": 25000.0,
+    "nav": 25000.0,
+    "risk_scale_factor": null,
+    "original_assessment": {
+      "schema_version": 2,
+      "fund": "sleeve-2-uk",
+      "as_of": "2026-12-17",
+      "spec": {
+        "schema_version": 2,
+        "name": "sleeve-2-uk",
+        "strategies": [
+          {
+            "name": "sleeve-2-uk-strategy",
+            "display_name": "UK Value",
+            "weight": 1.0,
+            "models": [
+              {
+                "name": "buffett",
+                "weight": 1.0,
+                "params": {}
+              },
+              {
+                "name": "graham",
+                "weight": 1.0,
+                "params": {}
+              }
+            ],
+            "blend": {
+              "method": "conviction_weighted",
+              "gross_target": 1.0,
+              "mode": "long_only"
+            }
+          }
+        ],
+        "risk": {
+          "max_position_pct": 0.25,
+          "max_gross_exposure": 1.0,
+          "max_drawdown_pct": 0.2,
+          "halve_drawdown_pct": 0.1
+        },
+        "capital": 25000.0,
+        "rebalance": "daily",
+        "benchmark": "^FTSE"
+      },
+      "universe": [
+        "SHEL.L",
+        "RIO.L"
+      ],
+      "marks": {
+        "SHEL.L": 35.85,
+        "RIO.L": 59.4
+      },
+      "skipped": [],
+      "strategies": [
+        {
+          "name": "sleeve-2-uk-strategy",
+          "slice": 1.0,
+          "signals": [
+            {
+              "model_name": "buffett",
+              "ticker": "SHEL.L",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "While Shell demonstrates solid book value compounding and manageable debt, the provided dataset lacks market capitalization and price-to-earnings figures entirely. Without knowing the price we are asked to pay, even a wonderful business cannot be properly evaluated as an investment.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "800a4a17d97ec4172c4fbd26",
+                "snapshot_hash": "05f31c7691a1c7bee45f22f4",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "SHEL.L",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "As a defensive investor, I require complete data on demonstrated earning power, price-to-earnings ratios, and market capitalization to judge whether an adequate margin of safety is present. While the debt-to-equity ratio of 0.38 is modest and book value shows a favorable upward trend, the absence of market capitalization and P/E figures prevents a proper calculation of intrinsic value relative to price. Without sufficient numerical proof of value, I must remain neutral until the facts are fully disclosed.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "382fa92abd09c7d476b2e929",
+                "snapshot_hash": "05f31c7691a1c7bee45f22f4",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "RIO.L",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: RIO.L as of 2026-12-17: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: RIO.L as of 2026-12-17: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "RIO.L",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: RIO.L as of 2026-12-17: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: RIO.L as of 2026-12-17: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            }
+          ],
+          "convictions": {
+            "RIO.L": 0.0,
+            "SHEL.L": 0.0
+          },
+          "weights": {
+            "RIO.L": 0.0,
+            "SHEL.L": 0.0
+          },
+          "eligible_scores": {
+            "RIO.L": 0.0,
+            "SHEL.L": 0.0
+          },
+          "flat_reason": "no_eligible_positions",
+          "final_contribution": {
+            "RIO.L": 0.0,
+            "SHEL.L": 0.0
+          }
+        }
+      ],
+      "target_weights": {
+        "SHEL.L": 0.0,
+        "RIO.L": 0.0
+      },
+      "clamps": [],
+      "final_weights": {
+        "RIO.L": 0.0,
+        "SHEL.L": 0.0
+      },
+      "risk_scale_factor": null,
+      "drawdown": 0.0
+    },
+    "refreshed_assessment": {
+      "schema_version": 2,
+      "fund": "sleeve-2-uk",
+      "as_of": "2026-12-17",
+      "spec": {
+        "schema_version": 2,
+        "name": "sleeve-2-uk",
+        "strategies": [
+          {
+            "name": "sleeve-2-uk-strategy",
+            "display_name": "UK Value",
+            "weight": 1.0,
+            "models": [
+              {
+                "name": "buffett",
+                "weight": 1.0,
+                "params": {}
+              },
+              {
+                "name": "graham",
+                "weight": 1.0,
+                "params": {}
+              }
+            ],
+            "blend": {
+              "method": "conviction_weighted",
+              "gross_target": 1.0,
+              "mode": "long_only"
+            }
+          }
+        ],
+        "risk": {
+          "max_position_pct": 0.25,
+          "max_gross_exposure": 1.0,
+          "max_drawdown_pct": 0.2,
+          "halve_drawdown_pct": 0.1
+        },
+        "capital": 25000.0,
+        "rebalance": "daily",
+        "benchmark": "^FTSE"
+      },
+      "universe": [
+        "SHEL.L",
+        "RIO.L"
+      ],
+      "marks": {
+        "SHEL.L": 35.85,
+        "RIO.L": 59.4
+      },
+      "skipped": [],
+      "strategies": [
+        {
+          "name": "sleeve-2-uk-strategy",
+          "slice": 1.0,
+          "signals": [
+            {
+              "model_name": "buffett",
+              "ticker": "SHEL.L",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "While Shell demonstrates solid book value compounding and manageable debt, the provided dataset lacks market capitalization and price-to-earnings figures entirely. Without knowing the price we are asked to pay, even a wonderful business cannot be properly evaluated as an investment.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "800a4a17d97ec4172c4fbd26",
+                "snapshot_hash": "05f31c7691a1c7bee45f22f4",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "SHEL.L",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "As a defensive investor, I require complete data on demonstrated earning power, price-to-earnings ratios, and market capitalization to judge whether an adequate margin of safety is present. While the debt-to-equity ratio of 0.38 is modest and book value shows a favorable upward trend, the absence of market capitalization and P/E figures prevents a proper calculation of intrinsic value relative to price. Without sufficient numerical proof of value, I must remain neutral until the facts are fully disclosed.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "382fa92abd09c7d476b2e929",
+                "snapshot_hash": "05f31c7691a1c7bee45f22f4",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "RIO.L",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: RIO.L as of 2026-12-17: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: RIO.L as of 2026-12-17: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "RIO.L",
+              "date": "2026-12-17",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: RIO.L as of 2026-12-17: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: RIO.L as of 2026-12-17: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            }
+          ],
+          "convictions": {
+            "RIO.L": 0.0,
+            "SHEL.L": 0.0
+          },
+          "weights": {
+            "RIO.L": 0.0,
+            "SHEL.L": 0.0
+          },
+          "eligible_scores": {
+            "RIO.L": 0.0,
+            "SHEL.L": 0.0
+          },
+          "flat_reason": "no_eligible_positions",
+          "final_contribution": {
+            "RIO.L": 0.0,
+            "SHEL.L": 0.0
+          }
+        }
+      ],
+      "target_weights": {
+        "SHEL.L": 0.0,
+        "RIO.L": 0.0
+      },
+      "clamps": [],
+      "final_weights": {
+        "RIO.L": 0.0,
+        "SHEL.L": 0.0
+      },
+      "risk_scale_factor": null,
+      "drawdown": 0.0
+    },
+    "execution_as_of": "2026-12-18",
+    "execution_policy": "next_close",
+    "drawdown": 0.0
+  },
+  "decision": {
+    "schema_version": 2,
+    "fund": "sleeve-2-uk",
+    "as_of": "2026-12-18",
+    "spec": {
+      "schema_version": 2,
+      "name": "sleeve-2-uk",
+      "strategies": [
+        {
+          "name": "sleeve-2-uk-strategy",
+          "display_name": "UK Value",
+          "weight": 1.0,
+          "models": [
+            {
+              "name": "buffett",
+              "weight": 1.0,
+              "params": {}
+            },
+            {
+              "name": "graham",
+              "weight": 1.0,
+              "params": {}
+            }
+          ],
+          "blend": {
+            "method": "conviction_weighted",
+            "gross_target": 1.0,
+            "mode": "long_only"
+          }
+        }
+      ],
+      "risk": {
+        "max_position_pct": 0.25,
+        "max_gross_exposure": 1.0,
+        "max_drawdown_pct": 0.2,
+        "halve_drawdown_pct": 0.1
+      },
+      "capital": 25000.0,
+      "rebalance": "daily",
+      "benchmark": "^FTSE"
+    },
+    "universe": [
+      "SHEL.L",
+      "RIO.L"
+    ],
+    "marks": {
+      "SHEL.L": 36.65,
+      "RIO.L": 60.03
+    },
+    "skipped": [],
+    "strategies": [
+      {
+        "name": "sleeve-2-uk-strategy",
+        "slice": 1.0,
+        "signals": [
+          {
+            "model_name": "buffett",
+            "ticker": "SHEL.L",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "Charlie and I can certainly understand the oil and gas business, and Shell shows reasonable debt and a solid book value compounding rate. However, the provided dataset is far too sparse—missing crucial revenue growth, earnings per share, and valuation multiple figures across multiple periods—to make a definitive judgment. We prefer to sit on our hands rather than buy a wonderful or fair business with incomplete information.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "bf4c5beb4ecfe8772b7ee016",
+              "snapshot_hash": "9fe7650d02ace3cdc336c202",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "SHEL.L",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "While the company demonstrates a modest debt-to-equity ratio of 0.38, the current ratio sits slightly below our conservative standard of 1.5 at 1.38, and the provided financial history is too sparse to properly evaluate long-term earnings stability and demonstrated earning power across various economic cycles. Without a comprehensive multi-year record of earnings and a definitively clear margin of safety based on a conservative P/E ratio, a defensive investor must remain cautious and withhold a bullish commitment.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "bf13bba0a9c3ae3bbd41fd37",
+              "snapshot_hash": "9fe7650d02ace3cdc336c202",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "RIO.L",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: RIO.L as of 2026-12-18: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: RIO.L as of 2026-12-18: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "RIO.L",
+            "date": "2026-12-18",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: RIO.L as of 2026-12-18: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: RIO.L as of 2026-12-18: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          }
+        ],
+        "convictions": {
+          "RIO.L": 0.0,
+          "SHEL.L": 0.0
+        },
+        "weights": {
+          "RIO.L": 0.0,
+          "SHEL.L": 0.0
+        },
+        "eligible_scores": {
+          "RIO.L": 0.0,
+          "SHEL.L": 0.0
+        },
+        "flat_reason": "no_eligible_positions",
+        "final_contribution": {
+          "RIO.L": 0.0,
+          "SHEL.L": 0.0
+        }
+      }
+    ],
+    "target_weights": {
+      "SHEL.L": 0.0,
+      "RIO.L": 0.0
+    },
+    "clamps": [],
+    "final_weights": {
+      "RIO.L": 0.0,
+      "SHEL.L": 0.0
+    },
+    "risk_scale_factor": null,
+    "drawdown": 0.0
+  },
+  "prev_hash": "7a48b1ca8830872dbb53036761000863e25e0c280199234e1627a01cb227e046",
+  "hash": "631a9a2214678cce306dd7211680c2cf460caf496568ba585164e6c465f22e38",
+  "code_version": "2.7.2+01e23f7",
+  "mandate_hash": "699603b3b0d12407a3be2ec62aaaf1daa2e3979aade501bdeb6de6c2a323e4eb",
+  "llm_model": "gemini-3.5-flash-lite",
+  "snapshot_times": null
+}

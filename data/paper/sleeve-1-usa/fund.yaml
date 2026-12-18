@@ -35,7 +35,7 @@ universe:
 - ALL
 - DECK
 - VLO
-- RDDT
 - HIG
+- RDDT
 broker: paper
 created: '2026-12-04'
