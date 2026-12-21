@@ -1,0 +1,1804 @@
+{
+  "schema_version": 2,
+  "fund": "sleeve-3-ai",
+  "session": "2026-12-21",
+  "universe": [
+    "NVDA",
+    "AVGO",
+    "PLTR",
+    "TSM",
+    "MSFT",
+    "META",
+    "AMD",
+    "GOOGL"
+  ],
+  "nav": 23761.33669565994,
+  "cash": 12147.933395298493,
+  "positions": {
+    "MSFT": 16,
+    "NVDA": 53
+  },
+  "marks": {
+    "MSFT": 359.0989849958546,
+    "NVDA": 110.71357623448625
+  },
+  "benchmark": "SPY",
+  "benchmark_close": 572.5732691158337,
+  "rebalance": true,
+  "executed": {
+    "schema_version": 2,
+    "fund": "sleeve-3-ai",
+    "as_of": "2026-12-18",
+    "spec": {
+      "schema_version": 2,
+      "name": "sleeve-3-ai",
+      "strategies": [
+        {
+          "name": "sleeve-3-ai-strategy",
+          "display_name": "AI & Semiconductors",
+          "weight": 1.0,
+          "models": [
+            {
+              "name": "cathie_wood",
+              "weight": 1.0,
+              "params": {}
+            },
+            {
+              "name": "munger",
+              "weight": 1.0,
+              "params": {}
+            }
+          ],
+          "blend": {
+            "method": "conviction_weighted",
+            "gross_target": 1.0,
+            "mode": "long_only"
+          }
+        }
+      ],
+      "risk": {
+        "max_position_pct": 0.25,
+        "max_gross_exposure": 1.0,
+        "max_drawdown_pct": 0.2,
+        "halve_drawdown_pct": 0.1
+      },
+      "capital": 25000.0,
+      "rebalance": "daily",
+      "benchmark": "SPY"
+    },
+    "universe": [
+      "NVDA",
+      "AVGO",
+      "PLTR",
+      "TSM",
+      "MSFT",
+      "META",
+      "AMD",
+      "GOOGL"
+    ],
+    "marks": {
+      "MSFT": 359.0989849958546,
+      "NVDA": 110.71357623448625,
+      "PLTR": 162.06262503260098,
+      "TSM": 280.2593968948478
+    },
+    "skipped": [],
+    "strategies": [
+      {
+        "name": "sleeve-3-ai-strategy",
+        "slice": 1.0,
+        "signals": [
+          {
+            "model_name": "cathie_wood",
+            "ticker": "NVDA",
+            "date": "2026-12-20",
+            "value": 0.85,
+            "reasoning": "NVIDIA demonstrates extraordinary operating leverage with net margins exceeding 63% and a gross margin profile of 74-75%, supported by strong financial durability and minimal debt-to-equity of 0.17. The data reflects high return on equity above 1.0 and solid free cash flow per share generation of over $5. While market cap and full revenue growth metrics are absent in this limited dataset, the underlying unit economics and margin expansion point to a powerful disruptive innovation platform.",
+            "components": {},
+            "metadata": {
+              "signal": "bullish",
+              "confidence": 85.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "726f00bb9ef73ceb05241369",
+              "snapshot_hash": "ed5c661124f94e9b0e72f44e",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "NVDA",
+            "date": "2026-12-20",
+            "value": 0.0,
+            "reasoning": "We have a business showing extraordinary margins and returns on equity over a mere two periods, but with missing market capitalizations, missing P/E ratios, and no long-term historical depth to verify if this is cyclical brilliance or a temporary boom. When the data is incomplete and we can't see how it handles a real downturn, the only sensible place for it is the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "7373dfaefe117cd0f3b63ee0",
+              "snapshot_hash": "ed5c661124f94e9b0e72f44e",
+              "cached": true,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "cathie_wood",
+            "ticker": "AVGO",
+            "date": "2026-12-20",
+            "value": 0.0,
+            "reasoning": "While AVGO demonstrates exceptional historical profitability with strong net margins (43%) and solid financial durability, the provided dataset lacks critical valuation metrics, comprehensive revenue growth rates, and full historical periods to properly assess its disruptive innovation runway. Therefore, we remain neutral until more complete data can substantiate the long-term compounding effects of its platform advantage.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "4fbd0b59a8660a3384b10e8d",
+              "snapshot_hash": "8480d2cbe462ac8bb797b82f",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "AVGO",
+            "date": "2026-12-20",
+            "value": 0.0,
+            "reasoning": "We are looking at partial and missing data without a proper market capitalization or valuation multiple, which instantly lands this into the too-hard pile. While the operating and net margins look exceptionally high, I refuse to judge a business or evaluate a price without seeing the full historical record and knowing what price Mr. Market is asking us to pay.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 35.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "11d6b3452e55cc2ca42cc8b9",
+              "snapshot_hash": "8480d2cbe462ac8bb797b82f",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "cathie_wood",
+            "ticker": "PLTR",
+            "date": "2026-12-20",
+            "value": 0.0,
+            "reasoning": "While the data shows impressive operating margins (~46%), gross margins (85%), and a pristine balance sheet with minimal debt, the provided dataset lacks essential revenue growth figures and market capitalization values to fully evaluate the valuation and innovation runway. Without sufficient multi-period top-line growth data to confirm durable adoption, we remain neutral despite the strong unit economics.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "62d95148a47b70ab283c53b1",
+              "snapshot_hash": "675dcfb68614da4d5cd069f9",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "PLTR",
+            "date": "2026-12-20",
+            "value": 0.0,
+            "reasoning": "We have only two trailing periods of data here, which is like glancing at a horse for ten seconds and deciding to bet the ranch—it's plain foolish. While the balance sheet looks clean with virtually no debt and strong gross margins, I cannot evaluate a business's durability or capital allocation without a full, multi-year history across different economic weather. This goes straight into the too-hard pile until we see how they behave over a full cycle.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "c4f669ae6fb9b4b5a083f76f",
+              "snapshot_hash": "675dcfb68614da4d5cd069f9",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "cathie_wood",
+            "ticker": "TSM",
+            "date": "2026-12-20",
+            "value": 0.0,
+            "reasoning": "While TSM demonstrates exceptional operating leverage with net margins around 50-51% and robust book value per share growth, the provided data lacks comprehensive revenue growth figures and market capitalization for proper valuation assessment. Given the missing historical context and valuation metrics, we must remain neutral until more complete financial data is available.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "163b2211f5cf627aab7f21c5",
+              "snapshot_hash": "e555531344f94795bde381c2",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "TSM",
+            "date": "2026-12-20",
+            "value": 0.0,
+            "reasoning": "This business shows staggering returns on equity and net margins near fifty percent, but I cannot see a market cap or price-to-earnings ratio in the data to judge whether you are paying a sensible price. Furthermore, the history provided is far too short to evaluate long-term durability across an entire cycle. Without a price and a multi-decade track record, it goes straight into the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "87d6dfaee27b9288c9dd2d68",
+              "snapshot_hash": "e555531344f94795bde381c2",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "cathie_wood",
+            "ticker": "MSFT",
+            "date": "2026-12-20",
+            "value": 0.85,
+            "reasoning": "Microsoft exhibits exceptional financial durability with a low debt-to-equity ratio of 0.12 and impressive operating leverage, maintaining a 47% operating margin and a 41% net margin. The business demonstrates strong compound growth in book value per share (28% CAGR) and robust free cash flow generation. While valuation and specific market cap data are missing from the immediate snapshot, the core profitability and efficiency metrics strongly support a disruptive technological leadership thesis.",
+            "components": {},
+            "metadata": {
+              "signal": "bullish",
+              "confidence": 85.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "635b53be68855b6abb9c48cd",
+              "snapshot_hash": "4e133af48234bbabf648c84b",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "MSFT",
+            "date": "2026-12-20",
+            "value": 0.0,
+            "reasoning": "We are missing the market capitalization and P/E ratio, meaning we cannot possibly judge whether the price makes sense. Without knowing what we are being asked to pay for this business, it belongs straight in the too-hard pile, no matter how clean the returns on equity and balance sheet leverage appear.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "22d88111d99fa43e975eaa9c",
+              "snapshot_hash": "4e133af48234bbabf648c84b",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "cathie_wood",
+            "ticker": "META",
+            "date": "2026-12-20",
+            "value": 0.0,
+            "reasoning": "While the company demonstrates strong historical profitability metrics such as a high ROE and net margins near 30%, the provided dataset lacks sufficient valuation data, complete multi-period growth figures, and detailed revenue trajectories to form a definitive, high-conviction disruptive innovation thesis. Therefore, we must remain neutral until more comprehensive execution and valuation evidence is available.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "183f33bd07e66e46d1cf754f",
+              "snapshot_hash": "5243e795e6341752524530b0",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "META",
+            "date": "2026-12-20",
+            "value": 0.0,
+            "reasoning": "The data provided is incomplete and lacks market capitalization and price-to-earnings metrics, making it impossible to evaluate whether the business is available at a sensible price. While the operational returns and margins appear strong on the surface, investing without a clear view of valuation is just gambling. This goes straight into the too-hard pile until we have the complete picture.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "403423a6caf43e3f0e82784b",
+              "snapshot_hash": "5243e795e6341752524530b0",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "cathie_wood",
+            "ticker": "AMD",
+            "date": "2026-12-20",
+            "value": 0.0,
+            "reasoning": "The provided data for AMD shows stable gross margins and a clean balance sheet with low debt-to-equity, but lacks comprehensive multi-year revenue growth metrics and historical valuation context. Without sufficient information to fully evaluate the innovation runway, scaling dynamics, and risk-adjusted valuation, we must remain neutral until more complete financial history is available.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "efda67c0b8ac8be10b789e96",
+              "snapshot_hash": "ad4f182be15ee9a691625809",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "AMD",
+            "date": "2026-12-20",
+            "value": 0.0,
+            "reasoning": "We have only two trailing periods of data and a missing market cap, which makes it impossible to form a sensible judgment on price or long-term capital allocation. The balance sheet is reasonably clean with low leverage, but without a full multi-year history of returns on equity and free cash flow generation across different cycles, this straight into the too-hard pile it goes.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "bcf6741f26a26864861cd004",
+              "snapshot_hash": "ad4f182be15ee9a691625809",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "cathie_wood",
+            "ticker": "GOOGL",
+            "date": "2026-12-20",
+            "value": 0.0,
+            "reasoning": "While GOOGL exhibits strong historical fundamentals such as high ROE and net margins alongside a robust balance sheet with a low debt-to-equity ratio of 0.21, the provided data lacks sufficient multi-period revenue growth and valuation metrics to fully evaluate the innovation runway and pricing risk. Without comprehensive growth and valuation data, we must remain neutral until further evidence is available.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "2a8151a8cf0d1ffbc3833499",
+              "snapshot_hash": "24d9ac6f2e1e29903a25de22",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "GOOGL",
+            "date": "2026-12-20",
+            "value": 0.0,
+            "reasoning": "We are missing crucial market capitalization and pricing data across the history, and the provided financial record is frustratingly incomplete for a proper, rigorous evaluation. While the return on equity and net margins appear exceptional on the surface, making investment decisions with partial data is a fool's errand. This goes straight into the too-hard pile until we have a complete, transparent picture of the numbers and what Mr. Market is asking us to pay for it.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "cf64fd288d129afdc616692a",
+              "snapshot_hash": "24d9ac6f2e1e29903a25de22",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          }
+        ],
+        "convictions": {
+          "AMD": 0.0,
+          "AVGO": 0.0,
+          "GOOGL": 0.0,
+          "META": 0.0,
+          "MSFT": 0.425,
+          "NVDA": 0.425,
+          "PLTR": 0.0,
+          "TSM": 0.0
+        },
+        "weights": {
+          "AMD": 0.0,
+          "AVGO": 0.0,
+          "GOOGL": 0.0,
+          "META": 0.0,
+          "MSFT": 0.5,
+          "NVDA": 0.5,
+          "PLTR": 0.0,
+          "TSM": 0.0
+        },
+        "eligible_scores": {
+          "AMD": 0.0,
+          "AVGO": 0.0,
+          "GOOGL": 0.0,
+          "META": 0.0,
+          "MSFT": 0.425,
+          "NVDA": 0.425,
+          "PLTR": 0.0,
+          "TSM": 0.0
+        },
+        "flat_reason": null,
+        "final_contribution": {
+          "AMD": 0.0,
+          "AVGO": 0.0,
+          "GOOGL": 0.0,
+          "META": 0.0,
+          "MSFT": 0.25,
+          "NVDA": 0.25,
+          "PLTR": 0.0,
+          "TSM": 0.0
+        }
+      }
+    ],
+    "target_weights": {
+      "NVDA": 0.5,
+      "AVGO": 0.0,
+      "PLTR": 0.0,
+      "TSM": 0.0,
+      "MSFT": 0.5,
+      "META": 0.0,
+      "AMD": 0.0,
+      "GOOGL": 0.0
+    },
+    "clamps": [
+      {
+        "limit": "max_position_pct",
+        "ticker": "MSFT",
+        "before": 0.5,
+        "after": 0.25
+      },
+      {
+        "limit": "max_position_pct",
+        "ticker": "NVDA",
+        "before": 0.5,
+        "after": 0.25
+      }
+    ],
+    "final_weights": {
+      "AMD": 0.0,
+      "AVGO": 0.0,
+      "GOOGL": 0.0,
+      "META": 0.0,
+      "MSFT": 0.25,
+      "NVDA": 0.25,
+      "PLTR": 0.0,
+      "TSM": 0.0
+    },
+    "equity_before": 23767.976104028654,
+    "cash_before": 434.8709677017687,
+    "orders": [
+      {
+        "ticker": "PLTR",
+        "side": "sell",
+        "quantity": 36,
+        "price": 162.06262503260098,
+        "adv": 20531550.9,
+        "volatility": 0.03138396201817504
+      },
+      {
+        "ticker": "TSM",
+        "side": "sell",
+        "quantity": 21,
+        "price": 280.2593968948478,
+        "adv": 15251385.3,
+        "volatility": 0.036503987942075426
+      }
+    ],
+    "fills": [
+      {
+        "ticker": "PLTR",
+        "side": "sell",
+        "quantity": 36,
+        "price": 161.97485882226582
+      },
+      {
+        "ticker": "TSM",
+        "side": "sell",
+        "quantity": 21,
+        "price": 280.1072623807217
+      }
+    ],
+    "positions": {
+      "MSFT": 16,
+      "NVDA": 53
+    },
+    "cash": 12147.933395298493,
+    "nav": 23761.33669565994,
+    "risk_scale_factor": null,
+    "original_assessment": {
+      "schema_version": 2,
+      "fund": "sleeve-3-ai",
+      "as_of": "2026-12-18",
+      "spec": {
+        "schema_version": 2,
+        "name": "sleeve-3-ai",
+        "strategies": [
+          {
+            "name": "sleeve-3-ai-strategy",
+            "display_name": "AI & Semiconductors",
+            "weight": 1.0,
+            "models": [
+              {
+                "name": "cathie_wood",
+                "weight": 1.0,
+                "params": {}
+              },
+              {
+                "name": "munger",
+                "weight": 1.0,
+                "params": {}
+              }
+            ],
+            "blend": {
+              "method": "conviction_weighted",
+              "gross_target": 1.0,
+              "mode": "long_only"
+            }
+          }
+        ],
+        "risk": {
+          "max_position_pct": 0.25,
+          "max_gross_exposure": 1.0,
+          "max_drawdown_pct": 0.2,
+          "halve_drawdown_pct": 0.1
+        },
+        "capital": 25000.0,
+        "rebalance": "daily",
+        "benchmark": "SPY"
+      },
+      "universe": [
+        "NVDA",
+        "AVGO",
+        "PLTR",
+        "TSM",
+        "MSFT",
+        "META",
+        "AMD",
+        "GOOGL"
+      ],
+      "marks": {
+        "NVDA": 110.58090878142586,
+        "AVGO": 306.2077797431184,
+        "PLTR": 159.94374468921643,
+        "TSM": 278.0261780383283,
+        "MSFT": 354.05152810081853,
+        "META": 557.8846906894164,
+        "AMD": 401.57425109025377,
+        "GOOGL": 221.20096000391305
+      },
+      "skipped": [],
+      "strategies": [
+        {
+          "name": "sleeve-3-ai-strategy",
+          "slice": 1.0,
+          "signals": [
+            {
+              "model_name": "cathie_wood",
+              "ticker": "NVDA",
+              "date": "2026-12-18",
+              "value": 0.0,
+              "reasoning": "While NVIDIA demonstrates exceptional profitability with net margins above 60% and strong balance sheet health with a low debt-to-equity ratio, the provided data lacks explicit historical revenue growth metrics and historical context across multiple years. Without comprehensive top-line growth rates and a clearer multi-period innovation runway, valuation and execution risks prevent a fully bullish conviction at this multi-trillion dollar scale.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 55.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "0eee43a12b5b7d8541c95177",
+                "snapshot_hash": "480043b4aedf085162189704",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "NVDA",
+              "date": "2026-12-18",
+              "value": 0.0,
+              "reasoning": "The historical record provided is far too short—just two trailing periods in 2026—to judge whether these extraordinary margins and returns on equity are durable or merely a cyclical peak. When a business trades at a three-trillion-dollar valuation based on an instantaneous snapshot, you are relying on heroic assumptions about the future that I refuse to make. This belongs firmly in the too-hard pile until we see how it behaves across a full economic cycle.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "f653248ab0a1519020779661",
+                "snapshot_hash": "480043b4aedf085162189704",
+                "cached": true,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "cathie_wood",
+              "ticker": "AVGO",
+              "date": "2026-12-18",
+              "value": 0.0,
+              "reasoning": "AVGO demonstrates phenomenal operating margins of 49% and a strong ROE of 0.44 supported by solid liquidity metrics, signaling exceptional platform strength in semiconductors. However, the data provided lacks comprehensive historical revenue growth figures and valuation multiples (P/E is missing), leaving us unable to fully assess the forward innovation runway against its $1.87T market cap without assuming execution risk.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 55.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "b11ceed29917f06568cc8695",
+                "snapshot_hash": "47c4ef3a80d904c982561782",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "AVGO",
+              "date": "2026-12-18",
+              "value": 0.0,
+              "reasoning": "We are looking at sparse, truncated data covering merely a few months of operations, which is completely inadequate for forming a sound, long-term judgment. A great business requires a multi-year history of consistency, and guessing based on a couple of snapshots is pure folly. This goes straight into the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "19c60548227ab860ca18dc29",
+                "snapshot_hash": "47c4ef3a80d904c982561782",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "cathie_wood",
+              "ticker": "PLTR",
+              "date": "2026-12-18",
+              "value": -0.85,
+              "reasoning": "Palantir exhibits exceptional operating metrics including an 85% gross margin, 46% operating margin, and pristine balance sheet with a debt-to-equity ratio of 0.02. However, at a staggering market capitalization of $492.2B with missing revenue growth figures and unprovided P/E metrics in the recent trailing data, the valuation completely strips away any margin of safety for execution risk. This price leaves no room for error, requiring absolute perfection in capturing disruptive AI and software infrastructure markets.",
+              "components": {},
+              "metadata": {
+                "signal": "bearish",
+                "confidence": 85.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "35478d265d5f8fc2ad0e329a",
+                "snapshot_hash": "caad08d5905530f156da0aa8",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "PLTR",
+              "date": "2026-12-18",
+              "value": -0.95,
+              "reasoning": "A nearly half-trillion-dollar market cap for a business with sparse historical data and no meaningful P/E ratio provided is pure insanity; we do not pay silly prices for software companies just because the margins look tidy for a quarter or two. Invert, always invert: what happens when the market stops pricing this stock on wild optimism and looks at the actual capital being demanded? It belongs straight in the too-hard pile, except the valuation makes it worse than hard—it makes it a bubble we want no part of.",
+              "components": {},
+              "metadata": {
+                "signal": "bearish",
+                "confidence": 95.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "e5439151c8701e2c3c527817",
+                "snapshot_hash": "caad08d5905530f156da0aa8",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "cathie_wood",
+              "ticker": "TSM",
+              "date": "2026-12-18",
+              "value": 0.85,
+              "reasoning": "TSM demonstrates exceptional platform dominance and financial durability as the foundational manufacturer for disruptive AI and advanced technology hardware, supported by elite gross margins around 66% and pristine balance sheet leverage with a debt-to-equity ratio of just 0.15. While the provided dataset has limited revenue growth figures, the soaring book value per share and extraordinary net margins near 51% reflect immense pricing power and expanding operating leverage in a massive addressable market. At a $1.84 trillion market cap, the valuation demands robust execution, but the sheer scale of their technological moat provides a compelling investment case for exponential secular growth.",
+              "components": {},
+              "metadata": {
+                "signal": "bullish",
+                "confidence": 85.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "db5b45355bc1afd0869a3844",
+                "snapshot_hash": "e9eb36c9f02fbc0dc543d0ea",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "TSM",
+              "date": "2026-12-18",
+              "value": 0.0,
+              "reasoning": "This business shows impressive economics on the surface with high net margins and strong returns on equity, but the provided history is far too short to judge long-term durability across a full economic cycle. Without a proper multi-year track record and clear valuation multiples, this goes straight into the too-hard pile. We'd rather miss a good idea than fly blind.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 30.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "a9f6de3461ea97a1200736a3",
+                "snapshot_hash": "e9eb36c9f02fbc0dc543d0ea",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "cathie_wood",
+              "ticker": "MSFT",
+              "date": "2026-12-18",
+              "value": 0.0,
+              "reasoning": "The provided data for MSFT shows exceptionally strong fundamentals including high ROE and robust net margins, but lacks sufficient historical revenue growth figures and detailed multi-year trends across the disruptive innovation vectors to make a definitive long-term valuation assessment. Without comprehensive growth rate series and richer context on operating leverage scaling, we remain neutral pending further data.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "bcef6dcf8d7c6936cc17da9e",
+                "snapshot_hash": "8bf727df77854f4060bdb8ce",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "MSFT",
+              "date": "2026-12-18",
+              "value": 0.0,
+              "reasoning": "We only have two trailing periods of data here, which is like judging a lifelong bridge player on two hands. While the return on equity is high and debt is low, I won't buy a business on a couple of snapshots without a long historical record. This belongs straight in the too-hard pile until we see ten years of consistent compounding.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "64b420d3cbf56d7607726d70",
+                "snapshot_hash": "8bf727df77854f4060bdb8ce",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "cathie_wood",
+              "ticker": "META",
+              "date": "2026-12-18",
+              "value": 0.0,
+              "reasoning": "While Meta demonstrates strong historical profitability with high ROE, robust net margins around 30-32%, and a healthy balance sheet with low debt-to-equity, the provided data lacks sufficient revenue growth metrics, historical income statements, and forward-looking detail to fully assess its disruptive innovation runway and valuation risks. Therefore, we remain neutral until more comprehensive growth and cash flow data are available.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "c38e09c3971bc92fde5bbc4f",
+                "snapshot_hash": "f8018b46367a99dac1d6e22a",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "META",
+              "date": "2026-12-18",
+              "value": 0.0,
+              "reasoning": "The data provided is sparse and incomplete, lacking the multi-year revenue growth, earnings history, and proper valuation multiples required to make an intelligent assessment. I would rather miss a good opportunity than invest on half-baked numbers, so this goes straight into the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 35.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "6ea038678028a67fad876d5e",
+                "snapshot_hash": "f8018b46367a99dac1d6e22a",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "cathie_wood",
+              "ticker": "AMD",
+              "date": "2026-12-18",
+              "value": 0.0,
+              "reasoning": "AMD operates at the forefront of high-performance computing and AI accelerators, addressing a massive expanding market with solid gross margins around 53-54% and a pristine balance sheet (D/E of 0.13). However, the provided dataset covers only two sequential TTM periods with limited growth metrics and no trailing P/E multiples, leaving insufficient historical evidence to fully judge valuation risk and multi-period revenue durability.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 55.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "169c86b5effba7879521c066",
+                "snapshot_hash": "57f7f4263191baec723299fd",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "AMD",
+              "date": "2026-12-18",
+              "value": 0.0,
+              "reasoning": "We only have two snapshots in time, which tells me almost nothing about how this business behaves across a full economic cycle. The returns on equity are modest at around 10 to 12 percent, and the market capitalization is sitting at a colossal $848.8 billion without a clear, long-term record of compounding book value. This belongs squarely in the too-hard pile until I see a decade of consistent execution.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "f777cc95dbd2681da46994a0",
+                "snapshot_hash": "57f7f4263191baec723299fd",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "cathie_wood",
+              "ticker": "GOOGL",
+              "date": "2026-12-18",
+              "value": 0.0,
+              "reasoning": "The data provided shows strong balance sheet metrics such as low debt-to-equity and solid book value per share progression, but lacks comprehensive historical revenue growth rates and valuation multiples to thoroughly evaluate disruptive innovation and operating leverage. Without sufficient multi-period data on key growth and margin trends, we remain neutral while monitoring execution and adoption risks.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "587ae0eb23240830d580b39b",
+                "snapshot_hash": "5e9b16593a4f28d1ae8eb76d",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "GOOGL",
+              "date": "2026-12-18",
+              "value": 0.0,
+              "reasoning": "We are looking at a business with a massive market capitalization of nearly 3.5 trillion dollars, but the provided data is far too thin and incomplete to form a sound judgment. When you have missing P/E ratios, missing margins, and incomplete historical periods across the board, you simply toss it into the 'too-hard' pile rather than guessing. I'd rather miss out than shoot in the dark with my eyes closed.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "a552b0c85df05e486ffaf005",
+                "snapshot_hash": "5e9b16593a4f28d1ae8eb76d",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            }
+          ],
+          "convictions": {
+            "AMD": 0.0,
+            "AVGO": 0.0,
+            "GOOGL": 0.0,
+            "META": 0.0,
+            "MSFT": 0.0,
+            "NVDA": 0.0,
+            "PLTR": -0.8999999999999999,
+            "TSM": 0.425
+          },
+          "weights": {
+            "AMD": 0.0,
+            "AVGO": 0.0,
+            "GOOGL": 0.0,
+            "META": 0.0,
+            "MSFT": 0.0,
+            "NVDA": 0.0,
+            "PLTR": 0.0,
+            "TSM": 1.0
+          },
+          "eligible_scores": {
+            "AMD": 0.0,
+            "AVGO": 0.0,
+            "GOOGL": 0.0,
+            "META": 0.0,
+            "MSFT": 0.0,
+            "NVDA": 0.0,
+            "PLTR": 0.0,
+            "TSM": 0.425
+          },
+          "flat_reason": null,
+          "final_contribution": {
+            "AMD": 0.0,
+            "AVGO": 0.0,
+            "GOOGL": 0.0,
+            "META": 0.0,
+            "MSFT": 0.0,
+            "NVDA": 0.0,
+            "PLTR": 0.0,
+            "TSM": 0.25
+          }
+        }
+      ],
+      "target_weights": {
+        "NVDA": 0.0,
+        "AVGO": 0.0,
+        "PLTR": 0.0,
+        "TSM": 1.0,
+        "MSFT": 0.0,
+        "META": 0.0,
+        "AMD": 0.0,
+        "GOOGL": 0.0
+      },
+      "clamps": [
+        {
+          "limit": "max_position_pct",
+          "ticker": "TSM",
+          "before": 1.0,
+          "after": 0.25
+        }
+      ],
+      "final_weights": {
+        "AMD": 0.0,
+        "AVGO": 0.0,
+        "GOOGL": 0.0,
+        "META": 0.0,
+        "MSFT": 0.0,
+        "NVDA": 0.0,
+        "PLTR": 0.0,
+        "TSM": 0.25
+      },
+      "risk_scale_factor": null,
+      "drawdown": 0.05771967478611517
+    },
+    "refreshed_assessment": {
+      "schema_version": 2,
+      "fund": "sleeve-3-ai",
+      "as_of": "2026-12-20",
+      "spec": {
+        "schema_version": 2,
+        "name": "sleeve-3-ai",
+        "strategies": [
+          {
+            "name": "sleeve-3-ai-strategy",
+            "display_name": "AI & Semiconductors",
+            "weight": 1.0,
+            "models": [
+              {
+                "name": "cathie_wood",
+                "weight": 1.0,
+                "params": {}
+              },
+              {
+                "name": "munger",
+                "weight": 1.0,
+                "params": {}
+              }
+            ],
+            "blend": {
+              "method": "conviction_weighted",
+              "gross_target": 1.0,
+              "mode": "long_only"
+            }
+          }
+        ],
+        "risk": {
+          "max_position_pct": 0.25,
+          "max_gross_exposure": 1.0,
+          "max_drawdown_pct": 0.2,
+          "halve_drawdown_pct": 0.1
+        },
+        "capital": 25000.0,
+        "rebalance": "daily",
+        "benchmark": "SPY"
+      },
+      "universe": [
+        "NVDA",
+        "AVGO",
+        "PLTR",
+        "TSM",
+        "MSFT",
+        "META",
+        "AMD",
+        "GOOGL"
+      ],
+      "marks": {
+        "NVDA": 110.39449413813094,
+        "AVGO": 305.69158201365525,
+        "PLTR": 159.67411536131473,
+        "TSM": 277.55748817696974,
+        "MSFT": 353.4546765280991,
+        "META": 556.9442220609651,
+        "AMD": 400.89728685114284,
+        "GOOGL": 220.82806473193506
+      },
+      "skipped": [],
+      "strategies": [
+        {
+          "name": "sleeve-3-ai-strategy",
+          "slice": 1.0,
+          "signals": [
+            {
+              "model_name": "cathie_wood",
+              "ticker": "NVDA",
+              "date": "2026-12-20",
+              "value": 0.85,
+              "reasoning": "NVIDIA demonstrates extraordinary operating leverage with net margins exceeding 63% and a gross margin profile of 74-75%, supported by strong financial durability and minimal debt-to-equity of 0.17. The data reflects high return on equity above 1.0 and solid free cash flow per share generation of over $5. While market cap and full revenue growth metrics are absent in this limited dataset, the underlying unit economics and margin expansion point to a powerful disruptive innovation platform.",
+              "components": {},
+              "metadata": {
+                "signal": "bullish",
+                "confidence": 85.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "726f00bb9ef73ceb05241369",
+                "snapshot_hash": "ed5c661124f94e9b0e72f44e",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "NVDA",
+              "date": "2026-12-20",
+              "value": 0.0,
+              "reasoning": "We have a business showing extraordinary margins and returns on equity over a mere two periods, but with missing market capitalizations, missing P/E ratios, and no long-term historical depth to verify if this is cyclical brilliance or a temporary boom. When the data is incomplete and we can't see how it handles a real downturn, the only sensible place for it is the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "7373dfaefe117cd0f3b63ee0",
+                "snapshot_hash": "ed5c661124f94e9b0e72f44e",
+                "cached": true,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "cathie_wood",
+              "ticker": "AVGO",
+              "date": "2026-12-20",
+              "value": 0.0,
+              "reasoning": "While AVGO demonstrates exceptional historical profitability with strong net margins (43%) and solid financial durability, the provided dataset lacks critical valuation metrics, comprehensive revenue growth rates, and full historical periods to properly assess its disruptive innovation runway. Therefore, we remain neutral until more complete data can substantiate the long-term compounding effects of its platform advantage.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "4fbd0b59a8660a3384b10e8d",
+                "snapshot_hash": "8480d2cbe462ac8bb797b82f",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "AVGO",
+              "date": "2026-12-20",
+              "value": 0.0,
+              "reasoning": "We are looking at partial and missing data without a proper market capitalization or valuation multiple, which instantly lands this into the too-hard pile. While the operating and net margins look exceptionally high, I refuse to judge a business or evaluate a price without seeing the full historical record and knowing what price Mr. Market is asking us to pay.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 35.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "11d6b3452e55cc2ca42cc8b9",
+                "snapshot_hash": "8480d2cbe462ac8bb797b82f",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "cathie_wood",
+              "ticker": "PLTR",
+              "date": "2026-12-20",
+              "value": 0.0,
+              "reasoning": "While the data shows impressive operating margins (~46%), gross margins (85%), and a pristine balance sheet with minimal debt, the provided dataset lacks essential revenue growth figures and market capitalization values to fully evaluate the valuation and innovation runway. Without sufficient multi-period top-line growth data to confirm durable adoption, we remain neutral despite the strong unit economics.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "62d95148a47b70ab283c53b1",
+                "snapshot_hash": "675dcfb68614da4d5cd069f9",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "PLTR",
+              "date": "2026-12-20",
+              "value": 0.0,
+              "reasoning": "We have only two trailing periods of data here, which is like glancing at a horse for ten seconds and deciding to bet the ranch—it's plain foolish. While the balance sheet looks clean with virtually no debt and strong gross margins, I cannot evaluate a business's durability or capital allocation without a full, multi-year history across different economic weather. This goes straight into the too-hard pile until we see how they behave over a full cycle.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "c4f669ae6fb9b4b5a083f76f",
+                "snapshot_hash": "675dcfb68614da4d5cd069f9",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "cathie_wood",
+              "ticker": "TSM",
+              "date": "2026-12-20",
+              "value": 0.0,
+              "reasoning": "While TSM demonstrates exceptional operating leverage with net margins around 50-51% and robust book value per share growth, the provided data lacks comprehensive revenue growth figures and market capitalization for proper valuation assessment. Given the missing historical context and valuation metrics, we must remain neutral until more complete financial data is available.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "163b2211f5cf627aab7f21c5",
+                "snapshot_hash": "e555531344f94795bde381c2",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "TSM",
+              "date": "2026-12-20",
+              "value": 0.0,
+              "reasoning": "This business shows staggering returns on equity and net margins near fifty percent, but I cannot see a market cap or price-to-earnings ratio in the data to judge whether you are paying a sensible price. Furthermore, the history provided is far too short to evaluate long-term durability across an entire cycle. Without a price and a multi-decade track record, it goes straight into the too-hard pile.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "87d6dfaee27b9288c9dd2d68",
+                "snapshot_hash": "e555531344f94795bde381c2",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "cathie_wood",
+              "ticker": "MSFT",
+              "date": "2026-12-20",
+              "value": 0.85,
+              "reasoning": "Microsoft exhibits exceptional financial durability with a low debt-to-equity ratio of 0.12 and impressive operating leverage, maintaining a 47% operating margin and a 41% net margin. The business demonstrates strong compound growth in book value per share (28% CAGR) and robust free cash flow generation. While valuation and specific market cap data are missing from the immediate snapshot, the core profitability and efficiency metrics strongly support a disruptive technological leadership thesis.",
+              "components": {},
+              "metadata": {
+                "signal": "bullish",
+                "confidence": 85.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "635b53be68855b6abb9c48cd",
+                "snapshot_hash": "4e133af48234bbabf648c84b",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "MSFT",
+              "date": "2026-12-20",
+              "value": 0.0,
+              "reasoning": "We are missing the market capitalization and P/E ratio, meaning we cannot possibly judge whether the price makes sense. Without knowing what we are being asked to pay for this business, it belongs straight in the too-hard pile, no matter how clean the returns on equity and balance sheet leverage appear.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "22d88111d99fa43e975eaa9c",
+                "snapshot_hash": "4e133af48234bbabf648c84b",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "cathie_wood",
+              "ticker": "META",
+              "date": "2026-12-20",
+              "value": 0.0,
+              "reasoning": "While the company demonstrates strong historical profitability metrics such as a high ROE and net margins near 30%, the provided dataset lacks sufficient valuation data, complete multi-period growth figures, and detailed revenue trajectories to form a definitive, high-conviction disruptive innovation thesis. Therefore, we must remain neutral until more comprehensive execution and valuation evidence is available.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "183f33bd07e66e46d1cf754f",
+                "snapshot_hash": "5243e795e6341752524530b0",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "META",
+              "date": "2026-12-20",
+              "value": 0.0,
+              "reasoning": "The data provided is incomplete and lacks market capitalization and price-to-earnings metrics, making it impossible to evaluate whether the business is available at a sensible price. While the operational returns and margins appear strong on the surface, investing without a clear view of valuation is just gambling. This goes straight into the too-hard pile until we have the complete picture.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "403423a6caf43e3f0e82784b",
+                "snapshot_hash": "5243e795e6341752524530b0",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "cathie_wood",
+              "ticker": "AMD",
+              "date": "2026-12-20",
+              "value": 0.0,
+              "reasoning": "The provided data for AMD shows stable gross margins and a clean balance sheet with low debt-to-equity, but lacks comprehensive multi-year revenue growth metrics and historical valuation context. Without sufficient information to fully evaluate the innovation runway, scaling dynamics, and risk-adjusted valuation, we must remain neutral until more complete financial history is available.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "efda67c0b8ac8be10b789e96",
+                "snapshot_hash": "ad4f182be15ee9a691625809",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "AMD",
+              "date": "2026-12-20",
+              "value": 0.0,
+              "reasoning": "We have only two trailing periods of data and a missing market cap, which makes it impossible to form a sensible judgment on price or long-term capital allocation. The balance sheet is reasonably clean with low leverage, but without a full multi-year history of returns on equity and free cash flow generation across different cycles, this straight into the too-hard pile it goes.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "bcf6741f26a26864861cd004",
+                "snapshot_hash": "ad4f182be15ee9a691625809",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "cathie_wood",
+              "ticker": "GOOGL",
+              "date": "2026-12-20",
+              "value": 0.0,
+              "reasoning": "While GOOGL exhibits strong historical fundamentals such as high ROE and net margins alongside a robust balance sheet with a low debt-to-equity ratio of 0.21, the provided data lacks sufficient multi-period revenue growth and valuation metrics to fully evaluate the innovation runway and pricing risk. Without comprehensive growth and valuation data, we must remain neutral until further evidence is available.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "2a8151a8cf0d1ffbc3833499",
+                "snapshot_hash": "24d9ac6f2e1e29903a25de22",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "munger",
+              "ticker": "GOOGL",
+              "date": "2026-12-20",
+              "value": 0.0,
+              "reasoning": "We are missing crucial market capitalization and pricing data across the history, and the provided financial record is frustratingly incomplete for a proper, rigorous evaluation. While the return on equity and net margins appear exceptional on the surface, making investment decisions with partial data is a fool's errand. This goes straight into the too-hard pile until we have a complete, transparent picture of the numbers and what Mr. Market is asking us to pay for it.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "cf64fd288d129afdc616692a",
+                "snapshot_hash": "24d9ac6f2e1e29903a25de22",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            }
+          ],
+          "convictions": {
+            "AMD": 0.0,
+            "AVGO": 0.0,
+            "GOOGL": 0.0,
+            "META": 0.0,
+            "MSFT": 0.425,
+            "NVDA": 0.425,
+            "PLTR": 0.0,
+            "TSM": 0.0
+          },
+          "weights": {
+            "AMD": 0.0,
+            "AVGO": 0.0,
+            "GOOGL": 0.0,
+            "META": 0.0,
+            "MSFT": 0.5,
+            "NVDA": 0.5,
+            "PLTR": 0.0,
+            "TSM": 0.0
+          },
+          "eligible_scores": {
+            "AMD": 0.0,
+            "AVGO": 0.0,
+            "GOOGL": 0.0,
+            "META": 0.0,
+            "MSFT": 0.425,
+            "NVDA": 0.425,
+            "PLTR": 0.0,
+            "TSM": 0.0
+          },
+          "flat_reason": null,
+          "final_contribution": {
+            "AMD": 0.0,
+            "AVGO": 0.0,
+            "GOOGL": 0.0,
+            "META": 0.0,
+            "MSFT": 0.25,
+            "NVDA": 0.25,
+            "PLTR": 0.0,
+            "TSM": 0.0
+          }
+        }
+      ],
+      "target_weights": {
+        "NVDA": 0.5,
+        "AVGO": 0.0,
+        "PLTR": 0.0,
+        "TSM": 0.0,
+        "MSFT": 0.5,
+        "META": 0.0,
+        "AMD": 0.0,
+        "GOOGL": 0.0
+      },
+      "clamps": [
+        {
+          "limit": "max_position_pct",
+          "ticker": "MSFT",
+          "before": 0.5,
+          "after": 0.25
+        },
+        {
+          "limit": "max_position_pct",
+          "ticker": "NVDA",
+          "before": 0.5,
+          "after": 0.25
+        }
+      ],
+      "final_weights": {
+        "AMD": 0.0,
+        "AVGO": 0.0,
+        "GOOGL": 0.0,
+        "META": 0.0,
+        "MSFT": 0.25,
+        "NVDA": 0.25,
+        "PLTR": 0.0,
+        "TSM": 0.0
+      },
+      "risk_scale_factor": null,
+      "drawdown": 0.05771967478611517
+    },
+    "execution_as_of": "2026-12-21",
+    "execution_policy": "next_close",
+    "drawdown": 0.05771967478611517
+  },
+  "decision": {
+    "schema_version": 2,
+    "fund": "sleeve-3-ai",
+    "as_of": "2026-12-21",
+    "spec": {
+      "schema_version": 2,
+      "name": "sleeve-3-ai",
+      "strategies": [
+        {
+          "name": "sleeve-3-ai-strategy",
+          "display_name": "AI & Semiconductors",
+          "weight": 1.0,
+          "models": [
+            {
+              "name": "cathie_wood",
+              "weight": 1.0,
+              "params": {}
+            },
+            {
+              "name": "munger",
+              "weight": 1.0,
+              "params": {}
+            }
+          ],
+          "blend": {
+            "method": "conviction_weighted",
+            "gross_target": 1.0,
+            "mode": "long_only"
+          }
+        }
+      ],
+      "risk": {
+        "max_position_pct": 0.25,
+        "max_gross_exposure": 1.0,
+        "max_drawdown_pct": 0.2,
+        "halve_drawdown_pct": 0.1
+      },
+      "capital": 25000.0,
+      "rebalance": "daily",
+      "benchmark": "SPY"
+    },
+    "universe": [
+      "NVDA",
+      "AVGO",
+      "PLTR",
+      "TSM",
+      "MSFT",
+      "META",
+      "AMD",
+      "GOOGL"
+    ],
+    "marks": {
+      "NVDA": 110.71357623448625,
+      "AVGO": 312.93962687225223,
+      "PLTR": 162.06262503260098,
+      "TSM": 280.2593968948478,
+      "MSFT": 359.0989849958546,
+      "META": 565.5362643648398,
+      "AMD": 395.246836037756,
+      "GOOGL": 227.1256443095149
+    },
+    "skipped": [],
+    "strategies": [
+      {
+        "name": "sleeve-3-ai-strategy",
+        "slice": 1.0,
+        "signals": [
+          {
+            "model_name": "cathie_wood",
+            "ticker": "NVDA",
+            "date": "2026-12-21",
+            "value": 0.0,
+            "reasoning": "While the company demonstrates exceptionally high gross and operating margins, the provided dataset lacks comprehensive multi-period revenue growth figures and historical depth to fully evaluate the innovation runway and valuation risk over a complete cycle. Therefore, we must remain neutral until more complete trailing data confirms the durability of these exponential returns.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "62b21bd98db930b1486f2d05",
+              "snapshot_hash": "0841309583fa3bc50c006a35",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "NVDA",
+            "date": "2026-12-21",
+            "value": 0.0,
+            "reasoning": "We are looking at a business with extraordinary operating margins of sixty-five percent and returns on equity above one hundred percent, which is the sort of economic engine that makes you sit up straight. However, at a three-trillion-dollar market capitalization with limited historical depth in this filing data, paying a premium requires knowing whether these cyclical heights are sustainable or if we are looking at the peak of a mania. When the future is this difficult to predict with absolute certainty, the only sensible place for it is the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "ceca5cd8f4169e599b235903",
+              "snapshot_hash": "0841309583fa3bc50c006a35",
+              "cached": true,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "cathie_wood",
+            "ticker": "AVGO",
+            "date": "2026-12-21",
+            "value": 0.0,
+            "reasoning": "While Broadcom demonstrates exceptional profitability with net margins averaging around 41% and strong operating leverage, the provided historical dataset lacks revenue growth metrics and historical P/E ratios across multiple periods. Without sufficient multi-year revenue growth data to evaluate their disruptive innovation runway in semiconductors and AI infrastructure, we must remain neutral until more complete financial evidence is available.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "9e2f5f7d611c8f3ab70e8360",
+              "snapshot_hash": "bfe93fa9fdbc7a881241b337",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "AVGO",
+            "date": "2026-12-21",
+            "value": 0.0,
+            "reasoning": "We are looking at sparse, truncated data for a massive enterprise, which immediately tells me this belongs in the too-hard pile. While the reported ROE and margins look high on paper, I don't have enough full-cycle history or clean pricing metrics to make a rational judgment. If the numbers don't scream at you with absolute clarity, you move on.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 40.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "615a5728cc1122b221cd5637",
+              "snapshot_hash": "bfe93fa9fdbc7a881241b337",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "cathie_wood",
+            "ticker": "PLTR",
+            "date": "2026-12-21",
+            "value": -0.85,
+            "reasoning": "While Palantir exhibits exceptional operating leverage (net margins near 50%) and a pristine balance sheet with minimal debt, the staggering market capitalization of $498.9 billion prices in near-flawless execution and hyper-growth. Given the lack of visible revenue growth metrics in the provided data set and an astronomical valuation, the risk/reward profile does not leave enough margin of safety for our disruptive innovation thesis at this juncture.",
+            "components": {},
+            "metadata": {
+              "signal": "bearish",
+              "confidence": 85.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "7085d775011006fae3362495",
+              "snapshot_hash": "d7ca337373c14640669967c0",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "PLTR",
+            "date": "2026-12-21",
+            "value": -0.95,
+            "reasoning": "Let's not be stupid here. A half-trillion-dollar market cap for a software company with two quarters of data provided and a missing P/E ratio is the sort of madness that usually ends in tears. Even with high margins, paying a ridiculous price for a business you cannot properly evaluate belongs squarely in the too-hard pile, or rather, the garbage pile.",
+            "components": {},
+            "metadata": {
+              "signal": "bearish",
+              "confidence": 95.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "aca0693a31500d56ec7e2da5",
+              "snapshot_hash": "d7ca337373c14640669967c0",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "cathie_wood",
+            "ticker": "TSM",
+            "date": "2026-12-21",
+            "value": 0.85,
+            "reasoning": "TSM exhibits exceptional financial durability with a low debt-to-equity ratio of 0.15 and robust operating leverage, evidenced by net margins holding around 50% and gross margins trending upward. The book value per share compounds aggressively, reflecting massive platform advantages in advanced semiconductor manufacturing. At a market cap of 1,857B, the valuation is supported by outstanding capital efficiency and structural positioning in the AI and tech innovation ecosystem.",
+            "components": {},
+            "metadata": {
+              "signal": "bullish",
+              "confidence": 85.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "b9d9a0a4b1512ab34eea0e2b",
+              "snapshot_hash": "a9cc1629342b1a1927acfe6a",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "TSM",
+            "date": "2026-12-21",
+            "value": 0.0,
+            "reasoning": "We are looking at an enterprise with formidable economics—a 51 percent net margin and a balance sheet carrying almost no leverage with a debt-to-equity of 0.15. However, the data provided is sparse, lacking a clear historical P/E multiple and multi-year revenue growth across complete cycles. Without a full picture of normalized earnings through a downturn, this goes straight into the too-hard pile.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "d66687622564563743fed380",
+              "snapshot_hash": "a9cc1629342b1a1927acfe6a",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "cathie_wood",
+            "ticker": "MSFT",
+            "date": "2026-12-21",
+            "value": 0.0,
+            "reasoning": "While Microsoft demonstrates exceptional operating leverage with a 47% operating margin and strong balance sheet health backed by low debt-to-equity, the provided dataset lacks sufficient historical depth on revenue growth rates and valuation metrics to establish a definitive disruptive innovation runway. Without clearer multi-year trends to evaluate growth quality and platform scaling under our framework, we remain neutral until more comprehensive data is available.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "b8f86f856977977dfa014c8d",
+              "snapshot_hash": "a0c80f72ea7f2a321f08a0a8",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "MSFT",
+            "date": "2026-12-21",
+            "value": 0.0,
+            "reasoning": "This is a remarkably profitable business with a 34% return on equity and pristine balance sheet leverage of 0.12, but the P/E ratio is omitted and the history provided covers only two snapshots, which is far too short to evaluate long-term consistency. As Ben Graham or any sensible person would tell you, we don't buy blind at a three-trillion-dollar valuation without looking at a full decade of economic reality. It goes straight into the too-hard pile until we see the rest of the numbers.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "6db21c30c8075ec9839ff50b",
+              "snapshot_hash": "a0c80f72ea7f2a321f08a0a8",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "cathie_wood",
+            "ticker": "META",
+            "date": "2026-12-21",
+            "value": 0.0,
+            "reasoning": "While Meta exhibits strong historical profitability metrics with an average net margin of 31% and healthy balance sheet durability, the provided dataset lacks comprehensive revenue growth figures, recent valuation multiples (P/E), and detailed operational breakdowns across multiple sequential quarters. Without sufficient recent data to evaluate their ongoing disruptive innovation runway in areas like AI and the metaverse against execution and valuation risks, we remain neutral.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "48957dd54d36af70cc965d19",
+              "snapshot_hash": "be16fbcb4bc4e03779aea379",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "META",
+            "date": "2026-12-21",
+            "value": 0.0,
+            "reasoning": "We are looking at incomplete data with missing rows and omitted P/E ratios, which immediately puts this in the too-hard pile. While the returns on equity and net margins look exceptionally high on paper, I would rather miss a good opportunity than invest without a full, transparent picture of the financials. Until we can verify the consistency of the numbers across a proper historical span, we simply sit on our hands.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "89272a74b0ccdd3e630dd342",
+              "snapshot_hash": "be16fbcb4bc4e03779aea379",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "cathie_wood",
+            "ticker": "AMD",
+            "date": "2026-12-21",
+            "value": 0.0,
+            "reasoning": "While AMD demonstrates solid financial durability with low debt-to-equity and healthy margins, the provided data covers only two TTM periods and lacks revenue growth figures, making it difficult to fully evaluate its innovation runway and valuation risks. We need more comprehensive multi-year historical data to gauge the true compounding power of their platform advantage in high-performance computing and AI.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "5e579f5eb391fcf316a03088",
+              "snapshot_hash": "9cfc8f9d954079c67a4e44d4",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "AMD",
+            "date": "2026-12-21",
+            "value": 0.0,
+            "reasoning": "We are looking at an extremely thin slice of history—just two periods in 2026—with a massive market capitalization of over 830 billion dollars and an average return on equity of roughly 11 percent, which is nothing to write home about. A great business requires a long, consistent record of high returns on capital, not a brief snapshot where we lack the historical depth to see how they handle a real downturn. It belongs squarely in the too-hard pile until we see how they earn their keep across a full economic cycle.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "e164f94117321264eb3392f4",
+              "snapshot_hash": "9cfc8f9d954079c67a4e44d4",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "cathie_wood",
+            "ticker": "GOOGL",
+            "date": "2026-12-21",
+            "value": 0.0,
+            "reasoning": "While Alphabet exhibits extraordinary financial durability, including robust net margins around 50% and a conservative debt-to-equity ratio of 0.21, the provided dataset lacks comprehensive revenue growth figures and historical depth across multiple periods to fully evaluate its innovation runway and scaling efficiency. Without a complete multi-year view of top-line growth and valuation metrics like P/E, we must remain neutral until more concrete evidence of disruptive acceleration is available.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "9b4d8c2aa9fac45a17fec8cb",
+              "snapshot_hash": "07c7d13c763da46d834cc7b6",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "munger",
+            "ticker": "GOOGL",
+            "date": "2026-12-21",
+            "value": 0.0,
+            "reasoning": "The data provided is incomplete across crucial periods, making it impossible to perform a rigorous, long-term assessment of earnings consistency and capital allocation. When the numbers are missing or obscure, we don't guess — we drop the idea straight into the too-hard pile and wait for better visibility.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 40.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "043566ddadbc2e5d8899dee0",
+              "snapshot_hash": "07c7d13c763da46d834cc7b6",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          }
+        ],
+        "convictions": {
+          "AMD": 0.0,
+          "AVGO": 0.0,
+          "GOOGL": 0.0,
+          "META": 0.0,
+          "MSFT": 0.0,
+          "NVDA": 0.0,
+          "PLTR": -0.8999999999999999,
+          "TSM": 0.425
+        },
+        "weights": {
+          "AMD": 0.0,
+          "AVGO": 0.0,
+          "GOOGL": 0.0,
+          "META": 0.0,
+          "MSFT": 0.0,
+          "NVDA": 0.0,
+          "PLTR": 0.0,
+          "TSM": 1.0
+        },
+        "eligible_scores": {
+          "AMD": 0.0,
+          "AVGO": 0.0,
+          "GOOGL": 0.0,
+          "META": 0.0,
+          "MSFT": 0.0,
+          "NVDA": 0.0,
+          "PLTR": 0.0,
+          "TSM": 0.425
+        },
+        "flat_reason": null,
+        "final_contribution": {
+          "AMD": 0.0,
+          "AVGO": 0.0,
+          "GOOGL": 0.0,
+          "META": 0.0,
+          "MSFT": 0.0,
+          "NVDA": 0.0,
+          "PLTR": 0.0,
+          "TSM": 0.25
+        }
+      }
+    ],
+    "target_weights": {
+      "NVDA": 0.0,
+      "AVGO": 0.0,
+      "PLTR": 0.0,
+      "TSM": 1.0,
+      "MSFT": 0.0,
+      "META": 0.0,
+      "AMD": 0.0,
+      "GOOGL": 0.0
+    },
+    "clamps": [
+      {
+        "limit": "max_position_pct",
+        "ticker": "TSM",
+        "before": 1.0,
+        "after": 0.25
+      }
+    ],
+    "final_weights": {
+      "AMD": 0.0,
+      "AVGO": 0.0,
+      "GOOGL": 0.0,
+      "META": 0.0,
+      "MSFT": 0.0,
+      "NVDA": 0.0,
+      "PLTR": 0.0,
+      "TSM": 0.25
+    },
+    "risk_scale_factor": null,
+    "drawdown": 0.0495465321736025
+  },
+  "prev_hash": "cdcc087abd43243c10a65a08b8192672f7f1cd55da6da5cbd45875763ac31405",
+  "hash": "fdf822d1c235fc502e7fb5c326281bb43f1e20ebb95c05c0a0c45281b88e2975",
+  "code_version": "2.7.2+21d6580",
+  "mandate_hash": "cb30e8dac3c5226bc55d62a6593e7261101bafe4012ba87f314222abc0a51c25",
+  "llm_model": "gemini-3.5-flash-lite",
+  "snapshot_times": null
+}

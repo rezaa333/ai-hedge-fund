@@ -29,13 +29,13 @@ spec:
 universe:
 - SNDK
 - WDC
-- NVDA
 - MU
+- NVDA
 - GEV
 - ALL
 - DECK
 - VLO
 - HIG
-- RDDT
+- TROW
 broker: paper
 created: '2026-12-04'

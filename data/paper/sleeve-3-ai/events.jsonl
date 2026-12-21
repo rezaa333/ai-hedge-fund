@@ -11,3 +11,4 @@
 {"time": "2026-12-16T22:04:58+00:00", "kind": "tick", "session": "2026-12-16", "nav": 22944.492552315147, "executed": true, "decided": true}
 {"time": "2026-12-18T09:58:26+00:00", "kind": "tick", "session": "2026-12-17", "nav": 23604.521448293035, "executed": true, "decided": true}
 {"time": "2026-12-18T22:01:38+00:00", "kind": "tick", "session": "2026-12-18", "nav": 23557.00813034712, "executed": true, "decided": true}
+{"time": "2026-12-21T22:07:06+00:00", "kind": "tick", "session": "2026-12-21", "nav": 23761.33669565994, "executed": true, "decided": true}
