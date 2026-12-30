@@ -1,0 +1,1848 @@
+{
+  "schema_version": 2,
+  "fund": "sleeve-4-dividends",
+  "session": "2026-12-29",
+  "universe": [
+    "LAND.L",
+    "ABDN.L",
+    "RIO.L",
+    "BLND.L",
+    "BP.L",
+    "SBRY.L",
+    "IMB.L",
+    "RKT.L",
+    "PEP",
+    "EDV.L"
+  ],
+  "nav": 25000.0,
+  "cash": 25000.0,
+  "positions": {},
+  "marks": {},
+  "benchmark": "SPY",
+  "benchmark_close": 576.204916625742,
+  "rebalance": true,
+  "executed": {
+    "schema_version": 2,
+    "fund": "sleeve-4-dividends",
+    "as_of": "2026-12-28",
+    "spec": {
+      "schema_version": 2,
+      "name": "sleeve-4-dividends",
+      "strategies": [
+        {
+          "name": "sleeve-4-dividends-strategy",
+          "display_name": "Quality Dividends",
+          "weight": 1.0,
+          "models": [
+            {
+              "name": "graham",
+              "weight": 1.0,
+              "params": {}
+            },
+            {
+              "name": "buffett",
+              "weight": 1.0,
+              "params": {}
+            }
+          ],
+          "blend": {
+            "method": "conviction_weighted",
+            "gross_target": 1.0,
+            "mode": "long_only"
+          }
+        }
+      ],
+      "risk": {
+        "max_position_pct": 0.25,
+        "max_gross_exposure": 1.0,
+        "max_drawdown_pct": 0.2,
+        "halve_drawdown_pct": 0.1
+      },
+      "capital": 25000.0,
+      "rebalance": "daily",
+      "benchmark": "SPY"
+    },
+    "universe": [
+      "LAND.L",
+      "ABDN.L",
+      "RIO.L",
+      "BLND.L",
+      "BP.L",
+      "SBRY.L",
+      "IMB.L",
+      "RKT.L",
+      "PEP",
+      "EDV.L"
+    ],
+    "marks": {},
+    "skipped": [],
+    "strategies": [
+      {
+        "name": "sleeve-4-dividends-strategy",
+        "slice": 1.0,
+        "signals": [
+          {
+            "model_name": "graham",
+            "ticker": "LAND.L",
+            "date": "2026-12-28",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: LAND.L as of 2026-12-28: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: LAND.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "LAND.L",
+            "date": "2026-12-28",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: LAND.L as of 2026-12-28: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: LAND.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "ABDN.L",
+            "date": "2026-12-28",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: ABDN.L as of 2026-12-28: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: ABDN.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "ABDN.L",
+            "date": "2026-12-28",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: ABDN.L as of 2026-12-28: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: ABDN.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "RIO.L",
+            "date": "2026-12-28",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: RIO.L as of 2026-12-28: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: RIO.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "RIO.L",
+            "date": "2026-12-28",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: RIO.L as of 2026-12-28: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: RIO.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "BLND.L",
+            "date": "2026-12-28",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: BLND.L as of 2026-12-28: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: BLND.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "BLND.L",
+            "date": "2026-12-28",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: BLND.L as of 2026-12-28: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: BLND.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "BP.L",
+            "date": "2026-12-28",
+            "value": 0.0,
+            "reasoning": "As a defensive investor, I must examine the financial strength and earnings record of BP.L with utmost caution. The current ratio of 1.29 falls short of my conservative standard of 1.5, and the debt-to-equity ratio of 1.12 represents a heavier burden of senior capital than I generally care to see in an industrial enterprise. Furthermore, while we observe some positive returns on equity, the data history provided is far too brief to establish the stability of earnings across varied economic cycles that prudence demands.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 60.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "42c282b3b28752c4884e65f4",
+              "snapshot_hash": "4b1432668db938ae52e193ac",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "BP.L",
+            "date": "2026-12-28",
+            "value": 0.0,
+            "reasoning": "Charlie and I like to see a long, predictable history of high returns on equity and low debt before we commit our capital. With only two data periods provided for BP, we simply don't have enough visibility to judge the durability of its moat or the consistency of its earnings. We'll keep watching from the sidelines until the picture clears up.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "e92ce3db86ef2128d191adbe",
+              "snapshot_hash": "4b1432668db938ae52e193ac",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "SBRY.L",
+            "date": "2026-12-28",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: SBRY.L as of 2026-12-28: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: SBRY.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "SBRY.L",
+            "date": "2026-12-28",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: SBRY.L as of 2026-12-28: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: SBRY.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "IMB.L",
+            "date": "2026-12-28",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: IMB.L as of 2026-12-28: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: IMB.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "IMB.L",
+            "date": "2026-12-28",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: IMB.L as of 2026-12-28: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: IMB.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "RKT.L",
+            "date": "2026-12-28",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: RKT.L as of 2026-12-28: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: RKT.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "RKT.L",
+            "date": "2026-12-28",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: RKT.L as of 2026-12-28: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: RKT.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "PEP",
+            "date": "2026-12-28",
+            "value": -0.9,
+            "reasoning": "As a defensive investor, I must look first to financial strength and the margin of safety, both of which are severely compromised here. The current ratio stands at a precarious 0.94, well below my conservative standard of 1.5, accompanied by a heavy debt-to-equity ratio of 2.33 that leaves the enterprise vulnerable. Combined with insufficient fundamental data across the full record, this speculation on price without a demonstrable balance sheet safety net demands rejection.",
+            "components": {},
+            "metadata": {
+              "signal": "bearish",
+              "confidence": 90.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "75e7d45032aa70f33ce548c5",
+              "snapshot_hash": "edcd2140e3b005bd346e5fe5",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "PEP",
+            "date": "2026-12-28",
+            "value": 0.0,
+            "reasoning": "Charlie and I like simple businesses with strong moats, and Pepsi certainly has the global brand power and consistent operating margins around 15%. However, the data provided is sparse, lacking a full multi-year income statement and complete price-to-earnings history, and the debt-to-equity ratio of 2.33 gives me some pause. Without a clearer look at the full financial picture over a decade, we must sit on our hands.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "afb8c995ad51a8cf978bacd8",
+              "snapshot_hash": "edcd2140e3b005bd346e5fe5",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "EDV.L",
+            "date": "2026-12-28",
+            "value": 0.0,
+            "reasoning": "While the company exhibits a modest debt-to-equity ratio of 0.20 and a current ratio hovering near our conservative 1.5 threshold, the data provided lacks complete historical earnings and price-to-earnings metrics required for a thorough defensive assessment. Without a clear multi-year record of positive earnings and a demonstrable P/E ratio confirming a margin of safety relative to book value and earning power, we must withhold a definitive bullish or bearish judgment.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "3c677084f01fa5a059952a93",
+              "snapshot_hash": "b3772bfee643b535a649b8be",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "EDV.L",
+            "date": "2026-12-28",
+            "value": 0.0,
+            "reasoning": "While the business exhibits solid returns on equity, manageable debt, and strong book value compounding, the gold mining industry is inherently cyclical and subject to commodity price fluctuations outside of management's control. Furthermore, missing price-to-earnings and historical growth figures in the provided data make it difficult to determine if the 8.8 billion market cap offers a sensible margin of safety.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "79e3479650885781fccb8833",
+              "snapshot_hash": "b3772bfee643b535a649b8be",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          }
+        ],
+        "convictions": {
+          "ABDN.L": 0.0,
+          "BLND.L": 0.0,
+          "BP.L": 0.0,
+          "EDV.L": 0.0,
+          "IMB.L": 0.0,
+          "LAND.L": 0.0,
+          "PEP": -0.45,
+          "RIO.L": 0.0,
+          "RKT.L": 0.0,
+          "SBRY.L": 0.0
+        },
+        "weights": {
+          "ABDN.L": 0.0,
+          "BLND.L": 0.0,
+          "BP.L": 0.0,
+          "EDV.L": 0.0,
+          "IMB.L": 0.0,
+          "LAND.L": 0.0,
+          "PEP": 0.0,
+          "RIO.L": 0.0,
+          "RKT.L": 0.0,
+          "SBRY.L": 0.0
+        },
+        "eligible_scores": {
+          "ABDN.L": 0.0,
+          "BLND.L": 0.0,
+          "BP.L": 0.0,
+          "EDV.L": 0.0,
+          "IMB.L": 0.0,
+          "LAND.L": 0.0,
+          "PEP": 0.0,
+          "RIO.L": 0.0,
+          "RKT.L": 0.0,
+          "SBRY.L": 0.0
+        },
+        "flat_reason": "no_eligible_positions",
+        "final_contribution": {
+          "ABDN.L": 0.0,
+          "BLND.L": 0.0,
+          "BP.L": 0.0,
+          "EDV.L": 0.0,
+          "IMB.L": 0.0,
+          "LAND.L": 0.0,
+          "PEP": 0.0,
+          "RIO.L": 0.0,
+          "RKT.L": 0.0,
+          "SBRY.L": 0.0
+        }
+      }
+    ],
+    "target_weights": {
+      "LAND.L": 0.0,
+      "ABDN.L": 0.0,
+      "RIO.L": 0.0,
+      "BLND.L": 0.0,
+      "BP.L": 0.0,
+      "SBRY.L": 0.0,
+      "IMB.L": 0.0,
+      "RKT.L": 0.0,
+      "PEP": 0.0,
+      "EDV.L": 0.0
+    },
+    "clamps": [],
+    "final_weights": {
+      "ABDN.L": 0.0,
+      "BLND.L": 0.0,
+      "BP.L": 0.0,
+      "EDV.L": 0.0,
+      "IMB.L": 0.0,
+      "LAND.L": 0.0,
+      "PEP": 0.0,
+      "RIO.L": 0.0,
+      "RKT.L": 0.0,
+      "SBRY.L": 0.0
+    },
+    "equity_before": 25000.0,
+    "cash_before": 25000.0,
+    "orders": [],
+    "fills": [],
+    "positions": {},
+    "cash": 25000.0,
+    "nav": 25000.0,
+    "risk_scale_factor": null,
+    "original_assessment": {
+      "schema_version": 2,
+      "fund": "sleeve-4-dividends",
+      "as_of": "2026-12-28",
+      "spec": {
+        "schema_version": 2,
+        "name": "sleeve-4-dividends",
+        "strategies": [
+          {
+            "name": "sleeve-4-dividends-strategy",
+            "display_name": "Quality Dividends",
+            "weight": 1.0,
+            "models": [
+              {
+                "name": "graham",
+                "weight": 1.0,
+                "params": {}
+              },
+              {
+                "name": "buffett",
+                "weight": 1.0,
+                "params": {}
+              }
+            ],
+            "blend": {
+              "method": "conviction_weighted",
+              "gross_target": 1.0,
+              "mode": "long_only"
+            }
+          }
+        ],
+        "risk": {
+          "max_position_pct": 0.25,
+          "max_gross_exposure": 1.0,
+          "max_drawdown_pct": 0.2,
+          "halve_drawdown_pct": 0.1
+        },
+        "capital": 25000.0,
+        "rebalance": "daily",
+        "benchmark": "SPY"
+      },
+      "universe": [
+        "LAND.L",
+        "ABDN.L",
+        "RIO.L",
+        "BLND.L",
+        "BP.L",
+        "SBRY.L",
+        "IMB.L",
+        "RKT.L",
+        "PEP",
+        "EDV.L"
+      ],
+      "marks": {
+        "LAND.L": 7.29,
+        "ABDN.L": 2.331999969482422,
+        "RIO.L": 60.72,
+        "BLND.L": 4.44,
+        "BP.L": 5.617000122070313,
+        "SBRY.L": 3.075,
+        "IMB.L": 38.35,
+        "RKT.L": 51.06,
+        "PEP": 110.64801563122785,
+        "EDV.L": 36.58
+      },
+      "skipped": [],
+      "strategies": [
+        {
+          "name": "sleeve-4-dividends-strategy",
+          "slice": 1.0,
+          "signals": [
+            {
+              "model_name": "graham",
+              "ticker": "LAND.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: LAND.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: LAND.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "LAND.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: LAND.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: LAND.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "ABDN.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: ABDN.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: ABDN.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "ABDN.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: ABDN.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: ABDN.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "RIO.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: RIO.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: RIO.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "RIO.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: RIO.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: RIO.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "BLND.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: BLND.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: BLND.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "BLND.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: BLND.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: BLND.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "BP.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "As a defensive investor, I must examine the financial strength and earnings record of BP.L with utmost caution. The current ratio of 1.29 falls short of my conservative standard of 1.5, and the debt-to-equity ratio of 1.12 represents a heavier burden of senior capital than I generally care to see in an industrial enterprise. Furthermore, while we observe some positive returns on equity, the data history provided is far too brief to establish the stability of earnings across varied economic cycles that prudence demands.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 60.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "42c282b3b28752c4884e65f4",
+                "snapshot_hash": "4b1432668db938ae52e193ac",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "BP.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "Charlie and I like to see a long, predictable history of high returns on equity and low debt before we commit our capital. With only two data periods provided for BP, we simply don't have enough visibility to judge the durability of its moat or the consistency of its earnings. We'll keep watching from the sidelines until the picture clears up.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "e92ce3db86ef2128d191adbe",
+                "snapshot_hash": "4b1432668db938ae52e193ac",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "SBRY.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: SBRY.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: SBRY.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "SBRY.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: SBRY.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: SBRY.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "IMB.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: IMB.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: IMB.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "IMB.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: IMB.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: IMB.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "RKT.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: RKT.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: RKT.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "RKT.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: RKT.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: RKT.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "PEP",
+              "date": "2026-12-28",
+              "value": -0.9,
+              "reasoning": "As a defensive investor, I must look first to financial strength and the margin of safety, both of which are severely compromised here. The current ratio stands at a precarious 0.94, well below my conservative standard of 1.5, accompanied by a heavy debt-to-equity ratio of 2.33 that leaves the enterprise vulnerable. Combined with insufficient fundamental data across the full record, this speculation on price without a demonstrable balance sheet safety net demands rejection.",
+              "components": {},
+              "metadata": {
+                "signal": "bearish",
+                "confidence": 90.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "75e7d45032aa70f33ce548c5",
+                "snapshot_hash": "edcd2140e3b005bd346e5fe5",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "PEP",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "Charlie and I like simple businesses with strong moats, and Pepsi certainly has the global brand power and consistent operating margins around 15%. However, the data provided is sparse, lacking a full multi-year income statement and complete price-to-earnings history, and the debt-to-equity ratio of 2.33 gives me some pause. Without a clearer look at the full financial picture over a decade, we must sit on our hands.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "afb8c995ad51a8cf978bacd8",
+                "snapshot_hash": "edcd2140e3b005bd346e5fe5",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "EDV.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "While the company exhibits a modest debt-to-equity ratio of 0.20 and a current ratio hovering near our conservative 1.5 threshold, the data provided lacks complete historical earnings and price-to-earnings metrics required for a thorough defensive assessment. Without a clear multi-year record of positive earnings and a demonstrable P/E ratio confirming a margin of safety relative to book value and earning power, we must withhold a definitive bullish or bearish judgment.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "3c677084f01fa5a059952a93",
+                "snapshot_hash": "b3772bfee643b535a649b8be",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "EDV.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "While the business exhibits solid returns on equity, manageable debt, and strong book value compounding, the gold mining industry is inherently cyclical and subject to commodity price fluctuations outside of management's control. Furthermore, missing price-to-earnings and historical growth figures in the provided data make it difficult to determine if the 8.8 billion market cap offers a sensible margin of safety.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "79e3479650885781fccb8833",
+                "snapshot_hash": "b3772bfee643b535a649b8be",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            }
+          ],
+          "convictions": {
+            "ABDN.L": 0.0,
+            "BLND.L": 0.0,
+            "BP.L": 0.0,
+            "EDV.L": 0.0,
+            "IMB.L": 0.0,
+            "LAND.L": 0.0,
+            "PEP": -0.45,
+            "RIO.L": 0.0,
+            "RKT.L": 0.0,
+            "SBRY.L": 0.0
+          },
+          "weights": {
+            "ABDN.L": 0.0,
+            "BLND.L": 0.0,
+            "BP.L": 0.0,
+            "EDV.L": 0.0,
+            "IMB.L": 0.0,
+            "LAND.L": 0.0,
+            "PEP": 0.0,
+            "RIO.L": 0.0,
+            "RKT.L": 0.0,
+            "SBRY.L": 0.0
+          },
+          "eligible_scores": {
+            "ABDN.L": 0.0,
+            "BLND.L": 0.0,
+            "BP.L": 0.0,
+            "EDV.L": 0.0,
+            "IMB.L": 0.0,
+            "LAND.L": 0.0,
+            "PEP": 0.0,
+            "RIO.L": 0.0,
+            "RKT.L": 0.0,
+            "SBRY.L": 0.0
+          },
+          "flat_reason": "no_eligible_positions",
+          "final_contribution": {
+            "ABDN.L": 0.0,
+            "BLND.L": 0.0,
+            "BP.L": 0.0,
+            "EDV.L": 0.0,
+            "IMB.L": 0.0,
+            "LAND.L": 0.0,
+            "PEP": 0.0,
+            "RIO.L": 0.0,
+            "RKT.L": 0.0,
+            "SBRY.L": 0.0
+          }
+        }
+      ],
+      "target_weights": {
+        "LAND.L": 0.0,
+        "ABDN.L": 0.0,
+        "RIO.L": 0.0,
+        "BLND.L": 0.0,
+        "BP.L": 0.0,
+        "SBRY.L": 0.0,
+        "IMB.L": 0.0,
+        "RKT.L": 0.0,
+        "PEP": 0.0,
+        "EDV.L": 0.0
+      },
+      "clamps": [],
+      "final_weights": {
+        "ABDN.L": 0.0,
+        "BLND.L": 0.0,
+        "BP.L": 0.0,
+        "EDV.L": 0.0,
+        "IMB.L": 0.0,
+        "LAND.L": 0.0,
+        "PEP": 0.0,
+        "RIO.L": 0.0,
+        "RKT.L": 0.0,
+        "SBRY.L": 0.0
+      },
+      "risk_scale_factor": null,
+      "drawdown": 0.0
+    },
+    "refreshed_assessment": {
+      "schema_version": 2,
+      "fund": "sleeve-4-dividends",
+      "as_of": "2026-12-28",
+      "spec": {
+        "schema_version": 2,
+        "name": "sleeve-4-dividends",
+        "strategies": [
+          {
+            "name": "sleeve-4-dividends-strategy",
+            "display_name": "Quality Dividends",
+            "weight": 1.0,
+            "models": [
+              {
+                "name": "graham",
+                "weight": 1.0,
+                "params": {}
+              },
+              {
+                "name": "buffett",
+                "weight": 1.0,
+                "params": {}
+              }
+            ],
+            "blend": {
+              "method": "conviction_weighted",
+              "gross_target": 1.0,
+              "mode": "long_only"
+            }
+          }
+        ],
+        "risk": {
+          "max_position_pct": 0.25,
+          "max_gross_exposure": 1.0,
+          "max_drawdown_pct": 0.2,
+          "halve_drawdown_pct": 0.1
+        },
+        "capital": 25000.0,
+        "rebalance": "daily",
+        "benchmark": "SPY"
+      },
+      "universe": [
+        "LAND.L",
+        "ABDN.L",
+        "RIO.L",
+        "BLND.L",
+        "BP.L",
+        "SBRY.L",
+        "IMB.L",
+        "RKT.L",
+        "PEP",
+        "EDV.L"
+      ],
+      "marks": {
+        "LAND.L": 7.29,
+        "ABDN.L": 2.331999969482422,
+        "RIO.L": 60.72,
+        "BLND.L": 4.44,
+        "BP.L": 5.617000122070313,
+        "SBRY.L": 3.075,
+        "IMB.L": 38.35,
+        "RKT.L": 51.06,
+        "PEP": 110.64801563122785,
+        "EDV.L": 36.58
+      },
+      "skipped": [],
+      "strategies": [
+        {
+          "name": "sleeve-4-dividends-strategy",
+          "slice": 1.0,
+          "signals": [
+            {
+              "model_name": "graham",
+              "ticker": "LAND.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: LAND.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: LAND.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "LAND.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: LAND.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: LAND.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "ABDN.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: ABDN.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: ABDN.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "ABDN.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: ABDN.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: ABDN.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "RIO.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: RIO.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: RIO.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "RIO.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: RIO.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: RIO.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "BLND.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: BLND.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: BLND.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "BLND.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: BLND.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: BLND.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "BP.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "As a defensive investor, I must examine the financial strength and earnings record of BP.L with utmost caution. The current ratio of 1.29 falls short of my conservative standard of 1.5, and the debt-to-equity ratio of 1.12 represents a heavier burden of senior capital than I generally care to see in an industrial enterprise. Furthermore, while we observe some positive returns on equity, the data history provided is far too brief to establish the stability of earnings across varied economic cycles that prudence demands.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 60.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "42c282b3b28752c4884e65f4",
+                "snapshot_hash": "4b1432668db938ae52e193ac",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "BP.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "Charlie and I like to see a long, predictable history of high returns on equity and low debt before we commit our capital. With only two data periods provided for BP, we simply don't have enough visibility to judge the durability of its moat or the consistency of its earnings. We'll keep watching from the sidelines until the picture clears up.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "e92ce3db86ef2128d191adbe",
+                "snapshot_hash": "4b1432668db938ae52e193ac",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "SBRY.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: SBRY.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: SBRY.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "SBRY.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: SBRY.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: SBRY.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "IMB.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: IMB.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: IMB.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "IMB.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: IMB.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: IMB.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "RKT.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: RKT.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: RKT.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "RKT.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "abstained: insufficient data: RKT.L as of 2026-12-28: only 0 filed periods (need 1)",
+              "components": {},
+              "metadata": {
+                "abstained": true,
+                "abstain_reason": "insufficient data: RKT.L as of 2026-12-28: only 0 filed periods (need 1)",
+                "cached": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "PEP",
+              "date": "2026-12-28",
+              "value": -0.9,
+              "reasoning": "As a defensive investor, I must look first to financial strength and the margin of safety, both of which are severely compromised here. The current ratio stands at a precarious 0.94, well below my conservative standard of 1.5, accompanied by a heavy debt-to-equity ratio of 2.33 that leaves the enterprise vulnerable. Combined with insufficient fundamental data across the full record, this speculation on price without a demonstrable balance sheet safety net demands rejection.",
+              "components": {},
+              "metadata": {
+                "signal": "bearish",
+                "confidence": 90.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "75e7d45032aa70f33ce548c5",
+                "snapshot_hash": "edcd2140e3b005bd346e5fe5",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "PEP",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "Charlie and I like simple businesses with strong moats, and Pepsi certainly has the global brand power and consistent operating margins around 15%. However, the data provided is sparse, lacking a full multi-year income statement and complete price-to-earnings history, and the debt-to-equity ratio of 2.33 gives me some pause. Without a clearer look at the full financial picture over a decade, we must sit on our hands.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "afb8c995ad51a8cf978bacd8",
+                "snapshot_hash": "edcd2140e3b005bd346e5fe5",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "graham",
+              "ticker": "EDV.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "While the company exhibits a modest debt-to-equity ratio of 0.20 and a current ratio hovering near our conservative 1.5 threshold, the data provided lacks complete historical earnings and price-to-earnings metrics required for a thorough defensive assessment. Without a clear multi-year record of positive earnings and a demonstrable P/E ratio confirming a margin of safety relative to book value and earning power, we must withhold a definitive bullish or bearish judgment.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "3c677084f01fa5a059952a93",
+                "snapshot_hash": "b3772bfee643b535a649b8be",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            },
+            {
+              "model_name": "buffett",
+              "ticker": "EDV.L",
+              "date": "2026-12-28",
+              "value": 0.0,
+              "reasoning": "While the business exhibits solid returns on equity, manageable debt, and strong book value compounding, the gold mining industry is inherently cyclical and subject to commodity price fluctuations outside of management's control. Furthermore, missing price-to-earnings and historical growth figures in the provided data make it difficult to determine if the 8.8 billion market cap offers a sensible margin of safety.",
+              "components": {},
+              "metadata": {
+                "signal": "neutral",
+                "confidence": 50.0,
+                "model": "gemini-3.5-flash-lite",
+                "prompt_key": "79e3479650885781fccb8833",
+                "snapshot_hash": "b3772bfee643b535a649b8be",
+                "cached": false,
+                "abstained": false
+              },
+              "horizon_days": 252
+            }
+          ],
+          "convictions": {
+            "ABDN.L": 0.0,
+            "BLND.L": 0.0,
+            "BP.L": 0.0,
+            "EDV.L": 0.0,
+            "IMB.L": 0.0,
+            "LAND.L": 0.0,
+            "PEP": -0.45,
+            "RIO.L": 0.0,
+            "RKT.L": 0.0,
+            "SBRY.L": 0.0
+          },
+          "weights": {
+            "ABDN.L": 0.0,
+            "BLND.L": 0.0,
+            "BP.L": 0.0,
+            "EDV.L": 0.0,
+            "IMB.L": 0.0,
+            "LAND.L": 0.0,
+            "PEP": 0.0,
+            "RIO.L": 0.0,
+            "RKT.L": 0.0,
+            "SBRY.L": 0.0
+          },
+          "eligible_scores": {
+            "ABDN.L": 0.0,
+            "BLND.L": 0.0,
+            "BP.L": 0.0,
+            "EDV.L": 0.0,
+            "IMB.L": 0.0,
+            "LAND.L": 0.0,
+            "PEP": 0.0,
+            "RIO.L": 0.0,
+            "RKT.L": 0.0,
+            "SBRY.L": 0.0
+          },
+          "flat_reason": "no_eligible_positions",
+          "final_contribution": {
+            "ABDN.L": 0.0,
+            "BLND.L": 0.0,
+            "BP.L": 0.0,
+            "EDV.L": 0.0,
+            "IMB.L": 0.0,
+            "LAND.L": 0.0,
+            "PEP": 0.0,
+            "RIO.L": 0.0,
+            "RKT.L": 0.0,
+            "SBRY.L": 0.0
+          }
+        }
+      ],
+      "target_weights": {
+        "LAND.L": 0.0,
+        "ABDN.L": 0.0,
+        "RIO.L": 0.0,
+        "BLND.L": 0.0,
+        "BP.L": 0.0,
+        "SBRY.L": 0.0,
+        "IMB.L": 0.0,
+        "RKT.L": 0.0,
+        "PEP": 0.0,
+        "EDV.L": 0.0
+      },
+      "clamps": [],
+      "final_weights": {
+        "ABDN.L": 0.0,
+        "BLND.L": 0.0,
+        "BP.L": 0.0,
+        "EDV.L": 0.0,
+        "IMB.L": 0.0,
+        "LAND.L": 0.0,
+        "PEP": 0.0,
+        "RIO.L": 0.0,
+        "RKT.L": 0.0,
+        "SBRY.L": 0.0
+      },
+      "risk_scale_factor": null,
+      "drawdown": 0.0
+    },
+    "execution_as_of": "2026-12-29",
+    "execution_policy": "next_close",
+    "drawdown": 0.0
+  },
+  "decision": {
+    "schema_version": 2,
+    "fund": "sleeve-4-dividends",
+    "as_of": "2026-12-29",
+    "spec": {
+      "schema_version": 2,
+      "name": "sleeve-4-dividends",
+      "strategies": [
+        {
+          "name": "sleeve-4-dividends-strategy",
+          "display_name": "Quality Dividends",
+          "weight": 1.0,
+          "models": [
+            {
+              "name": "graham",
+              "weight": 1.0,
+              "params": {}
+            },
+            {
+              "name": "buffett",
+              "weight": 1.0,
+              "params": {}
+            }
+          ],
+          "blend": {
+            "method": "conviction_weighted",
+            "gross_target": 1.0,
+            "mode": "long_only"
+          }
+        }
+      ],
+      "risk": {
+        "max_position_pct": 0.25,
+        "max_gross_exposure": 1.0,
+        "max_drawdown_pct": 0.2,
+        "halve_drawdown_pct": 0.1
+      },
+      "capital": 25000.0,
+      "rebalance": "daily",
+      "benchmark": "SPY"
+    },
+    "universe": [
+      "LAND.L",
+      "ABDN.L",
+      "RIO.L",
+      "BLND.L",
+      "BP.L",
+      "SBRY.L",
+      "IMB.L",
+      "RKT.L",
+      "PEP",
+      "EDV.L"
+    ],
+    "marks": {
+      "LAND.L": 7.34,
+      "ABDN.L": 2.341999969482422,
+      "RIO.L": 60.63,
+      "BLND.L": 4.457999877929687,
+      "BP.L": 5.765,
+      "SBRY.L": 3.025,
+      "IMB.L": 37.85,
+      "RKT.L": 50.9,
+      "PEP": 110.54341924731195,
+      "EDV.L": 35.45
+    },
+    "skipped": [],
+    "strategies": [
+      {
+        "name": "sleeve-4-dividends-strategy",
+        "slice": 1.0,
+        "signals": [
+          {
+            "model_name": "graham",
+            "ticker": "LAND.L",
+            "date": "2026-12-29",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: LAND.L as of 2026-12-29: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: LAND.L as of 2026-12-29: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "LAND.L",
+            "date": "2026-12-29",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: LAND.L as of 2026-12-29: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: LAND.L as of 2026-12-29: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "ABDN.L",
+            "date": "2026-12-29",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: ABDN.L as of 2026-12-29: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: ABDN.L as of 2026-12-29: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "ABDN.L",
+            "date": "2026-12-29",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: ABDN.L as of 2026-12-29: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: ABDN.L as of 2026-12-29: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "RIO.L",
+            "date": "2026-12-29",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: RIO.L as of 2026-12-29: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: RIO.L as of 2026-12-29: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "RIO.L",
+            "date": "2026-12-29",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: RIO.L as of 2026-12-29: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: RIO.L as of 2026-12-29: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "BLND.L",
+            "date": "2026-12-29",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: BLND.L as of 2026-12-29: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: BLND.L as of 2026-12-29: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "BLND.L",
+            "date": "2026-12-29",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: BLND.L as of 2026-12-29: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: BLND.L as of 2026-12-29: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "BP.L",
+            "date": "2026-12-29",
+            "value": 0.0,
+            "reasoning": "As a defensive investor, I must examine both the balance sheet and earning power with skepticism. The current ratio of 1.29 fails our conservative standard of comfortably above 1.5, and the debt-to-equity ratio of 1.12 is higher than desirable for a truly fortified enterprise. Furthermore, the data provided is insufficient across a full historical cycle to demonstrate the stability of earnings I require before committing capital.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "112667be5a9987ae8873569f",
+              "snapshot_hash": "de9d69acfbdd8d390da704e9",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "BP.L",
+            "date": "2026-12-29",
+            "value": 0.0,
+            "reasoning": "Charlie and I like to buy businesses we can understand completely with durable moats and predictable earnings, but the data provided for BP is far too limited—spanning just two quarters—to form a firm judgment. While the debt-to-equity ratio of 1.12 demands caution in a cyclical commodity industry, we simply do not have a long enough historical record of returns on equity and free cash flow to declare this a wonderful long-term compounder.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "8dff9c7643419dc667e3cdd0",
+              "snapshot_hash": "de9d69acfbdd8d390da704e9",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "SBRY.L",
+            "date": "2026-12-29",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: SBRY.L as of 2026-12-29: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: SBRY.L as of 2026-12-29: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "SBRY.L",
+            "date": "2026-12-29",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: SBRY.L as of 2026-12-29: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: SBRY.L as of 2026-12-29: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "IMB.L",
+            "date": "2026-12-29",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: IMB.L as of 2026-12-29: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: IMB.L as of 2026-12-29: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "IMB.L",
+            "date": "2026-12-29",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: IMB.L as of 2026-12-29: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: IMB.L as of 2026-12-29: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "RKT.L",
+            "date": "2026-12-29",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: RKT.L as of 2026-12-29: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: RKT.L as of 2026-12-29: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "RKT.L",
+            "date": "2026-12-29",
+            "value": 0.0,
+            "reasoning": "abstained: insufficient data: RKT.L as of 2026-12-29: only 0 filed periods (need 1)",
+            "components": {},
+            "metadata": {
+              "abstained": true,
+              "abstain_reason": "insufficient data: RKT.L as of 2026-12-29: only 0 filed periods (need 1)",
+              "cached": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "PEP",
+            "date": "2026-12-29",
+            "value": -0.95,
+            "reasoning": "As a defensive investor, I must insist upon a strong financial position, specifically a current ratio comfortably above 1.5 and modest debt. Here, the current ratio languishes below unity at 0.94 and the debt-to-equity ratio stands at an alarming 2.33, representing a vulnerability that no amount of business franchise quality can excuse. Furthermore, the absence of reported earnings per share data prevents any calculation of a proper margin of safety based on demonstrated earning power.",
+            "components": {},
+            "metadata": {
+              "signal": "bearish",
+              "confidence": 95.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "7393ac689b2512d58a80d567",
+              "snapshot_hash": "6f48ca51c4835b42be7c6c40",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "PEP",
+            "date": "2026-12-29",
+            "value": 0.0,
+            "reasoning": "While PepsiCo possesses wonderful consumer brands and strong returns on equity, the provided data is too sparse and incomplete across multiple periods to make a definitive long-term judgment. We need a full history of earnings, cash flows, and sensible leverage ratios before we can comfortably commit capital for the next decade.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "6e75d4cd26d2b8a709c9e0b4",
+              "snapshot_hash": "6f48ca51c4835b42be7c6c40",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "graham",
+            "ticker": "EDV.L",
+            "date": "2026-12-29",
+            "value": 0.0,
+            "reasoning": "While the company maintains a modest debt-to-equity ratio of 0.20 and a current ratio hovering near our conservative 1.5 threshold, the data provided is notably incomplete regarding earnings figures, price-to-earnings ratios, and a sufficiently long history of stable earnings. Without demonstrated multi-year earnings stability and a clear margin of safety relative to tangible asset values, we must view this enterprise as lacking the definitive proof required for a defensive investment.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "d9d3f5c4efc70665f1b34154",
+              "snapshot_hash": "192d60635ad52561b349132c",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          },
+          {
+            "model_name": "buffett",
+            "ticker": "EDV.L",
+            "date": "2026-12-29",
+            "value": 0.0,
+            "reasoning": "Charlie and I have always found the mining business to be a tough row to hoe, given that you are constantly depleting your best assets and have zero control over the commodity price. While the numbers show a respectable ROE and low debt, the lack of complete data and the cyclical nature of gold keep us sitting on our hands. We would rather own a wonderful business with predictable economics that we can understand for the next decade.",
+            "components": {},
+            "metadata": {
+              "signal": "neutral",
+              "confidence": 50.0,
+              "model": "gemini-3.5-flash-lite",
+              "prompt_key": "d7cd11ff36362ac0a6388fbf",
+              "snapshot_hash": "192d60635ad52561b349132c",
+              "cached": false,
+              "abstained": false
+            },
+            "horizon_days": 252
+          }
+        ],
+        "convictions": {
+          "ABDN.L": 0.0,
+          "BLND.L": 0.0,
+          "BP.L": 0.0,
+          "EDV.L": 0.0,
+          "IMB.L": 0.0,
+          "LAND.L": 0.0,
+          "PEP": -0.475,
+          "RIO.L": 0.0,
+          "RKT.L": 0.0,
+          "SBRY.L": 0.0
+        },
+        "weights": {
+          "ABDN.L": 0.0,
+          "BLND.L": 0.0,
+          "BP.L": 0.0,
+          "EDV.L": 0.0,
+          "IMB.L": 0.0,
+          "LAND.L": 0.0,
+          "PEP": 0.0,
+          "RIO.L": 0.0,
+          "RKT.L": 0.0,
+          "SBRY.L": 0.0
+        },
+        "eligible_scores": {
+          "ABDN.L": 0.0,
+          "BLND.L": 0.0,
+          "BP.L": 0.0,
+          "EDV.L": 0.0,
+          "IMB.L": 0.0,
+          "LAND.L": 0.0,
+          "PEP": 0.0,
+          "RIO.L": 0.0,
+          "RKT.L": 0.0,
+          "SBRY.L": 0.0
+        },
+        "flat_reason": "no_eligible_positions",
+        "final_contribution": {
+          "ABDN.L": 0.0,
+          "BLND.L": 0.0,
+          "BP.L": 0.0,
+          "EDV.L": 0.0,
+          "IMB.L": 0.0,
+          "LAND.L": 0.0,
+          "PEP": 0.0,
+          "RIO.L": 0.0,
+          "RKT.L": 0.0,
+          "SBRY.L": 0.0
+        }
+      }
+    ],
+    "target_weights": {
+      "LAND.L": 0.0,
+      "ABDN.L": 0.0,
+      "RIO.L": 0.0,
+      "BLND.L": 0.0,
+      "BP.L": 0.0,
+      "SBRY.L": 0.0,
+      "IMB.L": 0.0,
+      "RKT.L": 0.0,
+      "PEP": 0.0,
+      "EDV.L": 0.0
+    },
+    "clamps": [],
+    "final_weights": {
+      "ABDN.L": 0.0,
+      "BLND.L": 0.0,
+      "BP.L": 0.0,
+      "EDV.L": 0.0,
+      "IMB.L": 0.0,
+      "LAND.L": 0.0,
+      "PEP": 0.0,
+      "RIO.L": 0.0,
+      "RKT.L": 0.0,
+      "SBRY.L": 0.0
+    },
+    "risk_scale_factor": null,
+    "drawdown": 0.0
+  },
+  "prev_hash": "377ce4e1cfae33bc938487cc237ae445052f95942b34166e183edfa64d9f0090",
+  "hash": "307136b2cb778fc5031b7a403d6b453195e1a78f25341d6476e2b9d27ec966e0",
+  "code_version": "2.7.2+64e6fac",
+  "mandate_hash": "a2265770e354dcd673481c549125bb71a375975e0773ab9ce903349b255332b4",
+  "llm_model": "gemini-3.5-flash-lite",
+  "snapshot_times": null
+}
